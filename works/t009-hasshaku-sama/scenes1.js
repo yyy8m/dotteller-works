@@ -31,13 +31,13 @@ function garden(c, t, o = {}) {
   if (o.cicada !== false && !n) for (let i = 0; i < 3; i++) R(c, 270 + i * 12, 20 + Math.sin(t * 8 + i) * 2, 3, 2, '#3c3c2c');
 }
 // the hat gliding along the top of the hedge (x), with the white shoulders under it (o.shoulders)
-function hatOnHedge(c, t, x, o = {}) { const y = 54; if (o.shoulders) { R(c, x - 8, y + 6, 16, 6, '#f0f0ec'); } E(c, x, y + 2, 16, 4, '#f4f4f0'); E(c, x, y - 2, 8, 6, '#f4f4f0'); R(c, x - 8, y, 16, 2, '#d8d8d0'); }
+function hatOnHedge(c, t, x, o = {}) { const y = 54; if (o.shoulders) { R(c, x - 11, y + 4, 22, 9, '#f0f0ec'); R(c, x - 4, y + 2, 8, 4, '#e8d8c8'); } E(c, x, y + 2, 16, 4, '#f4f4f0'); E(c, x, y - 2, 8, 6, '#f4f4f0'); R(c, x - 8, y, 16, 2, '#d8d8d0'); }
 // the upstairs room: newspaper on the windows, salt piles in the corners (o.black: blackened), a small Buddha, the door (o.door: a voice behind it)
-function sealedRoom(c, t, o = {}) { bgF(c, '#2c241c', t); R(c, 0, 130, W, 60, '#6c6448'); for (let x = 0; x < W; x += 54) R(c, x, 130, 2, 60, '#5c5438'); R(c, 40, 30, 90, 60, '#d8d0b8'); for (let i = 0; i < 5; i++) R(c, 46, 36 + i * 10, 78 - (i % 2) * 18, 3, '#5c5c5c'); TX(c, '新聞', 66, 72, '#3c3c3c', 16, null);
+function sealedRoom(c, t, o = {}) { bgF(c, '#2c241c', t); R(c, 0, 118, W, 72, '#6c6448'); for (let x = 0; x < W; x += 54) R(c, x, 118, 2, 72, '#5c5438'); R(c, 40, 30, 90, 60, '#d8d0b8'); for (let i = 0; i < 5; i++) R(c, 46, 36 + i * 10, 78 - (i % 2) * 18, 3, '#5c5c5c'); TX(c, '新聞', 66, 72, '#3c3c3c', 16, null);
   if (o.knock) { const k = Math.max(0, Math.sin(t * 3)); c.save(); c.globalAlpha = 0.25 * k; E(c, 85, 60, 30 + k * 6, 24 + k * 4, '#000000'); c.restore(); }
   R(c, 220, 40, 60, 92, '#5c4430'); R(c, 226, 46, 48, 80, '#6c5038'); E(c, 266, 90, 3, 3, '#c8a048'); if (o.door) glow(c, 250, 130, 30, 6, '#f8e8b0', 0.2);
-  for (const [x, y] of [[20, 150], [300, 150], [20, 180], [300, 180]]) PF(c, [x - 6, y, x, y - 8, x + 6, y], o.black ? '#1c1c1c' : '#f8f8f0');
-  R(c, 150, 122, 20, 6, '#8c6c2c'); E(c, 160, 110, 7, 10, '#c8a048'); E(c, 160, 96, 5, 5, '#c8a048'); glow(c, 160, 104, 20, 20, '#f8d870', 0.15); }
+  for (const [x, y] of [[30, 136], [290, 136], [70, 146], [200, 146]]) { R(c, x - 8, y, 16, 2, '#a8a090'); PF(c, [x - 6, y, x, y - 9, x + 6, y], o.black ? '#1c1c1c' : '#f8f8f0'); }
+  R(c, 146, 124, 28, 6, '#8c6c2c'); E(c, 160, 100, 12, 16, '#a8802c'); E(c, 160, 116, 11, 7, '#c8a048'); PF(c, [151, 120, 160, 100, 169, 120], '#c8a048'); E(c, 160, 96, 5, 5, '#c8a048'); E(c, 160, 91, 2, 2, '#c8a048'); L(c, 158, 108, 162, 108, '#8c6c2c'); glow(c, 160, 104, 22, 22, '#f8d870', 0.18); }
 // the village road between summer fields, the jizo at the border (o.jizo x), cars (o.cars: list of x)
 function villageRoad(c, t, o = {}) { VG(c, 0, 0, W, 110, ['#6c9cd8', '#a8c8e8', '#e8eef0']); PF(c, [0, 80, 70, 40, 150, 66, 240, 30, 320, 60, 320, 100, 0, 100], '#4c7c4c'); R(c, 0, 96, W, 30, '#8cb04c'); for (let i = 0; i < 20; i++) L(c, (i * 17 - t * (o.v || 0)) % 340 + 10, 96, (i * 17 - t * (o.v || 0)) % 340 + 12, 88, '#5c8c3c');
   R(c, 0, 126, W, 34, '#8c8478'); R(c, 0, 160, W, 30, '#8cb04c'); if (o.jizo != null) jizo(c, o.jizo, 128, 0.8); (o.cars || []).forEach(([x, col], i) => car(c, x, 158, col)); }
@@ -59,7 +59,7 @@ const KIN = ['#5c6c7c', '#7c5c4c', '#4c6c4c'].map((col, i) => ({ id: 'kn' + i, t
 function hasshakuFace(o = {}) { // a pale face under a wide white brim: the eyes lost in the hat's shadow, a thin smile
   return SPR('hsF' + (o.dark ? 'd' : ''), 48, 48, c => { const sk = o.dark ? '#b8a898' : '#e8d8c8', hat = o.dark ? '#c8c8c0' : '#f8f8f4';
     PF(c, [6, 48, 12, 38, 36, 38, 42, 48], o.dark ? '#c8c8c0' : '#f0f0ec'); R(c, 21, 31, 6, 8, sk); E(c, 24, 25, 10, 12, sk); R(c, 14, 24, 4, 16, '#1c1814'); R(c, 30, 24, 4, 16, '#1c1814');
-    R(c, 14, 17, 20, 7, o.dark ? '#141418' : '#3c3c44'); R(c, 18, 21, 3, 1, '#6c6c74'); R(c, 27, 21, 3, 1, '#6c6c74'); E(c, 24, 14, 22, 5, hat); E(c, 24, 8, 11, 8, hat); R(c, 13, 13, 22, 2, o.dark ? '#a8a8a0' : '#d8d8d0');
+    R(c, 14, 17, 20, 7, o.dark ? '#141418' : '#3c3c44'); R(c, 18, 21, 3, 1, '#6c6c74'); R(c, 27, 21, 3, 1, '#6c6c74'); E(c, 24, 15, 22, 5, hat); E(c, 24, 10, 11, 7, hat); R(c, 13, 13, 22, 2, o.dark ? '#a8a8a0' : '#d8d8d0');
     L(c, 19, 31, 29, 31, '#8c3c3c'); L(c, 18, 30, 19, 31, '#8c3c3c'); L(c, 29, 31, 30, 30, '#8c3c3c'); });
 }
 function boyFace(o = {}) { // a high-school boy, short black hair, a white T-shirt

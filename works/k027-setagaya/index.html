@@ -1437,7 +1437,7 @@ const GZ = {
   name: '大晦日の家', ch: '事件', bgm: 'eerie',
   init(S) { S.tLost = at(S, 'C0', 3) - 0.3; S.tClues = at(S, 'C1', 0) - 0.3; S.tStay = at(S, 'C1', 4) - 0.3; S.tYears = at(S, 'C2', 1) - 0.3; S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
-    if (t > S.tYears) { bgF(c, '#0c0c14', t); const n = Math.floor(lerp(2000, 2025, sg(t, S.tYears, S.tYears + 2.5))); plate(c, 120, 70, String(n) + '年', '#f8e8b0'); lights4(c, t, 115, 130); if (t > at(S, 'C2', 2) - 0.3) stamp(c, t, at(S, 'C2', 2) - 0.2, 160, 110, '未解決', 90); return { z: 1.04, fx: 160, fy: 100 }; }
+    if (t > S.tYears) { bgF(c, '#0c0c14', t); plate(c, 100, 70, '事件から25年', '#f8e8b0'); lights4(c, t, 115, 130); if (t > at(S, 'C2', 2) - 0.3) stamp(c, t, at(S, 'C2', 2) - 0.2, 160, 110, '未解決', 90); return { z: 1.04, fx: 160, fy: 100 }; }
     if (t > S.tStay) { study(c, t, { text: '' }); R(c, 260, 130, 24, 14, '#e8e0d0'); return { z: 1.08 + 0.04 * sg(t, S.tStay, S.tYears), fx: 190, fy: 96 }; }
     if (t > S.tClues) { bgF(c, '#14141c', t); const cs = ['指紋', '血液', '遺留品']; for (let i = 0; i < 3; i++) if (t > at(S, 'C1', 1 + Math.min(i, 1)) - 0.3 + (i === 1 ? 0.6 : 0)) clue(c, 40 + i * 90, 80, cs[i]); fingerprint(c, 76, 140, 16); return { z: 1.04, fx: 160, fy: 100 }; }
     const k = t > S.tLost ? sg(t, S.tLost, S.tLost + 2.5) : 0, n = Math.floor(k * 4.99);
@@ -1468,8 +1468,8 @@ const GB = {
   init(S) { S.t7 = at(S, 'L7', 0) - 0.3; S.t938 = at(S, 'L8', 0) - 0.3; S.t10 = at(S, 'L8b', 0) - 0.3; S.t1130 = at(S, 'L9', 0) - 0.3; S.tNight = at(S, 'L10', 0) - 0.3; S.tFound = at(S, 'L11', 0) - 0.3; S.tNews = at(S, 'L11b', 0) - 0.3; S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const clock = (txt) => { R(c, 230, 34, 70, 26, '#0c0c0c'); TX(c, txt, 238, 39, '#f84040', 16, null); };
-    if (t > S.tNews) { bgF(c, '#2c2c30', t); spinPaper(c, paperSpr('st1', '世田谷一家4人殺害', '大晦日に発覚', '平成12年12月31日'), 160, 100, sg(t, S.tNews, S.tNews + 0.8)); return { z: 1.04, fx: 160, fy: 100 }; }
-    if (t > S.tFound) { house(c, t, { dawn: true }); yearFlash(c, t, S.tFound + 0.2, '12月31日', 216, 10, '午前10時40分'); return { z: 1.04, fx: 190, fy: 96 }; }
+    if (t > S.tNews) { house(c, t, { dawn: true }); dim(c, 0.3); plate(c, 40, 44, '20世紀最後の日', '#f8e8b0'); lights4(c, t, 115, 150); return { z: 1.04, fx: 170, fy: 100 }; }
+    if (t > S.tFound) { house(c, t, { dawn: true }); yearFlash(c, t, S.tFound + 0.2, '31日', 216, 10, '午前10時40分'); return { z: 1.04, fx: 190, fy: 96 }; }
     if (t > S.tNight) { bgF(c, '#06060c', t); lights4(c, t, 115, 110, { out: Math.floor(sg(t, S.tNight + 0.4, S.tNight + 3) * 4.99) }); return { z: 1.02, fx: 160, fy: 110 }; }
     if (t > S.t1130) { house(c, t, { night: true, lit: [0, 1, 0, 0] }); clock('23:30'); if (t > at(S, 'L9', 2) - 0.3) plate(c, 40, 80, 'ドスン', '#f8c8c8'); return { z: 1.06, fx: 200, fy: 96, sx: t - at(S, 'L9', 2) > -0.3 && t - at(S, 'L9', 2) < 0.2 ? 2 : 0 }; }
     if (t > S.t10) { study(c, t, {}); clock('22:38'); R(c, 170, 80, 26, 18, '#f8f8f0'); PF(c, [170, 80, 183, 90, 196, 80], '#c8c8c0'); return { z: 1.06, fx: 190, fy: 96 }; }
@@ -1496,7 +1496,7 @@ const GD = {
   init(S) { S.tFridge = at(S, 'L14', 0) - 0.3; S.tCups = at(S, 'L14b', 0) - 0.3; S.tAid = at(S, 'L15', 0) - 0.3; S.tDraw = at(S, 'L16', 0) - 0.3; S.tTub = at(S, 'L16b', 0) - 0.3; S.tNap = at(S, 'L17', 0) - 0.3; S.tCup = at(S, 'L17b', 0) - 0.3; S.tBeer = at(S, 'L17b', 2) - 0.3; S.tPC = at(S, 'L18', 0) - 0.3; S.tHours = at(S, 'L18b', 0) - 0.3; S.tNight = at(S, 'L18b', 4) - 0.3; S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
     if (t > S.tNight) { bgF(c, '#06060c', t); house(c, t, { night: true, lit: [0, 0, 0, 0] }); shadow(c, SLIM, lerp(150, 60, sg(t, S.tNight, S.dur)), 150, { k: 'gn', f: Math.floor(t * 4) & 3, flip: true }); return { z: 1.04, fx: 160, fy: 100 }; }
-    if (t > S.tHours) { bgF(c, '#0c0c14', t); E(c, 160, 96, 44, 44, '#e8e4d8'); E(c, 160, 96, 40, 40, '#1c1c24'); const a = sg(t, S.tHours, S.tNight) * Math.PI * 2 * 0.83; L(c, 160, 96, 160 + Math.sin(a) * 34, 96 - Math.cos(a) * 34, '#f8e8b0', 2); plate(c, 40, 44, '10時間以上？', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
+    if (t > S.tHours) { bgF(c, '#0c0c14', t); E(c, 160, 96, 44, 44, '#e8e4d8'); E(c, 160, 96, 40, 40, '#1c1c24'); const a = sg(t, S.tHours, S.tNight) * Math.PI * 2 * 0.83; L(c, 160, 96, 160 + Math.sin(a) * 34, 96 - Math.cos(a) * 34, '#f8e8b0', 2); L(c, 160, 96, 160 + Math.sin(a / 12 + 0.3) * 20, 96 - Math.cos(a / 12 + 0.3) * 20, '#f8e8b0', 3); plate(c, 40, 44, '10時間以上？', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
     if (t > S.tPC) { study(c, t, { text: '1:18' }); return { z: 1.1 + 0.05 * sg(t, S.tPC, S.tHours), fx: 195, fy: 92 }; }
     if (t > S.tCup) { kitchen(c, t, { cups: 0 }); R(c, 170, 82, 12, 14, '#c8d8e8'); if (t > S.tBeer) { for (let i = 0; i < 3; i++) R(c, 220 + i * 14, 76, 10, 20, i ? '#8c2c1c' : '#c8a83c'); TX(c, '手つかず', 216, 50, '#f8e8b0', 16, null); } return { z: 1.06, fx: 180, fy: 96 }; }
     if (t > S.tNap) { bgF(c, '#0c0c14', t); R(c, 60, 110, 200, 40, '#3c3c54'); R(c, 60, 90, 200, 24, '#4c4c64'); R(c, 60, 90, 14, 60, '#4c4c64'); R(c, 246, 90, 14, 60, '#4c4c64'); E(c, 160, 106, 40, 6, '#2c2c44'); return { z: 1.06, fx: 160, fy: 110 }; }
@@ -1520,7 +1520,7 @@ const GE = {
     if (t > S.tBlood) { bgF(c, '#14141c', t); R(c, 50, 60, 16, 50, '#c8d8e8'); R(c, 52, 80, 12, 30, '#a82c2c'); TX(c, 'A型', 76, 70, '#f8e8b0', 16, null); TX(c, '男性', 76, 92, '#f8e8b0', 16, null); if (t > S.tPrint) fingerprint(c, 180, 90, 22); if (t > S.tNo) { L(c, 150, 60, 210, 120, '#f84040', 3); L(c, 210, 60, 150, 120, '#f84040', 3); TX(c, '前歴の記録と一致せず', 110, 140 - 10, '#f8c8c8', 16, null); } return { z: 1.04, fx: 160, fy: 96 }; }
     if (t > S.tShoe) { bgF(c, '#1c1c24', t); sneaker(c, 160, 100, 2.4); if (t > S.tCount) plate(c, 100, 140 - 10, Math.floor(lerp(0, 4530, sg(t, S.tCount + 0.3, S.tCount + 2))) + '足', '#f8e8b0'); else plate(c, 40, 44, 'スラセンジャー', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
     if (t > S.tMass) { bgF(c, '#2c2c34', t); for (let r = 0; r < 3; r++) { R(c, 20, 40 + r * 40, 280, 4, '#8c8c94'); for (let i = 0; i < 9; i++) itemIcon(c, (i + r) % 7, 30 + i * 30, 18 + r * 40); } plate(c, 40, 160 - 30, '大量生産の品', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
-    if (t > S.tItems) { bgF(c, '#1c1c24', t); R(c, 20, 36, 280, 104, '#2c2c34'); let last = -1; for (let i = 0; i < 8; i++) { const ti = at(S, 'L20', Math.min(11, 3 + i + (i === 7 ? 1 : 0))) - 0.3; if (t > ti) { last = i; itemIcon(c, i, 48 + (i % 4) * 68, 50 + Math.floor(i / 4) * 48); } } if (last >= 0) plate(c, 110, 146 - 2, ITEMS[last], '#f8e8b0'); return { z: 1.02, fx: 160, fy: 96 }; }
+    if (t > S.tItems) { bgF(c, '#1c1c24', t); R(c, 20, 40, 280, 70, '#2c2c34'); let last = -1; for (let i = 0; i < 8; i++) { const ti = at(S, 'L20', Math.min(11, 3 + i + (i === 7 ? 1 : 0))) - 0.3; if (t > ti) { last = i; itemIcon(c, i, 48 + (i % 4) * 68, 52 + Math.floor(i / 4) * 40); } } if (last >= 0) plate(c, 110, 116, ITEMS[last], '#f8e8b0'); return { z: 1.02, fx: 160, fy: 96 }; }
     if (t > S.tLeft) { bgF(c, '#14141c', t); R(c, 60, 70, 60, 40, '#3c6c4c'); TX(c, '通帳', 70, 80, '#f0ece0', 16, null); R(c, 140, 76, 50, 30, '#c8a048'); E(c, 230, 90, 16, 16, '#e8e4f0'); E(c, 230, 90, 10, 10, '#a8a8c8'); plate(c, 40, 44, '持ち出されなかった', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
     bgF(c, '#14141c', t); R(c, 110, 70, 100, 50, '#5c4430'); R(c, 110, 70, 100, 10, '#3c2c1c'); plate(c, 90, 140 - 10, 'およそ20万円', '#f8e8b0');
     return { z: 1.06, fx: 160, fy: 96 };
@@ -1532,10 +1532,10 @@ const GF = {
   name: '犯人像', ch: '犯人像と地蔵', bgm: 'eerie',
   init(S) { S.tDNA = at(S, 'L23', 0) - 0.3; S.t18 = at(S, 'L24', 0) - 0.3; S.t25 = at(S, 'L24b', 0) - 0.3; S.tTall = at(S, 'L24c', 0) - 0.3; S.tJizo = at(S, 'L25', 0) - 0.3; S.tSix = at(S, 'L25b', 0) - 0.3; S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
-    if (t > S.tSix) { bgF(c, '#14141c', t); jizo(c, 160, 150, 2); TX(c, '六', 190, 60, '#f8e8b0', 16, null); return { z: 1.1, fx: 160, fy: 110 }; }
-    if (t > S.tJizo) { VG(c, 0, 0, W, 120, ['#8ca8c8', '#b8c8d8', '#e0e0d8']); R(c, 0, 120, W, 70, '#7c8c6c'); R(c, 0, 128, 120, 40, '#5c7c8c'); R(c, 130, 134, 190, 14, '#a8a090'); jizo(c, 220, 140, 1); yearFlash(c, t, S.tJizo + 0.3, '2001', 216, 10, '4月9日'); if (t > at(S, 'L25', 4) - 0.3) plate(c, 40, 44, '情報提供を求めています', '#f8e8b0'); return { z: 1.06, fx: 190, fy: 110 }; }
-    if (t > S.tTall) { bgF(c, '#14141c', t); shadow(c, SLIM, 160, 170, { k: 'gt', col: '#5c5c70' }); L(c, 200, 110, 200, 170, '#f8e8b0'); TX(c, '約170cm', 210, 130, '#f8e8b0', 16, null); return { z: 1.1, fx: 170, fy: 130 }; }
-    if (t > S.t18) { bgF(c, '#14141c', t); shadow(c, SLIM, 160, 170, { k: 'g18', col: '#5c5c70' }); if (t > S.t25) { yearFlash(c, t, S.t25 + 0.2, '2025', 216, 10, ''); plate(c, 40, 44, '30代の可能性', '#f8e8b0'); } else { yearFlash(c, t, S.t18 + 0.2, '2018', 216, 10, ''); plate(c, 40, 44, '15歳〜20代　細身', '#f8e8b0'); } return { z: 1.06, fx: 160, fy: 120 }; }
+    if (t > S.tSix) { bgF(c, '#14141c', t); jizo(c, 160, 140, 2); TX(c, '六', 152, 116, '#2c2c2c', 16, null); return { z: 1.1, fx: 160, fy: 110 }; }
+    if (t > S.tJizo) { VG(c, 0, 0, W, 120, ['#8ca8c8', '#b8c8d8', '#e0e0d8']); R(c, 0, 120, W, 70, '#7c8c6c'); R(c, 0, 128, 120, 40, '#5c7c8c'); R(c, 130, 134, 190, 14, '#a8a090'); jizo(c, 150, 140, 1); yearFlash(c, t, S.tJizo + 0.3, '2001', 216, 10, '4月9日'); if (t > at(S, 'L25', 4) - 0.3) plate(c, 40, 44, '情報提供を求めています', '#f8e8b0'); return { z: 1.06, fx: 190, fy: 110 }; }
+    if (t > S.tTall) { bgF(c, '#14141c', t); R(c, 0, 146, W, 3, '#3c3c48'); shadow(c, SLIM, 160, 146, { k: 'gt', col: '#5c5c70' }); L(c, 200, 88, 200, 146, '#f8e8b0'); TX(c, '約170cm', 210, 104, '#f8e8b0', 16, null); return { z: 1.1, fx: 170, fy: 110 }; }
+    if (t > S.t18) { bgF(c, '#14141c', t); R(c, 0, 146, W, 3, '#3c3c48'); shadow(c, SLIM, 160, 146, { k: 'g18', col: '#5c5c70' }); if (t > S.t25) { yearFlash(c, t, S.t25 + 0.2, '2025', 216, 10, ''); plate(c, 40, 44, '30代の可能性', '#f8e8b0'); } else { yearFlash(c, t, S.t18 + 0.2, '2018', 216, 10, ''); plate(c, 40, 44, '15歳〜20代　細身', '#f8e8b0'); } return { z: 1.06, fx: 160, fy: 120 }; }
     bgF(c, '#0c0c18', t); helix(c, t, 110, 110); if (t > at(S, 'L23', 1) - 0.3) plate(c, 170, 70, '父方　アジア系', '#c8d8f8'); if (t > at(S, 'L23', 2) - 0.3) plate(c, 170, 104, '母方　地中海系', '#f8d0c0');
     return { z: 1.04, fx: 160, fy: 100 };
   }
@@ -1547,9 +1547,9 @@ const GG = {
   init(S) { S.tLaw = at(S, 'L27', 0) - 0.3; S.tReward = at(S, 'L28', 0) - 0.3; S.tHouse = at(S, 'L29', 0) - 0.3; S.t2020 = at(S, 'L29', 2) - 0.3; S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     if (t > S.tHouse) { house(c, t, { dawn: true }); if (t > S.t2020) { yearFlash(c, t, S.t2020 + 0.2, '2020', 216, 10, ''); plate(c, 40, 44, '家の中を初めて公開', '#f8e8b0'); } return { z: 1.06, fx: 190, fy: 96 }; }
-    if (t > S.tReward) { bgF(c, '#1c1814', t); plate(c, 60, 60, '捜査特別報奨金', '#f8e8b0'); if (t > at(S, 'L28', 3) - 0.3) plate(c, 60, 94, '＋ 民間の懸賞金', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
+    if (t > S.tReward) { bgF(c, '#1c1814', t); R(c, 200, 34, 90, 110, '#f0ece0'); R(c, 200, 34, 90, 18, '#2c4c8c'); TX(c, '情報を', 214, 60, '#1c1c1c', 16, null); TX(c, 'お寄せ', 214, 80, '#1c1c1c', 16, null); TX(c, 'ください', 206, 100, '#1c1c1c', 16, null); R(c, 226, 122, 30, 14, '#2c2c2c'); plate(c, 40, 60, '捜査特別報奨金', '#f8e8b0'); if (t > at(S, 'L28', 3) - 0.3) plate(c, 60, 94, '＋ 民間の懸賞金', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; }
     if (t > S.tLaw) { bgF(c, '#1c1814', t); docPaper(c, 90, 30, 140, 100, '刑事訴訟法'); stamp(c, t, at(S, 'L27', 2) - 0.2, 200, 110, '時効廃止', 90); yearFlash(c, t, S.tLaw + 0.2, '2010', 216, 150 - 140, '4月27日'); return { z: 1.04, fx: 160, fy: 90 }; }
-    bgF(c, '#1c1c24', t); const n = Math.min(5, 1 + Math.floor(sg(t, 0.5, 4) * 5)); for (let i = 0; i < n; i++) person(c, FAMILIES[i], 70 + i * 44, 170, { k: 'gf' + i, expr: 'sad', blink: blinkOf(t, i + 3) }); yearFlash(c, t, at(S, 'L26', 0) + 1, '2009', 216, 10, '宙の会');
+    bgF(c, '#1c1c24', t); const n = Math.min(5, 1 + Math.floor(sg(t, 0.5, 4) * 5)); R(c, 0, 148, W, 42, '#2c2c34'); for (let i = 0; i < n; i++) shadow(c, FAMILIES[i], 70 + i * 44, 150, { k: 'gf' + i, col: '#6c6c80' }); lights4(c, t, 115, 60); yearFlash(c, t, at(S, 'L26', 0) + 1, '2009', 216, 10, '宙の会');
     return { z: 1.04, fx: 160, fy: 110 };
   }
 };
