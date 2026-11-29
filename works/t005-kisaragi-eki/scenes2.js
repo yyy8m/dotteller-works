@@ -12,7 +12,7 @@ const YZ = withCuts({
   init(S) { S.tLong = at(S, 'C1', 0) - 0.3; S.tStop = at(S, 'C2', 0) - 0.3; S.tSign = at(S, 'C2', 2) - 0.3; S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
     if (t > S.tStop) { kisaragi(c, t, { sign: t > S.tSign }); walker(c, t, 100, 150, { stop: true, k: 'z1' }); return { z: 1.04 + (t > S.tSign ? 0.2 * ss(sg(t, S.tSign, S.tSign + 2)) : 0), fx: t > S.tSign ? 183 : 140, fy: 100 }; }
-    trainInside(c, t, { lights: t < S.tLong }); person(c, OL, 160, 150, { k: 'zs', blink: 2 }); R(c, 130, 126, 60, 24, '#5c7c5c'); R(c, 130, 126, 60, 3, '#7c9c7c'); if (t > S.tLong) { const m = 12 + Math.floor(sg(t, S.tLong, S.tStop) * 9); plate(c, 120, 40, m + '分　止まらない', '#f8e8b0'); }
+    trainInside(c, t, { lights: t < S.tLong }); seatBench(c, 0, 150, W); seatedFig(c, OL, 160, 150, { k: 'zs', blink: 2 }); if (t > S.tLong) { const m = 12 + Math.floor(sg(t, S.tLong, S.tStop) * 9); plate(c, 120, 40, m + '分　止まらない', '#f8e8b0'); }
     return { z: 1.03, fx: 160, fy: 100, sx: Math.round(Math.sin(t * 9) * 0.6) };
   }
 }, [['M1', OCLOSE], ['V0', OCLOSE]]);
@@ -145,7 +145,7 @@ const YI = withCuts({
   name: '次の駅', ch: 'おわりに', bgm: 'requiem',
   init(S) { S.tCheck = at(S, 'L22b', 0) - 0.3; S.tEnd = lastSe(S) + 1.0; S.dur = 1e9; },
   draw(c, t, S) {
-    trainInside(c, t, { lights: t < S.tCheck }); person(c, OL, 250, 150, { k: 'yi', blink: blinkOf(t, 5) }); R(c, 226, 126, 48, 24, '#5c7c5c');
+    trainInside(c, t, { lights: t < S.tCheck }); seatBench(c, 0, 150, W); seatedFig(c, OL, 250, 150, { k: 'yi', blink: blinkOf(t, 5) });
     if (t > S.tCheck) { c.save(); c.beginPath(); c.rect(120, 36, 88, 56); c.clip(); c.translate(120 - 140 * 0.6, 36 - 50 * 0.6); c.scale(0.6, 0.6); kisaragi(c, t, {}); c.restore(); }
     return { z: 1.04 + 0.1 * ss(sg(t, S.tCheck, S.tCheck + 4)), fx: 164, fy: 70 };
   }

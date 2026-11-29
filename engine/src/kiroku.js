@@ -510,3 +510,20 @@ function glow(c, x, y, rx, ry, col, a = 0.3) {
   const gr = c.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, `rgba(${r},${g},${b},${Math.min(1, a)})`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
   c.fillStyle = gr; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore();
 }
+
+/* ---- a modern figure sitting on a seat (Muse 連絡24): x, y = feet on the floor; the seat top is at y - 16.
+   The upper body is the standing sprite cut at the waist and lowered onto the seat; the thighs lie along the seat and the shins go down to the floor,
+   so the figure never sinks into the furniture. Draw the seat (seatBench) first, then the figure. o: { flip, s, arm, expr, blink, k } ---- */
+function seatBench(c, x, y, w, col = '#5c7c5c') { R(c, x, y - 17, w, 6, col); R(c, x, y - 17, w, 2, shadeCol(col, 1.25)); R(c, x + 2, y - 11, w - 4, 9, shadeCol(col, 0.7)); R(c, x, y - 2, w, 2, DA('#000000', 0.3)); }
+function seatedFig(c, st, x, y, o = {}) {
+  const spr = modFig(st, { f: -1, arm: o.arm || null, expr: o.expr || 'normal', blink: o.blink || 0, k: (o.k || '') + 'st' });
+  const wa = st.kid ? 47 : 37, drop = st.kid ? 2 : 5, s = o.s || 1;
+  c.save(); c.translate(Math.round(x), Math.round(y)); if (o.flip) c.scale(-1, 1); c.scale(s, s);
+  const top = -FIG_AY2 - 1 + drop, hipY = top + wa + 1;
+  c.drawImage(spr, 0, 0, 36, wa + 4, -FIG_AX2 - 1, top, 36, wa + 4);
+  const dress = st.top === 'dress', pc = dress ? (st.coat || '#4c5c7c') : (st.pants || '#3c3c44'), shin = dress ? (st.skin || '#f0c8a8') : pc;
+  R(c, -6, hipY - 1, 18, 5, shadeCol(pc, 0.8)); R(c, -6, hipY - 1, 18, 3, pc); // thighs along the seat
+  R(c, 8, hipY + 4, 4, -3 - (hipY + 4), shadeCol(shin, 0.85)); R(c, 3, hipY + 4, 4, -3 - (hipY + 4), shin); // shins down to the floor
+  R(c, 2, -3, 7, 3, st.shoes || '#2c241c'); R(c, 7, -3, 7, 3, st.shoes || '#2c241c');
+  c.restore();
+}

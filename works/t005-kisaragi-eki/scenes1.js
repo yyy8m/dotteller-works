@@ -68,6 +68,8 @@ function onnaFace(o = {}) { // a young office worker, shoulder-length hair, scar
     for (const x0 of [17, 27]) { if (o.blink === 2) { L(c, x0, 22, x0 + 4, 22, '#2c2020'); continue; } R(c, x0, 20, 4, o.scared ? 5 : 4, '#141018'); P(c, x0 + 1, 20, '#f8f8f8'); }
     L(c, 16, 17, 21, o.scared ? 18 : 17, '#2c2018'); L(c, 27, o.scared ? 18 : 17, 32, 17, '#2c2018'); if (o.scared) E(c, 24, 31, 2, 1.5, '#8c4c4c'); else R(c, 22, 31, 4, 1, '#c86c6c');
     E(c, 16, 28, 2, 1, '#f0b0a8'); E(c, 32, 28, 2, 1, '#f0b0a8');
+    // the neck (Muse 連絡25): drawn after the hair so the head joins the shoulders; the collar starts below it
+    PF(c, [2, 48, 6, 39, 42, 39, 46, 48], '#5c5c6c'); R(c, 21, 33, 6, 7, sk); R(c, 21, 34, 6, 2, '#c8907a'); L(c, 21, 35, 21, 39, '#d8a08a'); L(c, 26, 35, 26, 39, '#d8a08a'); PF(c, [18, 39, 24, 45, 30, 39], '#f0ece4');
   });
 }
 function roujinFace(o = {}) { // the old man by the tracks: white stubble, deep lines, eyes in shadow

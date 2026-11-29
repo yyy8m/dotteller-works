@@ -1357,6 +1357,23 @@ function glow(c, x, y, rx, ry, col, a = 0.3) {
   c.fillStyle = gr; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore();
 }
 
+/* ---- a modern figure sitting on a seat (Muse 連絡24): x, y = feet on the floor; the seat top is at y - 16.
+   The upper body is the standing sprite cut at the waist and lowered onto the seat; the thighs lie along the seat and the shins go down to the floor,
+   so the figure never sinks into the furniture. Draw the seat (seatBench) first, then the figure. o: { flip, s, arm, expr, blink, k } ---- */
+function seatBench(c, x, y, w, col = '#5c7c5c') { R(c, x, y - 17, w, 6, col); R(c, x, y - 17, w, 2, shadeCol(col, 1.25)); R(c, x + 2, y - 11, w - 4, 9, shadeCol(col, 0.7)); R(c, x, y - 2, w, 2, DA('#000000', 0.3)); }
+function seatedFig(c, st, x, y, o = {}) {
+  const spr = modFig(st, { f: -1, arm: o.arm || null, expr: o.expr || 'normal', blink: o.blink || 0, k: (o.k || '') + 'st' });
+  const wa = st.kid ? 47 : 37, drop = st.kid ? 2 : 5, s = o.s || 1;
+  c.save(); c.translate(Math.round(x), Math.round(y)); if (o.flip) c.scale(-1, 1); c.scale(s, s);
+  const top = -FIG_AY2 - 1 + drop, hipY = top + wa + 1;
+  c.drawImage(spr, 0, 0, 36, wa + 4, -FIG_AX2 - 1, top, 36, wa + 4);
+  const dress = st.top === 'dress', pc = dress ? (st.coat || '#4c5c7c') : (st.pants || '#3c3c44'), shin = dress ? (st.skin || '#f0c8a8') : pc;
+  R(c, -6, hipY - 1, 18, 5, shadeCol(pc, 0.8)); R(c, -6, hipY - 1, 18, 3, pc); // thighs along the seat
+  R(c, 8, hipY + 4, 4, -3 - (hipY + 4), shadeCol(shin, 0.85)); R(c, 3, hipY + 4, 4, -3 - (hipY + 4), shin); // shins down to the floor
+  R(c, 2, -3, 7, 3, st.shoes || '#2c241c'); R(c, 7, -3, 7, 3, st.shoes || '#2c241c');
+  c.restore();
+}
+
 /* ================= 都市伝説 #005 きさらぎ駅: helpers, cast, places, props & portraits ================= */
 const ln = (S, id) => S.lines.find(l => l.id === id);
 const at = (S, id, k = 0, def = 1e9) => { const l = ln(S, id); return l ? l.t0 + l.segs[Math.min(k, l.segs.length - 1)].a : def; };
@@ -1427,6 +1444,8 @@ function onnaFace(o = {}) { // a young office worker, shoulder-length hair, scar
     for (const x0 of [17, 27]) { if (o.blink === 2) { L(c, x0, 22, x0 + 4, 22, '#2c2020'); continue; } R(c, x0, 20, 4, o.scared ? 5 : 4, '#141018'); P(c, x0 + 1, 20, '#f8f8f8'); }
     L(c, 16, 17, 21, o.scared ? 18 : 17, '#2c2018'); L(c, 27, o.scared ? 18 : 17, 32, 17, '#2c2018'); if (o.scared) E(c, 24, 31, 2, 1.5, '#8c4c4c'); else R(c, 22, 31, 4, 1, '#c86c6c');
     E(c, 16, 28, 2, 1, '#f0b0a8'); E(c, 32, 28, 2, 1, '#f0b0a8');
+    // the neck (Muse 連絡25): drawn after the hair so the head joins the shoulders; the collar starts below it
+    PF(c, [2, 48, 6, 39, 42, 39, 46, 48], '#5c5c6c'); R(c, 21, 33, 6, 7, sk); R(c, 21, 34, 6, 2, '#c8907a'); L(c, 21, 35, 21, 39, '#d8a08a'); L(c, 26, 35, 26, 39, '#d8a08a'); PF(c, [18, 39, 24, 45, 30, 39], '#f0ece4');
   });
 }
 function roujinFace(o = {}) { // the old man by the tracks: white stubble, deep lines, eyes in shadow
@@ -1462,7 +1481,7 @@ const YZ = withCuts({
   init(S) { S.tLong = at(S, 'C1', 0) - 0.3; S.tStop = at(S, 'C2', 0) - 0.3; S.tSign = at(S, 'C2', 2) - 0.3; S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
     if (t > S.tStop) { kisaragi(c, t, { sign: t > S.tSign }); walker(c, t, 100, 150, { stop: true, k: 'z1' }); return { z: 1.04 + (t > S.tSign ? 0.2 * ss(sg(t, S.tSign, S.tSign + 2)) : 0), fx: t > S.tSign ? 183 : 140, fy: 100 }; }
-    trainInside(c, t, { lights: t < S.tLong }); person(c, OL, 160, 150, { k: 'zs', blink: 2 }); R(c, 130, 126, 60, 24, '#5c7c5c'); R(c, 130, 126, 60, 3, '#7c9c7c'); if (t > S.tLong) { const m = 12 + Math.floor(sg(t, S.tLong, S.tStop) * 9); plate(c, 120, 40, m + '分　止まらない', '#f8e8b0'); }
+    trainInside(c, t, { lights: t < S.tLong }); seatBench(c, 0, 150, W); seatedFig(c, OL, 160, 150, { k: 'zs', blink: 2 }); if (t > S.tLong) { const m = 12 + Math.floor(sg(t, S.tLong, S.tStop) * 9); plate(c, 120, 40, m + '分　止まらない', '#f8e8b0'); }
     return { z: 1.03, fx: 160, fy: 100, sx: Math.round(Math.sin(t * 9) * 0.6) };
   }
 }, [['M1', OCLOSE], ['V0', OCLOSE]]);
@@ -1595,7 +1614,7 @@ const YI = withCuts({
   name: '次の駅', ch: 'おわりに', bgm: 'requiem',
   init(S) { S.tCheck = at(S, 'L22b', 0) - 0.3; S.tEnd = lastSe(S) + 1.0; S.dur = 1e9; },
   draw(c, t, S) {
-    trainInside(c, t, { lights: t < S.tCheck }); person(c, OL, 250, 150, { k: 'yi', blink: blinkOf(t, 5) }); R(c, 226, 126, 48, 24, '#5c7c5c');
+    trainInside(c, t, { lights: t < S.tCheck }); seatBench(c, 0, 150, W); seatedFig(c, OL, 250, 150, { k: 'yi', blink: blinkOf(t, 5) });
     if (t > S.tCheck) { c.save(); c.beginPath(); c.rect(120, 36, 88, 56); c.clip(); c.translate(120 - 140 * 0.6, 36 - 50 * 0.6); c.scale(0.6, 0.6); kisaragi(c, t, {}); c.restore(); }
     return { z: 1.04 + 0.1 * ss(sg(t, S.tCheck, S.tCheck + 4)), fx: 164, fy: 70 };
   }
@@ -1659,18 +1678,20 @@ const S0 = {
     // scroll unrolling
     // scroll: wide enough for the title and the subtitle (split at the full-width space if it is long)
     const fit = cached('scrollFit', () => {
-      const ts = [32, 24, 16].find(z => textSpr(WORK.title, z, BR.ink).width - 2 <= 184) || 16;
+      // a long title with a full-width space is drawn on two lines (e.g. 八王子スーパー　強盗殺人事件)
+      const two = textSpr(WORK.title, 16, BR.ink).width - 2 > 184 && WORK.title.includes('　'), tl = two ? WORK.title.split('　') : [WORK.title];
+      const ts = [32, 24, 16].find(z => tl.every(x => textSpr(x, z, BR.ink).width - 2 <= 184)) || 16;
       let sub = [WORK.author]; if (textSpr(WORK.author, 16, BR.ink).width - 2 > 184 && WORK.author.includes('　')) sub = WORK.author.split('　');
-      const need = Math.max(textSpr(WORK.title, ts, BR.ink).width, ...sub.map(x => textSpr(x, 16, BR.ink).width)) + 20;
-      return { ts, sub, w: clamp(need, 170, 200) };
+      const need = Math.max(...tl.map(x => textSpr(x, ts, BR.ink).width), ...sub.map(x => textSpr(x, 16, BR.ink).width)) + 20;
+      return { ts, sub, tl, w: clamp(need, 170, 200) };
     });
     const cx = 310 - fit.w / 2, k = eOut(sg(t, 0.6, 1.5)), sw = Math.round(fit.w * k), sx = cx - sw / 2;
     if (k > 0) {
       R(c, sx, 64, sw, 92, BR.paper); c.fillStyle = DP(BR.paper, BR.paper2, 3); c.fillRect(sx, 64, sw, 92);
       R(c, sx, 66, sw, 1, BR.paper2); R(c, sx, 153, sw, 1, BR.paper2);
       if (k > 0.85) {
-        const ts = fit.ts, a = sg(t, 1.3, 1.9), tw = textSpr(WORK.title, ts, BR.ink).width, ty = fit.sub.length > 1 ? 74 : 82;
-        if (a > 0) { const s = ditherFade(textSpr(WORK.title, ts, BR.ink), a, 'ttl'); c.drawImage(s, Math.round(cx - tw / 2), ty + (32 - ts) / 2); }
+        const ts = fit.ts, a = sg(t, 1.3, 1.9), ty = fit.tl.length > 1 ? 70 : fit.sub.length > 1 ? 74 : 82;
+        if (a > 0) fit.tl.forEach((x, i) => { const tw = textSpr(x, ts, BR.ink).width, s = ditherFade(textSpr(x, ts, BR.ink), a, 'ttl' + i); c.drawImage(s, Math.round(cx - tw / 2), ty + i * (ts + 4) + (fit.tl.length > 1 ? 0 : (32 - ts) / 2)); });
         if (t > 1.8) fit.sub.forEach((x, i) => TX(c, x, cx - textSpr(x, 16, BR.ink).width / 2, (fit.sub.length > 1 ? 112 : 126) + i * 18, BR.ink, 16, null));
       }
       for (const ex of [sx - 5, sx + sw]) { R(c, ex, 58, 5, 104, '#5c3c24'); R(c, ex + 1, 58, 1, 104, '#8c6440'); R(c, ex - 1, 56, 7, 3, BR.orange); R(c, ex - 1, 161, 7, 3, BR.orange); }
@@ -1714,7 +1735,8 @@ function drawSubs(f, st, cx, yBottom, perLine, lh, face, size = 16, maxL = 3) {
   if (lines.length > maxL) { const last = Math.max(maxL, lines.findLastIndex(x => x[1]) + 1); lines = lines.slice(last - maxL, last); }
   const y0 = yBottom - lines.length * lh;
   f.fillStyle = DA('#000000', 0.55); f.fillRect(0, y0 - 8, f.canvas.width, lines.length * lh + 12);
-  lines.forEach(([l, v], i) => { const w = textSpr(l, size, '#fff').width - 2; if (v) outlineText(f, v, cx - w / 2, y0 + i * lh, C.white, size, size > 16 ? 3 : 2); });
+  const maxW = f.canvas.width * 0.92; // >=4% margin on each side (Muse 連絡20): a line that is still too wide is drawn smaller
+  lines.forEach(([l, v], i) => { const z = [size, 20, 16].find(q => textSpr(l, q, '#fff').width - 2 <= maxW) || 16, w = textSpr(l, z, '#fff').width - 2; if (v) outlineText(f, v, cx - w / 2, y0 + i * lh + (size - z) / 2, C.white, z, z > 16 ? 3 : 2); });
   if (face) { const fx = 8, fy = y0 - 8 - 54; R(f, fx - 2, fy - 2, 52, 52, '#000000'); R(f, fx - 1, fy - 1, 50, 50, BR.cream); R(f, fx, fy, 48, 48, (SPK[st.spk] || { bg: ['#222', '#444'] }).bg[0]); f.drawImage(st.face, fx - 1, fy - 1); outlineText(f, st.name, fx + 56, fy + 30, C.uiY, 16, 1); }
 }
 /* wide video: the game's dialog window (chunky 2x frame, name plate, face, typewriter text, blinking ▼) */
@@ -1763,35 +1785,36 @@ function composeFrame(mode, T) {
     // hook (top)
     logoAt(f, 10, 8, 16, t); const ser = SERIES[WORK.series].name + ' #' + WORK.no; TX(f, ser, 350 - textSpr(ser, 16, BR.orange).width, 8, BR.orange, 16, null);
     const hook = (typeof HOOK !== 'undefined' && HOOK) || [WORK.title];
-    hook.forEach((h, i) => { const size = textSpr(h, 32, '#fff').width - 2 <= 344 ? 32 : 24, w = textSpr(h, size, '#fff').width - 2; outlineText(f, h, 180 - w / 2, 34 + i * 44, i === hook.length - 1 && hook.length > 1 ? '#ff3c3c' : C.white, size, 3); });
+    hook.forEach((h, i) => { const size = [32, 24, 20, 16].find(z => textSpr(h, z, '#fff').width - 2 <= 328) || 16, w = textSpr(h, size, '#fff').width - 2; /* Muse 連絡20: >=4% side margins */ outlineText(f, h, 180 - w / 2, 34 + i * 44, i === hook.length - 1 && hook.length > 1 ? '#ff3c3c' : C.white, size, 3); });
   }
   // scene: 180x180 around the camera focus, x2
   const fx = (window.__focus || [160, 120])[0]; let sx = Math.round(clamp(fx - 90, 0, W - 180));
   const Sc = T >= 0 && TL ? TL.scenes[sceneAt(T)] : null; let fit = !!(Sc && Sc.sc.tallFit);
   if (!fit && window.__txtScreen) { // text that the 180-px crop would cut: shift the crop to hold it, or show the whole width
     const rs = window.__txtScreen.filter(r => r[3] > 2 && r[1] < 178 && r[2] > 2 && r[0] < W - 2);
-    if (rs.length) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
+    if (rs.length) fit = true; // any scene text: show the whole width so the crop never cuts a caption (Muse 連絡20)
+    if (rs.length && !fit) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
       if (tlo < sx || thi > sx + 180) { if (hi - lo <= 180) sx = Math.round(clamp(tlo < sx ? lo : hi - 180, 0, W - 180)); else fit = true; window.__tallAdj = (window.__tallAdj || 0) + 1; } } }
   if (fit) { R(f, 0, 132, 360, 360, '#000000'); f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); } // whole width (text that must not be cut)
   else f.drawImage(cv, sx, 0, 180, 180, 0, 132, 360, 360);
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
-  if (st) { drawSubs(f, st, 180, 604, 14, 28, false, 24, 3); outlineText(f, st.name, 12, 498, C.uiY, 16, 1); }
+  if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
   return fc;
 }
 
 /* ================= audio: synthesized BGM / SFX, embedded voices ================= */
 const AU = { ctx: null };
-const NOTE = n => 440 * Math.pow(2, (n - 69) / 12); // midi -> Hz
+const NOTE = n => 440 * Math.pow(2, (n + (AU.tr || 0) - 69) / 12); // midi -> Hz (AU.tr: per-work transposition, set only while BGM steps run)
 function audioInit(given) {
   const ac = given || new (window.AudioContext || window.webkitAudioContext)();
   AU.ctx = ac;
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.connect(ac.destination);
   AU.master = ac.createGain(); AU.master.gain.value = 0.9; AU.master.connect(comp);
   AU.duck = ac.createGain(); AU.duck.connect(AU.master);
-  AU.bgm = ac.createGain(); AU.bgm.gain.value = 0.75; AU.bgm.connect(AU.duck);
+  AU.bgm = ac.createGain(); AU.bgm.gain.value = 2.0; /* Muse 連絡19: BGM was ~-20 dB under the narration */ AU.bgm.connect(AU.duck);
   AU.sfx = ac.createGain(); AU.sfx.gain.value = 0.6; AU.sfx.connect(AU.master);
   AU.voice = ac.createGain(); AU.voice.gain.value = 1.0; AU.voice.connect(AU.master);
   // reverb for music
@@ -1887,21 +1910,21 @@ const STYLES = {
   /* ---- 記録 (true stories) ---- */
   /* ---- 記録 (true stories): 8-bit horror, triangle bass + square lead + noise drums ---- */
   eerie: { bpm: 76, step(i, w, d) { // slow exploration: triangle pedal, detuned square motif, wind
-    const s = i % 16, bar = Math.floor(i / 16), sd = 60 / 76 / 4, root = [45, 45, 44, 41][bar % 4];
+    const s = i % 16, bar = Math.floor(i / 16), sd = 60 / 76 / 4, root = [45, 45, 44, 41, 45, 48, 47, 44][bar % 8];
     if (s === 0) { tone(d, w, NOTE(root - 12), sd * 15, { type: 'triangle', a: 0.05, sus: 1, d: 0.1, r: 0.3, v: 0.11 }); noise(d, w, sd * 16, { type: 'bandpass', f: 500 + (bar % 3) * 160, f2: 280, q: 3, a: 1.2, sus: 1, d: 0.4, r: 0.8, v: 0.035 }); }
     const mel = [[69, 0, 0, 72, 0, 71, 0, 0, 68, 0, 0, 0, 64, 0, 0, 0], [69, 0, 0, 72, 0, 75, 0, 74, 0, 0, 71, 0, 0, 0, 0, 0]][bar % 2];
     const n = mel[s]; if (n && bar % 4 !== 3) { tone(d, w, NOTE(n), sd * 2.6, { type: 'square', lp: 1800, v: 0.03 }); tone(d, w + 0.012, NOTE(n) * 1.01, sd * 2.4, { type: 'square', lp: 1400, v: 0.016 }); }
     if (s === 12 && bar % 2) tone(d, w, NOTE(93), 0.6, { type: 'square', f2: NOTE(92), v: 0.012, rev: 1 });
   } },
   pulse: { bpm: 84, step(i, w, d) { // investigation: heartbeat kick, ticking hats, minor arpeggio
-    const s = i % 16, bar = Math.floor(i / 16), ch = [[57, 60, 64], [56, 60, 63], [53, 57, 60], [52, 56, 59]][bar % 4];
+    const s = i % 16, bar = Math.floor(i / 16), ch = [[57, 60, 64], [56, 60, 63], [53, 57, 60], [52, 56, 59], [57, 60, 64], [60, 63, 67], [58, 62, 65], [52, 56, 59]][bar % 8];
     if (s === 0 || s === 3) { tone(d, w, 70, 0.14, { f2: 42, v: s ? 0.22 : 0.32 }); }
     if (s % 2 === 1) noise(d, w, 0.025, { type: 'highpass', f: 7000, v: s % 4 === 3 ? 0.05 : 0.028 });
     if (s % 2 === 0) tone(d, w, NOTE(ch[(s / 2) % 3] - 12), 0.11, { type: 'triangle', v: 0.09 });
     if (s === 8 || s === 14) tone(d, w, NOTE(ch[2] + 12), 0.12, { type: 'square', lp: 2200, v: 0.024 });
     if (s === 0 && bar % 4 === 3) tone(d, w, NOTE(ch[0] + 24), 0.5, { type: 'square', f2: NOTE(ch[0] + 23), lp: 2400, v: 0.022 });
   } },
-  dread: { bpm: 132, step(i, w, d) { // the crime: driving bass, snare, stabbing square chords
+  chase: { bpm: 132, step(i, w, d) { // (was a duplicate 'dread' that never played) a chase: driving bass, snare, stabbing square chords
     const s = i % 16, bar = Math.floor(i / 16), bs = [40, 40, 52, 40, 40, 51, 40, 40, 40, 40, 52, 40, 43, 42, 41, 40];
     tone(d, w, NOTE(bs[s] - 12 + (bar % 4 === 3 ? 1 : 0)), 0.1, { type: 'triangle', v: 0.12 });
     if (s === 4 || s === 12) noise(d, w, 0.09, { type: 'bandpass', f: 1800, q: 0.8, v: 0.14 });
@@ -1911,7 +1934,7 @@ const STYLES = {
     if (bar % 2 && s >= 8) tone(d, w, NOTE([76, 75, 74, 73, 72, 71, 70, 69][s - 8]), 0.08, { type: 'square', lp: 3000, v: 0.02 });
   } },
   requiem: { bpm: 60, step(i, w, d) { // aftermath: slow minor chorale on squares, triangle bass, a bell
-    const bar = Math.floor(i / 16), s = i % 16, sd = 60 / 60 / 4, ch = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]][bar % 4];
+    const bar = Math.floor(i / 16), s = i % 16, sd = 60 / 60 / 4, ch = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59], [57, 60, 64], [50, 53, 57], [52, 55, 59], [52, 56, 59]][bar % 8];
     if (s === 0) { tone(d, w, NOTE(ch[0] - 24), sd * 15, { type: 'triangle', a: 0.05, sus: 1, d: 0.2, r: 0.5, v: 0.1 }); for (const n of ch) tone(d, w, NOTE(n), sd * 15, { type: 'square', lp: 1100, a: 0.3, sus: 1, d: 0.3, r: 0.8, v: 0.012 }); }
     const mel = [76, 0, 0, 74, 72, 0, 0, 0, 71, 0, 72, 0, 74, 0, 0, 0]; const n = mel[s]; if (n && bar % 2 === 0) tone(d, w, NOTE(n), sd * 3, { type: 'square', lp: 2000, v: 0.022, rev: 1 });
     if (s === 0 && bar % 4 === 0) bell(d, w, NOTE(ch[2] + 12), 0.03);
@@ -1923,7 +1946,7 @@ const STYLES = {
   } },
   dread: { bpm: 84, step(i, w, d) { // low ostinato + ticking, for the crimes
     const s = i % 16, bar = Math.floor(i / 16), bs = [40, 0, 40, 41, 0, 40, 0, 0, 40, 0, 40, 43, 0, 41, 0, 0];
-    if (bs[s]) tone(d, w, NOTE(bs[s] - 12 + (bar % 4 === 3 ? 1 : 0)), 0.22, { type: 'sawtooth', lp: 500, v: 0.07 });
+    if (bs[s]) tone(d, w, NOTE(bs[s] - 12 + [0, 0, 0, 1, 3, 3, 1, 1][bar % 8]), 0.22, { type: 'sawtooth', lp: 500, v: 0.08 });
     if (s % 4 === 0) noise(d, w, 0.02, { type: 'highpass', f: 6000, v: 0.06 });
     if (s === 0 && bar % 2 === 0) for (const n of [64, 65]) tone(d, w, NOTE(n), 2.6, { type: 'sawtooth', lp: 1400, a: 0.8, sus: 1, d: 0.3, r: 0.6, v: 0.016, trem: 7 });
   } },
@@ -1984,15 +2007,18 @@ function bgmStart(tracks, T0) {
     if (isFinite(b)) { if (tr.cut) { g.gain.setValueAtTime(1, b - 0.02); g.gain.linearRampToValueAtTime(0.0001, b); } else { g.gain.setValueAtTime(1, b - (tr.fout || 1.2)); g.gain.linearRampToValueAtTime(0.0001, b); } }
     return Object.assign({ g, A: a, B: b, next: 0 }, tr);
   });
+  // per-work variation (Muse 連絡19): tempo x0.94–1.06 and a transposition of -2..+3 semitones from the work number
+  const no = parseInt((typeof WORK !== 'undefined' && WORK.no) || '0', 10) || 0, VAR = { tempo: [1, 0.94, 1.04, 0.97, 1.06][no % 5], tr: [0, 2, -2, 3, 1, -1][no % 6] };
+  const stepV = (st, k, w, g) => { AU.tr = VAR.tr; try { st.step(k, w, g); } finally { AU.tr = 0; } };
   const tick = () => {
     const now = ac.currentTime, ahead = now + 0.3;
     for (const tr of BGM.tracks) {
-      const st = STYLES[tr.style], sd = 60 / st.bpm / 4;
-      while (true) { const w = tr.A + tr.next * sd; if (w > ahead || w > tr.B) break; if (w >= now - 0.05) st.step(tr.next, Math.max(w, now), tr.g); tr.next++; }
+      const st = STYLES[tr.style], sd = 60 / (st.bpm * VAR.tempo) / 4;
+      while (true) { const w = tr.A + tr.next * sd; if (w > ahead || w > tr.B) break; if (w >= now - 0.05) stepV(st, tr.next, Math.max(w, now), tr.g); tr.next++; }
     }
   };
   if (BGM.all) { // offline test: schedule everything now
-    for (const tr of BGM.tracks) { const st = STYLES[tr.style], sd = 60 / st.bpm / 4; for (let k = 0; ; k++) { const w = tr.A + k * sd; if (w > tr.B || w > BGM.all) break; st.step(k, w, tr.g); } }
+    for (const tr of BGM.tracks) { const st = STYLES[tr.style], sd = 60 / (st.bpm * VAR.tempo) / 4; for (let k = 0; ; k++) { const w = tr.A + k * sd; if (w > tr.B || w > BGM.all) break; stepV(st, k, w, tr.g); } }
     return;
   }
   tick(); BGM.timer = setInterval(tick, 50);
@@ -2127,7 +2153,7 @@ function scheduleAll(T0) {
     if (L0) { ev(s0 + L0.t0 - 0.25, 'open'); ev(s0 + Ll.se + 0.7, 'close'); }
     for (const Ln of S.lines) {
       const src = ac.createBufferSource(); src.buffer = Ln.buf; src.connect(AU.voice); src.start(T0 + s0 + Ln.t0);
-      AU.duck.gain.setTargetAtTime(0.32, T0 + s0 + Ln.t0 - 0.15, 0.08); AU.duck.gain.setTargetAtTime(1, T0 + s0 + Ln.se + 0.25, 0.35);
+      AU.duck.gain.setTargetAtTime(0.6, T0 + s0 + Ln.t0 - 0.15, 0.08); /* Muse 連絡19: duck floor 0.32 -> 0.6 so the BGM stays audible */ AU.duck.gain.setTargetAtTime(1, T0 + s0 + Ln.se + 0.25, 0.35);
     }
     if (S.sc.sfx) S.sc.sfx(S, (t, f, ...a) => ev(s0 + t, f, ...a));
   });
