@@ -1,7 +1,10 @@
 {
- "youtube_main": "https://youtu.be/tyek85RciAA",
+ "youtube_main": "https://youtu.be/AasOe9eRbK0",
  "youtube_short": "https://youtu.be/7uG2i_okqPg",
  "playlist_id": "PLfj64XjirCds",
  "blog_post_id": "3859475195498647433",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-toshi-009-hasshaku.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-toshi-009-hasshaku.html",
+ "retired_mains": [
+  "https://youtu.be/tyek85RciAA"
+ ]
 }
