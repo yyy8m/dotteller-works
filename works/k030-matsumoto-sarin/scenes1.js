@@ -22,6 +22,7 @@ function bgF(c, col, t = 0) { c.drawImage(cached('bgF' + col, () => { const [cv,
 const beat = (S, t, ids) => { let cur = ids[0]; for (const id of ids) if (t > at(S, id, 0) - 0.3) cur = id; return cur; };
 
 /* ---- cast (1994) ---- */
+const WIFE = { id: 'wf', top: 'dress', coat: '#8c7c8c', skin: '#e8c8ac', hair: '#3c2c24', hairStyle: 'curly', shoes: '#2c2c2c' };
 const KONO = { id: 'kn', top: 'shirt', coat: '#c8c8c0', pants: '#4c4c54', shoes: '#2c2c2c', skin: '#e0c0a0', hair: '#2c2420', hairStyle: 'side' };
 const POL = { id: 'po', top: 'uniform', coat: '#2c3444', pants: '#2c3444', shoes: '#141414', skin: '#d8ac88', hair: '#1c1814', hat: 'police', hatCol: '#1c2434' };
 const DETS = ['#3c3c44', '#4c4438', '#2c3440'].map((col, i) => ({ id: 'dt' + i, top: 'jacket', coat: col, shirt: '#e8e4d8', tie: '#2c2c2c', pants: col, shoes: '#141414', skin: '#d0a07c', hair: '#1c1814', hairStyle: 'short' }));

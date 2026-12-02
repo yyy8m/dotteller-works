@@ -2,7 +2,7 @@
 const EXPR = {};
 ['L35', 'L36', 'L37'].forEach(id => EXPR[id] = [[0, 'sad']]);
 const SPEAKERS_EXTRA = { kono: { name: '河野義行さん', bg: ['#2c3444', '#5c6c7c'] } };
-const HOOK = ['松本サリン事件', '通報した人が、犯人扱いされた'];
+const HOOK = ['松本サリン事件', '無実の通報者が、犯人扱いされた'];
 const PLAN_FULL = [
   { sc: MSZ, pre: 0.8, items: ['C0', 1.2, 'C1', 1.3, 'C2'], tr: 'fromBlack', td: 0.6 },
   { sc: S0, pre: 0.8, items: ['L0'], tr: 'white', td: 1.0 },
