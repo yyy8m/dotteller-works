@@ -41,7 +41,7 @@ function superFront(c, t, o = {}) {
 function superInside(c, t, o = {}) {
   R(c, 0, 0, W, H, '#e8e4d8'); R(c, 0, 0, W, 14, '#c8c4b8'); for (let i = 0; i < 4; i++) R(c, 20 + i * 80, 4, 40, 4, '#f8f8f0');
   for (let i = 0; i < 3; i++) { const x = 10 + i * 100; R(c, x, 40, 80, 70, '#b8a88c'); for (let r = 0; r < 4; r++) { R(c, x, 50 + r * 16, 80, 2, '#8c7c64'); for (let k = 0; k < 8; k++) R(c, x + 3 + k * 10, 42 + r * 16, 7, 8, ['#c84c3c', '#e8c848', '#5c9c5c', '#5c7cc8', '#f0f0e8'][(k + r + i) % 5]); } }
-  if (o.sale) { R(c, 100, 30, 120, 18, '#c81818'); TX(c, '涼風セール', 120, 31, '#f8f8f0', 16, null); }
+  if (o.sale) { R(c, 100, 46, 120, 18, '#c81818'); TX(c, '涼風セール', 120, 47, '#f8f8f0', 16, null); }
   R(c, 0, 120, W, 70, '#c8c0b0'); for (let i = 0; i < 2; i++) { R(c, 200 + i * 60, 112, 40, 20, '#5c5c64'); R(c, 204 + i * 60, 104, 16, 10, '#2c2c34'); }
 }
 // the bon-odori in the park: a yagura with lanterns, drum, dancers (shadow figures) circling
