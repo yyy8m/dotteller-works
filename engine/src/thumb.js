@@ -54,10 +54,10 @@ function thumbBigFace(c, o, t = 0) {
   // left side darkened smoothly so the words stand out
   g = c.createLinearGradient(0, 0, 200, 0); g.addColorStop(0, 'rgba(0,0,0,0.7)'); g.addColorStop(0.75, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 200, TH);
   const tl = o.title || [WORK.title]; let y = 12;
-  tl.forEach(line => { const sz = thumbFit(line, 164, 48); thumbText(c, line, 10, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 8; });
-  if (o.hook) { const sz = thumbFit(o.hook, 164, 24), hw = thumbW(o.hook, sz); R(c, 6, y + 1, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 11, y + 5, sz, o.hcol || '#ffffff', '#000000', 2); }
+  tl.forEach(line => { const sz = thumbFit(line, 160, 48); thumbText(c, line, 20, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 8; });
+  if (o.hook) { const sz = thumbFit(o.hook, 160, 24), hw = thumbW(o.hook, sz); R(c, 14, y + 1, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, y + 5, sz, o.hcol || '#ffffff', '#000000', 2); }
   const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
-  R(c, TW - lw - 12, TH - 22, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TW - lw - 7, TH - 20, BR.cream, 16, null);
+  R(c, TW - lw - 20, TH - 28, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TW - lw - 15, TH - 26, BR.cream, 16, null);
 }
 
 /* ---- vertical thumbnail for Shorts: 180x320 (x6 = 1080x1920) built from the same options as the big-face thumbnail ---- */
@@ -79,8 +79,8 @@ function drawThumbTall(t = 0) {
   g = c.createLinearGradient(0, 0, 0, 190); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.7, 'rgba(0,0,0,0.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, TTW, 190);
   // title, centred, each line as big as fits
   const tl = o.title || [WORK.title]; let y = TT_SAFE + 4;
-  tl.forEach(line => { const sz = thumbFit(line, 164, 42); thumbText(c, line, TTW / 2 - thumbW(line, sz) / 2, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 6; });
-  if (o.hook) { const sz = thumbFit(o.hook, 160, 24), hw = thumbW(o.hook, sz), hx = TTW / 2 - hw / 2 - 5; R(c, hx, y + 2, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, hx + 5, y + 6, sz, o.hcol || '#ffffff', '#000000', 2); }
+  tl.forEach(line => { const sz = thumbFit(line, 150, 42); thumbText(c, line, TTW / 2 - thumbW(line, sz) / 2, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 6; });
+  if (o.hook) { const sz = thumbFit(o.hook, 148, 24), hw = thumbW(o.hook, sz), hx = TTW / 2 - hw / 2 - 5; R(c, hx, y + 2, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, hx + 5, y + 6, sz, o.hcol || '#ffffff', '#000000', 2); }
   const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
   R(c, TTW - lw - 12, TTH - TT_SAFE - 22, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TTW - lw - 7, TTH - TT_SAFE - 20, BR.cream, 16, null);
   return tc;

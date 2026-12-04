@@ -1,5 +1,5 @@
 {
- "youtube_main": "https://youtu.be/ostPAtPyneE",
+ "youtube_main": "https://youtu.be/SVz5S51D22E",
  "youtube_short": "https://youtu.be/0WsU1JqpQKw",
  "playlist_id": "PLB1Jw-JyKW5k",
  "blog_post_id": "7201947387625714635",
@@ -9,5 +9,9 @@
  ],
  "fix_candidates_2026-12-03": {
   "main": "https://youtu.be/SVz5S51D22E"
- }
+ },
+ "retired_mains": [
+  "https://youtu.be/ostPAtPyneE"
+ ],
+ "swapped_2026-12-03": "連絡30の差し替え候補を運営側が公開（旧本編 ostPAtPyneE は削除済み）"
 }
