@@ -128,7 +128,7 @@ function drawDialog(c, T) {
   if (Ln.spk === 'buddha') halo(c, 38, 200, 17, T); else if (Ln.spk === 'narrator') { for (let i = 0; i < 7; i++) { const yy = 228 - fr(T * 0.3 + i / 7) * 50; P(c, 16 + i * 7 + Math.sin(T * 2 + i) * 2, yy, i & 1 ? C.gold0 : '#fcf4dc'); } } else if (Ln.spk === 'lamp') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.35 + i / 6), yy = 228 - u * 48; if (u < 0.9) P(c, 20 + i * 7 + Math.sin(T * 2.5 + i) * 2, yy, i & 1 ? '#f8c860' : '#f49a1c'); } } else if (Ln.spk === 'uwasa') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.25 + i / 6), yy = 228 - u * 48; if (u < 0.92) P(c, 18 + i * 8 + Math.sin(T * 1.7 + i * 2) * 3, yy, i & 1 ? '#b88cf8' : '#e8242c'); } } else if (Ln.spk === 'kandata') { for (let i = 0; i < 6; i++) { const yy = 228 - fr(T * 0.5 + i / 6) * 50; P(c, 18 + i * 8, yy, C.hell5); } } else { for (let i = 0; i < 5; i++) { if ((Math.floor(T * 3) + i) % 4) P(c, 18 + i * 9, 184 + (i * 13 % 36), C.white); } }
   let mouth = 0;
   if (lt > Ln.ss - 0.02 && lt < Ln.se - Ln.t0 + 0.08 && lt >= 0) { const v = Ln.env[Math.floor(lt * 60)] || 0; mouth = v > 0.5 ? 2 : v > 0.16 ? 1 : 0; }
-  let ex = 'normal'; const si = segIndex(Ln, lt); for (const [sx, e] of EXPR[Ln.id]) if (si >= sx && lt >= 0) ex = e;
+  let ex = 'normal'; const si = segIndex(Ln, lt); for (const [sx, e] of (EXPR[Ln.id] || [])) if (si >= sx && lt >= 0) ex = e;
   const breath = Math.round(Math.sin(T * 2.4) * 0.7);
   const fs = facePortrait(Ln.spk, { t: T, mouth, blink: blinkOf(T, Ln.spk.length * 7), expr: ex });
   c.drawImage(fs, 13, 180 + breath);
