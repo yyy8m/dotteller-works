@@ -27,7 +27,7 @@ required environment variables (set them as environment secrets, never in the re
                    https://www.googleapis.com/auth/youtube)
   BLOGGER_BLOG_ID   (default: 6071876282678666099)
 """
-import glob, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import glob, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BLOG_ID = os.environ.get('BLOGGER_BLOG_ID', '6071876282678666099')
@@ -58,8 +58,21 @@ def links(state):
     if L['MAIN_URL']: L['MAIN_EMBED_URL'] = 'https://www.youtube.com/embed/' + yt_id(L['MAIN_URL'])
     if state.get('playlist_id'): L['PLAYLIST_URL'] = 'https://www.youtube.com/playlist?list=' + state['playlist_id']
     cp = os.path.join(WORK_DIR or '', 'build', 'chapters.txt')
+    if WORK_DIR and not os.path.exists(cp) and os.path.exists(os.path.join(WORK_DIR, 'index.html')):
+        # build/ is not in git: a work built in another session has no chapters.txt -> make it from the scene timeline
+        # (Muse 連絡32: without this the "▼ チャプター" heading went out with an empty table)
+        subprocess.run(['node', os.path.join(ROOT, 'engine', 'tools', 'chapters.js'), WORK_DIR], check=False)
     if WORK_DIR and os.path.exists(cp): L['CHAPTERS'] = open(cp, encoding='utf-8').read().strip()
+    if 'CHAPTERS' in L and L['CHAPTERS'].count('\n') < 2: del L['CHAPTERS']  # fewer than 3 rows is not a chapter table
     return {k: v for k, v in L.items() if v}
+
+
+def need_chapters(desc, L):
+    """stop before any upload/update whose description asks for {CHAPTERS} but has none (Muse 連絡32)"""
+    if '{CHAPTERS}' in desc and 'CHAPTERS' not in L:
+        sys.exit('チャプター表を作れませんでした（build/chapters.txt）。node engine/tools/chapters.js <work> を確かめてください。説明欄を空のチャプターで出さないため止めます。')
+
+
 
 
 def fill(text, L):
@@ -205,7 +218,8 @@ def youtube(work, tok):
         if state.get(key):
             print('skip (already uploaded):', v['kind'], state[key]); continue
         path = os.path.join(work, v['video'])
-        meta = {'snippet': {'title': v['title'], 'description': fill(v['description'], links(state)), 'tags': v['tags'], 'categoryId': '1', 'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'},
+        L0 = links(state); need_chapters(v['description'], L0)
+        meta = {'snippet': {'title': v['title'], 'description': fill(v['description'], L0), 'tags': v['tags'], 'categoryId': '1', 'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'},
                 'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'embeddable': True}}
         when = publish_at(work, v['kind'])
         if when:  # scheduled: upload as private, YouTube makes it public at publishAt
@@ -272,7 +286,7 @@ def link(work):
     if miss: sys.exit('まだURLがそろっていません: ' + ', '.join(miss) + '（blog → youtube の順に先に実行してください）')
     tok = token('youtube')
     for v in pub['youtube']:
-        vid = yt_id(state['youtube_' + v['kind']])
+        vid = yt_id(state['youtube_' + v['kind']]); need_chapters(v['description'], L)
         sn = {'title': v['title'], 'description': fill(v['description'], L), 'tags': v['tags'], 'categoryId': '1', 'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'}
         res, _ = call('PUT', 'https://www.googleapis.com/youtube/v3/videos?part=snippet', tok, {'id': vid, 'snippet': sn})
         print('youtube', v['kind'], 'description updated:', res['id'])
