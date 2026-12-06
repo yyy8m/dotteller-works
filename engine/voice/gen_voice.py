@@ -60,6 +60,9 @@ def split_segments(text):
         i += 1
     if cur:
         segs.append(cur)
+    if len(segs) > 1 and all(ch in PUNCT for ch in segs[0]):  # a leading "……" has no pau of its own: join it to the next segment
+        segs[1] = segs[0] + segs[1]
+        segs.pop(0)
     return segs
 
 
