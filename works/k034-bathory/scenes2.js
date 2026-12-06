@@ -156,7 +156,7 @@ const BD = {
 // BE: the girls are drawn in; the pastor's complaint; rumours at court. moves: the girls walk, the quill, whispers
 const BE = {
   name: '誘い', ch: '誘い', bgm: 'eerie',
-  init(S) { S.dur = lastSe(S) + 1.0; },
+  init(S) { S.dur = lastSe(S) + (SHORT ? 0.5 : 1.0); },
   draw(c, t, S) {
     const b = beat(S, t, ['L9', 'L10', 'L11']);
     if (b === 'L9') {
@@ -195,7 +195,7 @@ const BE = {
 // BF: 1610 the escape and the search. moves: the girl runs, torches move through the hall, candles for the dead
 const BF = {
   name: '1610年', ch: '1610年', bgm: 'chase',
-  init(S) { S.dur = lastSe(S) + 1.0; },
+  init(S) { S.dur = lastSe(S) + (SHORT ? 0.5 : 1.0); },
   draw(c, t, S) {
     const b = beat(S, t, ['L12', 'G1', 'L13']);
     if (b === 'G1') return closeUp(c, t, girlFace({ blink: blinkOf(t, 7) }), { bg: ['#0c0c14', '#2c2c3c'], spk: 'musume' });
@@ -277,7 +277,7 @@ const BH = {
 // BI: the verdict and the walling in. moves: the seal, the far pyre, the masons' trowels, the plaster rising
 const BI = {
   name: '幽閉', ch: '幽閉', bgm: 'requiem',
-  init(S) { S.dur = lastSe(S) + 1.2; },
+  init(S) { S.dur = lastSe(S) + (SHORT ? 0.5 : 1.2); },
   draw(c, t, S) {
     const b = beat(S, t, ['L19', 'L20', 'L21']);
     if (b === 'L19') {
