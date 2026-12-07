@@ -280,7 +280,7 @@ function lawFace(id, o = {}) {
 }
 
 /* ---- detailed robed figure (26x58, feet anchor 13,57) for the literature series ----
-   st: { id, robe, robe2, trim, sash, skin, skin2, hair, hat: 'bun'|'cap'|'crown'|null, hatCol, beard, old, female }
+   st: { id, robe, robe2, trim, sash, skin, skin2, hair, hat: 'bun'|'cap'|'eboshi'|null, hatCol, beard, old, female, long (Heian long hair, no bun) }
    o:  { f (walk frame -1..3), pose: 'stand'|'sit'|'bow'|'kneel', arm: null|'up'|'point'|'clasp'|'reach'|'staff', expr: 'normal'|'shock'|'sad'|'cry'|'smile'|'angry', blink, k } */
 const FIG_AX2 = 13, FIG_AY2 = 57;
 /* ---- lip sync for figures in the scene: give a cast member st.spk = '<speaker id>' and its mouth moves while that speaker talks ---- */
@@ -335,7 +335,9 @@ function robeFig(st, o = {}) {
     else PF(c, [hx - 6, hy + 1, hx - 6, hy - 5, hx, hy - 8, hx + 6, hy - 5, hx + 6, hy + 1, hx + 4, hy - 3, hx - 4, hy - 3], st.hair || '#1c1c24');
     if (st.hat === 'bun') { E(c, hx, hy - 9, 2.6, 2.4, st.hair || '#1c1c24'); R(c, hx - 1, hy - 7, 3, 1, st.hatCol || '#c8302c'); }
     if (st.hat === 'cap') { R(c, hx - 4, hy - 10, 8, 4, st.hatCol || '#1c1c24'); R(c, hx - 5, hy - 7, 10, 1, st.hatCol || '#1c1c24'); }
-    if (st.female) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
+    if (st.hat === 'eboshi') { PF(c, [hx - 5, hy - 4, hx + 5, hy - 4, hx + 4, hy - 9, hx + 1, hy - 11, hx - 4, hy - 9], st.hatCol || '#141418'); L(c, hx - 5, hy - 4, hx + 5, hy - 4, '#2c2c34'); P(c, hx - 1, hy - 8, '#3c3c48'); }
+    if (st.long) { L(c, hx - 6, hy, hx - 7, hy + 24, st.hair, 3); L(c, hx + 6, hy, hx + 7, hy + 24, st.hair, 3); }
+    if (st.female) { if (!st.long) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); } L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
     // face
     const ey = hy;
     if (bl === 2 || ex === 'cry') { L(c, hx - 3, ey, hx - 2, ey, '#2c1c14'); L(c, hx + 2, ey, hx + 3, ey, '#2c1c14'); }
