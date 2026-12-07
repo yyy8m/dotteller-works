@@ -1440,7 +1440,7 @@ const lastSe = S => S.lines[S.lines.length - 1].se;
 const inLine = (S, t, id) => { const l = ln(S, id); return l && t > l.t0 - 0.2 && t < l.se + 0.3; };
 function withCuts(sc, cuts) { const base = sc.draw; sc.draw = function (c, t, S) { for (const [id, fn] of cuts) if (inLine(S, t, id)) { const r = fn(c, t, S); if (r) return r; } return base.call(this, c, t, S); }; return sc; }
 function dim(c, a, col = '#06040a') { if (a <= 0) return; c.save(); c.globalAlpha = Math.min(1, a); c.fillStyle = col; c.fillRect(0, 0, W, H); c.restore(); }
-function plate(c, x, y, txt, col = '#f8e8b0', bg = '#000000') { if (window.__uiq) { window.__uiq.push(cc => { const q = window.__uiq; window.__uiq = null; plate(cc, x, y, txt, col, bg); window.__uiq = q; }); return; } const s = textSpr(txt, 16, col); R(c, x - 4, y - 3, s.width + 8, 22, bg); TX(c, txt, x, y, col, 16, null); }
+function plate(c, x, y, txt, col = '#f8e8b0', bg = '#000000') { if (window.__uiq) { if (window.__txtRects) window.__txtRects.push([x - 4, y - 3, x + textSpr(txt, 16, col).width + 4, y + 19]); /* lets the tall crop see it */ window.__uiq.push(cc => { const q = window.__uiq; window.__uiq = null; plate(cc, x, y, txt, col, bg); window.__uiq = q; }); return; } const s = textSpr(txt, 16, col); R(c, x - 4, y - 3, s.width + 8, 22, bg); TX(c, txt, x, y, col, 16, null); }
 function robe(c, st, x, y, o = {}) { blit(c, robeFig(st, { f: o.f, pose: o.pose, arm: o.arm, expr: o.expr, blink: o.blink, k: o.k }), x, y, FIG_AX2, FIG_AY2, { flip: !!o.flip, s: o.s || 1 }); }
 const sit = (c, st, x, y, o = {}) => robe(c, st, x, y, Object.assign({ pose: 'sit' }, o));
 const beat = (S, t, ids) => { let cur = ids[0]; for (const id of ids) if (t > at(S, id, 0) - 0.3) cur = id; return cur; };
@@ -1675,7 +1675,7 @@ const SG = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L20', 'L21', 'L22', 'L23']);
     if (b === 'L20') { sakura(c, t, { petals: 0 }); for (let i = 0; i < 26; i++) E(c, (i * 37) % 340 - 10, 18 + (i * 23) % 46, 26 + (i % 3) * 6, 14 + (i % 2) * 6, '#5c6c4c'); for (let i = 0; i < 30; i++) E(c, (i * 31) % W, 20 + (i * 17) % 50, 2, 2, '#e8a8bc'); robe(c, BANDIT, 150, 160, { arm: 'up' }); if (t > at(S, 'L20', 4) - 0.3) plate(c, 40, 48, 'あと三日で、満開', '#f8c8d8'); return { z: 1.08, fx: 160, fy: 96 }; }
-    if (b === 'L21') { const r = closeUp(c, t, onnaFace({ smile: true }), { bg: ['#0c0408', '#3c0c1c'], talk: false }); if (t > at(S, 'L21', 6) - 0.3) { for (let i = 0; i < 3; i++) L(c, 40 + i * 100, 20, 120 + i * 100, 180, DA('#f8f8ff', 0.5), 1); plate(c, 40, 92, '刀で斬っても、斬れない', '#f8c8d8'); } return r; }
+    if (b === 'L21') { const r = closeUp(c, t, onnaFace({ smile: true }), { bg: ['#0c0408', '#3c0c1c'], talk: false }); if (t > at(S, 'L21', 6) - 0.3) { for (let i = 0; i < 3; i++) L(c, 40 + i * 100, 20, 120 + i * 100, 180, DA('#f8f8ff', 0.5), 1); plate(c, 40, 38, '刀で斬っても、斬れない', '#f8c8d8'); } return r; }
     const k = b === 'L23' ? sg(t, at(S, 'L23', 2), at(S, 'L23', 4)) : 0;
     sakura(c, t, { cold: 0.2 + 0.5 * k, wind: k, petals: 60 + 60 * k });
     if (b === 'L22') { robe(c, BANDIT, lerp(30, 150, sg(t, at(S, 'L22', 1), at(S, 'L22', 3))), 160, { f: walk(t) }); plate(c, 40, 48, '三日目', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 100 }; }
@@ -1708,7 +1708,7 @@ const SI = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L29', 'L30', 'L31', 'L32']);
     if (b === 'L29' || b === 'L30') { capital(c, t, { night: b === 'L30' }); for (let i = 0; i < 4; i++) robe(c, TOWN(i), 50 + i * 30, 176, { arm: b === 'L29' ? (Math.floor(t * 3 + i) % 2 ? 'point' : null) : null, expr: 'smile', k: 'tm' + i }); robe(c, BANDIT, 240, 176, { flip: true, expr: 'sad' }); if (b === 'L29' && t > at(S, 'L29', 6) - 0.3) plate(c, 40, 48, '退屈', '#c8d8f0'); if (b === 'L30') { dim(c, 0.3); plate(c, 40, 48, '殺すことにさえ、退屈', '#c8d8f0'); } return { z: 1.04, fx: 160, fy: 104 }; }
-    if (b === 'L31') { mountains(c, t, { time: 'day' }); PF(c, [0, 190, 0, 140, 120, 128, 200, 150, 200, 190], '#3c5c34'); for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = 200 + i * 22 + r * 10, y = 150 + r * 12; R(c, x, y, 16, 8, '#8c7458'); PF(c, [x - 2, y + 1, x + 8, y - 5, x + 18, y + 1], '#3c3c44'); } bird(c, lerp(-10, 340, fr(t * 0.08)), 40, t); sit(c, BANDIT, 80, 140, {}); if (t > at(S, 'L31', 5) - 0.3) plate(c, 40, 92, '女の欲望は、あの鳥のようだ', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 90 }; }
+    if (b === 'L31') { mountains(c, t, { time: 'day' }); PF(c, [0, 190, 0, 140, 120, 128, 200, 150, 200, 190], '#3c5c34'); for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = 200 + i * 22 + r * 10, y = 150 + r * 12; R(c, x, y, 16, 8, '#8c7458'); PF(c, [x - 2, y + 1, x + 8, y - 5, x + 18, y + 1], '#3c3c44'); } bird(c, lerp(-10, 340, fr(t * 0.08)), 40, t); sit(c, BANDIT, 80, 140, {}); if (t > at(S, 'L31', 5) - 0.3) plate(c, 40, 48, '女の欲望は、あの鳥のようだ', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 90 }; }
     cycleSky(c, t, 1 + 3 * sg(t, at(S, 'L32', 0), at(S, 'L32', 3))); PF(c, [0, 190, 0, 160, 160, 150, 320, 160, 320, 190], '#24341c'); robe(c, BANDIT, 160, 160, { arm: 'up', expr: 'shock' }); if (t > at(S, 'L32', 2) - 0.3) plate(c, 40, 48, '果てのない、くりかえし', '#f8e8b0');
     return { z: 1.04, fx: 160, fy: 100 };
   }
@@ -1749,7 +1749,7 @@ const SL = withCuts({
   init(S) { S.dur = lastSe(S) + 1.0; },
   draw(c, t, S) {
     const b = beat(S, t, ['L40', 'L41', 'L42', 'L43', 'L44']);
-    if (b === 'L40') { mountains(c, t, { time: 'day' }); R(c, 0, 124, W, 66, '#5c6c3c'); robe(c, BANDIT, lerp(40, 140, sg(t, at(S, 'L40', 1), S.dur)), 160, { f: walk(t) }); robe(c, ONNA, lerp(20, 120, sg(t, at(S, 'L40', 1), S.dur)), 160, { f: walk(t + 0.3) }); plate(c, 40, 48, '誰も通らない旧道', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 104 }; }
+    if (b === 'L40') { mountains(c, t, { time: 'day' }); R(c, 0, 124, W, 66, '#5c6c3c'); robe(c, BANDIT, lerp(110, 190, sg(t, at(S, 'L40', 1), S.dur)), 146, { f: walk(t) }); robe(c, ONNA, lerp(86, 166, sg(t, at(S, 'L40', 1), S.dur)), 146, { f: walk(t + 0.3) }); plate(c, 40, 48, '誰も通らない旧道', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 104 }; }
     if (b === 'L41' || b === 'L42') { slope(c, t, { time: 'day' }); const x = lerp(60, 200, sg(t, at(S, 'L41', 0), at(S, 'L42', 4, S.dur) + 2)); carry(c, x, 150 - x * 0.17 + 8, t, { walk: true, mexpr: 'smile' }); if (b === 'L42') plate(c, 40, 48, '男は、怖れていなかった', '#f8e8b0'); return { z: 1.06, fx: x, fy: 110 }; }
     if (b === 'L43') { const k = sg(t, at(S, 'L43', 0), at(S, 'L43', 2)); sakura(c, t, { petals: 80 }); carry(c, lerp(10, 80, k), 160, t, { walk: true, mexpr: 'smile' }); plate(c, 40, 48, '一面の、満開', '#f8d8e4'); return { z: lerp(1.0, 1.08, k), fx: 160, fy: 100 }; }
     const k = sg(t, at(S, 'L44', 3), at(S, 'L44', 6)); sakura(c, t, { cold: 0.2 + 0.4 * k, petals: 60 }); carry(c, lerp(90, 160, sg(t, at(S, 'L44', 0), at(S, 'L44', 3))), 160, t, { walk: t < at(S, 'L44', 3), mexpr: t > at(S, 'L44', 6) - 0.3 ? 'shock' : 'normal' }); if (t > at(S, 'L44', 6) - 0.3) plate(c, 40, 48, '女の手が、冷たい', '#c8d8f0');
@@ -1781,13 +1781,13 @@ const SN = {
   draw(c, t, S) {
     const b = beat(S, t, ['L49', 'L50', 'L51', 'L52', 'L53']);
     sakura(c, t, { petals: 70, cold: b === 'L49' ? 0.3 : 0.15 });
-    const lying = (a) => { c.save(); c.globalAlpha = a; c.translate(200, 166); c.rotate(-Math.PI / 2); blit(c, robeFig(ONNA, { blink: 2, k: 'ly' }), 0, 0, FIG_AX2, FIG_AY2, {}); c.restore(); for (let i = 0; i < 18; i++) R(c, 150 + (i * 13) % 58, 158 + (i * 7) % 10, 3, 2, i % 2 ? '#f8d8e4' : '#fcecf0'); };
-    if (b === 'L49') { lying(1); sit(c, BANDIT, 130, 170, { expr: t > at(S, 'L49', 6) - 0.3 ? 'cry' : 'shock', arm: t > at(S, 'L49', 2) - 0.3 && t < at(S, 'L49', 5) ? 'reach' : null }); if (t > at(S, 'L49', 6) - 0.3) plate(c, 40, 48, '初めて、泣いた', '#c8d8f0'); return { z: 1.1, fx: 170, fy: 120 }; }
-    if (b === 'L50') { lying(1); sit(c, BANDIT, 130, 170, { expr: 'sad' }); for (let i = 0; i < 14; i++) R(c, 118 + (i * 7) % 26, 126 + (i * 5) % 12, 2, 1, '#fcecf0'); if (t > at(S, 'L50', 11) - 0.3) plate(c, 40, 48, '桜の森の満開の下に、座る', '#f8e8b0'); return { z: 1.04 + 0.08 * sg(t, at(S, 'L50', 0), at(S, 'L50', 12)), fx: 160, fy: 110 }; }
-    if (b === 'L51') { lying(1); sit(c, BANDIT, 130, 170, { expr: 'sad' }); if (t > at(S, 'L51', 4) - 0.3) plate(c, 40, 48, '孤独', '#f8e8b0'); return { z: 1.12, fx: 160, fy: 110 }; }
-    if (b === 'L52') { const k = sg(t, at(S, 'L52', 3), at(S, 'L52', 5)); lying(1 - k); sit(c, BANDIT, 140, 170, { arm: 'reach', expr: 'sad' }); if (k > 0) for (let i = 0; i < 40; i++) R(c, 150 + (i * 13) % 60, 156 + (i * 7) % 14, 3, 2, i % 2 ? '#f8d8e4' : '#fcecf0'); return { z: 1.16, fx: 170, fy: 120 }; }
-    for (let i = 0; i < 40; i++) R(c, 150 + (i * 13) % 60, 156 + (i * 7) % 14, 3, 2, i % 2 ? '#f8d8e4' : '#fcecf0'); const k = sg(t, at(S, 'L53', 1), at(S, 'L53', 5)); c.save(); c.globalAlpha = 1 - k; sit(c, BANDIT, 140, 170, { arm: 'reach', expr: 'sad' }); c.restore();
-    if (k > 0 && k < 1) for (let i = 0; i < 16; i++) { const u = fr(t * 0.5 + i / 16); R(c, 140 + Math.sin(i * 3) * 10 + u * 30, 150 - u * 60, 2, 1, '#f8d8e4'); }
+    const lying = (a) => { c.save(); c.globalAlpha = a; c.translate(200, 142); c.rotate(-Math.PI / 2); blit(c, robeFig(ONNA, { blink: 2, k: 'ly' }), 0, 0, FIG_AX2, FIG_AY2, {}); c.restore(); for (let i = 0; i < 18; i++) R(c, 150 + (i * 13) % 58, 134 + (i * 7) % 10, 3, 2, i % 2 ? '#f8d8e4' : '#fcecf0'); };
+    if (b === 'L49') { lying(1); sit(c, BANDIT, 130, 146, { expr: t > at(S, 'L49', 6) - 0.3 ? 'cry' : 'shock', arm: t > at(S, 'L49', 2) - 0.3 && t < at(S, 'L49', 5) ? 'reach' : null }); if (t > at(S, 'L49', 6) - 0.3) plate(c, 40, 48, '初めて、泣いた', '#c8d8f0'); return { z: 1.1, fx: 170, fy: 120 }; }
+    if (b === 'L50') { lying(1); sit(c, BANDIT, 130, 146, { expr: 'sad' }); for (let i = 0; i < 14; i++) R(c, 118 + (i * 7) % 26, 102 + (i * 5) % 12, 2, 1, '#fcecf0'); if (t > at(S, 'L50', 11) - 0.3) plate(c, 40, 48, '桜の森の満開の下に、座る', '#f8e8b0'); return { z: 1.04 + 0.08 * sg(t, at(S, 'L50', 0), at(S, 'L50', 12)), fx: 160, fy: 110 }; }
+    if (b === 'L51') { lying(1); sit(c, BANDIT, 130, 146, { expr: 'sad' }); if (t > at(S, 'L51', 4) - 0.3) plate(c, 40, 48, '孤独', '#f8e8b0'); return { z: 1.12, fx: 160, fy: 110 }; }
+    if (b === 'L52') { const k = sg(t, at(S, 'L52', 3), at(S, 'L52', 5)); lying(1 - k); sit(c, BANDIT, 140, 146, { arm: 'reach', expr: 'sad' }); if (k > 0) for (let i = 0; i < 40; i++) R(c, 150 + (i * 13) % 60, 132 + (i * 7) % 14, 3, 2, i % 2 ? '#f8d8e4' : '#fcecf0'); return { z: 1.16, fx: 170, fy: 120 }; }
+    for (let i = 0; i < 40; i++) R(c, 150 + (i * 13) % 60, 132 + (i * 7) % 14, 3, 2, i % 2 ? '#f8d8e4' : '#fcecf0'); const k = sg(t, at(S, 'L53', 1), at(S, 'L53', 5)); c.save(); c.globalAlpha = 1 - k; sit(c, BANDIT, 140, 146, { arm: 'reach', expr: 'sad' }); c.restore();
+    if (k > 0 && k < 1) for (let i = 0; i < 16; i++) { const u = fr(t * 0.5 + i / 16); R(c, 140 + Math.sin(i * 3) * 10 + u * 30, 126 - u * 60, 2, 1, '#f8d8e4'); }
     dim(c, sg(t, lastSe(S), S.dur) * 0.7);
     return { z: 1.16 - 0.12 * sg(t, at(S, 'L53', 5), S.dur), fx: 170, fy: 116 };
   }
@@ -2229,6 +2229,7 @@ const PLAN_TIKTOK = [
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.3 },
   { sc: SD, pre: 0.1, items: ['W3', 0.2, 'B3', 0.2, 'W4', 0.2, 'L12', 0.2, 'W5'], tr: 'dither', td: 0.3 },
   { sc: SH, pre: 0.1, items: ['T2', 0.2, 'L26', 0.2, 'L27'], tr: 'dither', td: 0.3 },
+  { sc: SI, pre: 0.1, items: ['B8'], tr: 'dither', td: 0.3 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
 const PLAN = SHORT ? PLAN_TIKTOK : PLAN_FULL;

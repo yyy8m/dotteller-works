@@ -26,6 +26,7 @@ const PLAN_TIKTOK = [
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.3 },
   { sc: SD, pre: 0.1, items: ['W3', 0.2, 'B3', 0.2, 'W4', 0.2, 'L12', 0.2, 'W5'], tr: 'dither', td: 0.3 },
   { sc: SH, pre: 0.1, items: ['T2', 0.2, 'L26', 0.2, 'L27'], tr: 'dither', td: 0.3 },
+  { sc: SI, pre: 0.1, items: ['B8'], tr: 'dither', td: 0.3 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
 const PLAN = SHORT ? PLAN_TIKTOK : PLAN_FULL;
