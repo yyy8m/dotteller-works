@@ -1,7 +1,10 @@
 {
- "youtube_main": "https://youtu.be/_SFB1txnLpc",
+ "youtube_main": "https://youtu.be/WUJtaGcPkDs",
  "youtube_short": "https://youtu.be/SRyYlwfq9v4",
  "playlist_id": "PLNhkGqYuSsA0",
  "blog_post_id": "6841985888455597933",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-018-gongitsune.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-018-gongitsune.html",
+ "retired_mains": [
+  "https://youtu.be/_SFB1txnLpc"
+ ]
 }

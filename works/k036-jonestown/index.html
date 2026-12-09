@@ -2126,7 +2126,7 @@ JH.sfx = (S, ev0) => { const ev = EVW(ev0); ev(at(S, 'L28', 0), 'wind', 2); ev(a
 JH.bgmTrack = (S, tr) => { tr.mute = [at(S, 'L29', 0) - 1.6, at(S, 'L29', 3) + 0.4]; };
 JI.sfx = (S, ev0) => { const ev = EVW(ev0); ev(at(S, 'L30', 0), 'type'); ev(at(S, 'L31', 1), 'stamp'); ev(at(S, 'L32', 0), 'tick'); ev(at(S, 'L32', 3), 'heart'); ev(at(S, 'L33', 0), 'step'); ev(at(S, 'L33', 2), 'toll'); };
 JJ.sfx = (S, ev0) => { const ev = EVW(ev0); ev(at(S, 'L34', 0), 'toll'); ev(at(S, 'L34', 2), 'heart'); ev(at(S, 'L35', 0), 'toll'); };
-JK.sfx = (S, ev0) => { const ev = EVW(ev0); ev(at(S, 'L36', 1), 'stamp'); ev(at(S, 'L36', 3), 'gavel'); ev(at(S, 'L37', 1), 'thunder'); ev(at(S, 'L37', 1) + 0.5, 'fall'); ev(at(S, 'L37', 3), 'sparkle'); ev(at(S, 'L38', 0), 'type'); for (let i = 0; i < 3; i++) ev(at(S, 'L38', 3) + i * 0.5, 'stamp'); };
+JK.sfx = (S, ev0) => { const ev = EVW(ev0); ev(at(S, 'L36', 1), 'stamp'); ev(at(S, 'L36', 3), 'gavel'); ev(at(S, 'L37', 1), 'thunder'); ev(at(S, 'L37', 1) + 0.5, 'fall', 1.2); ev(at(S, 'L37', 3), 'sparkle'); ev(at(S, 'L38', 0), 'type'); for (let i = 0; i < 3; i++) ev(at(S, 'L38', 3) + i * 0.5, 'stamp'); };
 JL.sfx = (S, ev0) => { const ev = EVW(ev0); ev(0.3, 'wind', 3); ev(at(S, 'L39', 2), 'toll'); ev(at(S, 'L39', 6), 'shine'); ev(S.tEnd, 'end'); };
 SS1.sfx = (S, ev0) => { const ev = EVW(ev0); ev(0.1, 'toll'); ev(0.5, 'wind', 2); };
 SS2.sfx = (S, ev0) => { const ev = EVW(ev0); ev(0.2, 'heart'); ev(2.4, 'drip'); ev(3.6, 'heart'); };
