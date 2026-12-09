@@ -426,6 +426,8 @@ def replace_video(work, kind):
     new = res['id']; new_url = 'https://youtu.be/' + new
     print(kind, 'uploaded:', new_url, res.get('status', {}).get('publishAt'), 'tags:', len(meta['snippet'].get('tags', [])))
     tall = os.path.join(work, 'build', 'thumb_tall.png' if kind == 'short' else 'thumb.png')
+    if not os.path.exists(tall): subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thumb.js'), work], check=False)  # a fresh container has no build/thumb*.png
+    if not os.path.exists(tall): print('thumbnail MISSING:', tall, file=sys.stderr)
     if os.path.exists(tall):
         try: call('POST', 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + new, tok, raw=open(tall, 'rb').read(), headers={'Content-Type': 'image/png'}); print('thumbnail set:', new)
         except urllib.error.HTTPError as e: print('thumbnail failed:', e.code, file=sys.stderr)

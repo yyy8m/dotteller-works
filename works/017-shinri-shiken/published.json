@@ -1,7 +1,10 @@
 {
- "youtube_main": "https://youtu.be/svtVXg0NwnM",
+ "youtube_main": "https://youtu.be/6rKLmxLSL3A",
  "youtube_short": "https://youtu.be/te7lQM7IV9U",
  "playlist_id": "PLNhkGqYuSsA0",
  "blog_post_id": "2503535376847248532",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-017-shinri-shiken.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-017-shinri-shiken.html",
+ "retired_mains": [
+  "https://youtu.be/svtVXg0NwnM"
+ ]
 }
