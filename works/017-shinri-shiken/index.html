@@ -1807,7 +1807,7 @@ const QK = {
 /* ---- QL: the confession — the white face, the sweat, the revolving lantern of memories; "do you hear it? the pen in the next room"; the signature and the thumb print; Akechi's last word; the street at night (moves: the lantern turning, the fusuma sliding, the slow fade) ---- */
 const QL = {
   name: '署名', ch: '署名', bgm: 'requiem',
-  init(S) { S.dur = lastSe(S) + 2.5; },
+  init(S) { S.tEnd = lastSe(S) + 1.2; S.dur = lastSe(S) + 6.0; },
   draw(c, t, S) {
     const b = beat(S, t, ['L37', 'AK7', 'L38', 'L39', 'L40']);
     if (b === 'L37') { if (t > at(S, 'L37', 2) - 0.3 && t < at(S, 'L37', 5) - 0.3) { R(c, 0, 0, W, H, '#0c0808'); const a = t * 0.6; for (let i = 0; i < 6; i++) { const x = 160 + Math.sin(a + i * TAU / 6) * 90, s = Math.cos(a + i * TAU / 6); if (s < 0) continue; c.save(); c.globalAlpha = 0.3 + 0.5 * s; R(c, x - 20, 70, 40, 50, ['#3c2c1c', '#2c3c4c', '#4c2c2c', '#2c4c2c', '#3c3c2c', '#2c2c4c'][i]); person(c, i % 2 ? FUKIYA : Object.assign({}, KIDS[0], { id: 'fy' }), x, 118, { s: 1, k: 'm' + i }); c.restore(); } glow(c, 160, 96, 80, 50, '#f8c868', 0.12); plate(c, 40, 48, '走馬灯', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; } return FCF(c, t); }
@@ -2276,6 +2276,7 @@ QL.bgmTrack = (S, tr) => { tr.fin = 3; };
 SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'drop'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [QZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, SS1, SS2].forEach(sc => sc.wideDY = 30);
+QL.ending = true;
 
 /* ================= timeline, dialog UI, transitions, main loop ================= */
 const SPK = { narrator: { name: '記録の神', bg: ['#6c5430', '#b89c64'] }, lamp: { name: '灯の神', bg: ['#2c1c10', '#5c3c1c'] }, uwasa: { name: '噂の神', bg: ['#140c1c', '#3c2448'] }, spider: { name: '蜘蛛', bg: ['#584c88', '#6c60a4'] }, buddha: { name: 'お釈迦様', bg: ['#8c6420', '#b88c30'] }, kandata: { name: '犍陀多', bg: ['#5c1c1c', '#7c2c24'] } };
@@ -2507,7 +2508,7 @@ function render(T, noDialog) {
     const tx = textSpr('おわり', 32, C.uiB), w = tx.width + 30, h = 50;
     const [bc, bx] = slot('owari', w, h); frameBox(bx, 0, 0, w, h, winBg); bx.drawImage(textSpr('おわり', 32, C.uiD), 16, 10); bx.drawImage(tx, 15, 9);
     blit(ctx, bc, 160, 112 + bob, w / 2 + 1, h / 2 + 1, { s: Math.max(0.05, s) });
-    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), hh = Math.max(2, Math.round(26 * k2)), cr = workCredit(), bw = Math.max(248, textSpr(cr, 16, C.uiB).width + 24); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) TX(ctx, cr, 160 - textSpr(cr, 16, C.uiB).width / 2, 150, C.uiB); }
+    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), cr = workCredit(), fs = textSpr(cr, 16, C.uiB).width + 24 <= W - 8 ? 16 : 12, cw = textSpr(cr, fs, C.uiB).width, two = cw + 16 > W - 8, hh = Math.max(2, Math.round((two ? 36 : 26) * k2)), bw = Math.min(W - 8, Math.max(248, cw + 24)); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) { if (!two) TX(ctx, cr, 160 - cw / 2, fs === 16 ? 150 : 152, C.uiB, fs); else { const k = Math.max(cr.indexOf('「'), 1), a = cr.slice(0, k), b = cr.slice(k); TX(ctx, a, 160 - textSpr(a, 12, C.uiB).width / 2, 145, C.uiB, 12); TX(ctx, b, 160 - Math.min(textSpr(b, 12, C.uiB).width, W - 16) / 2, 158, C.uiB, 12); } } }
     if (u > 3 && !window.__ended) { window.__ended = true; const r = document.getElementById('again'); if (r) r.style.display = 'block'; }
   }
 }

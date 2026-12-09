@@ -1,7 +1,10 @@
 {
- "youtube_main": "https://youtu.be/fhq7NQ_NJsA",
+ "youtube_main": "https://youtu.be/6Bf4A7-GYHY",
  "youtube_short": "https://youtu.be/_ycdQCw6LUU",
  "playlist_id": "PLB1Jw-JyKW5k",
  "blog_post_id": "6153796026931972180",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-032-yodogo.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-032-yodogo.html",
+ "retired_mains": [
+  "https://youtu.be/fhq7NQ_NJsA"
+ ]
 }

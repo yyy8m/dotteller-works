@@ -47,3 +47,4 @@ GL.bgmTrack = (S, tr) => { tr.mute = [0, at(S, 'L28', 0) + 0.5]; tr.fin = 3; };
 SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'splash'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [GZ, GA, GB, GCs, GD, GE, GF, GG, GH, GI, GJ, GK, GL, SS1, SS2].forEach(sc => sc.wideDY = 30);
+GL.ending = true;

@@ -10,7 +10,7 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
   const [html, outDir] = process.argv.slice(2); if (outDir) fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(); const p = await b.newPage(); p.on('pageerror', e => console.error('PAGEERR', e.message));
   await p.goto('file://' + path.resolve(html)); await p.waitForTimeout(1200);
-  const res = await p.evaluate(async () => {
+  let res = await p.evaluate(async () => {
     await window.__prep(); const ls = TL.scenes.flatMap(s => s.lines.map(l => s.start + l.se)); const end = Math.min(TL.total, Math.max(...ls) + 2);
     const [sc, sx] = mk(160, 90); sx.imageSmoothingEnabled = true; const out = [];
     for (let T = 0.5; T < end; T += 0.5) {
@@ -21,9 +21,13 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
       const n = d.length / 4, top = Math.max(...hist.values()) / n;
       out.push({ T: +T.toFixed(1), sc: TL.scenes[sceneAt(T)].sc.name, px: Array.from(d.filter((_, i) => i % 16 === 0)), top, lum: lum / n, hid: (window.__hiddenTxt || []).length });
     }
-    return out;
+    // end card (Muse 連絡35): the final scene must carry the おわり card, and the source line must keep the 4% side margins of 連絡20
+    let endc = null; if (typeof SHORT === 'undefined' || !SHORT) { const cr = workCredit(), w16 = textSpr(cr, 16, C.uiB).width, w12 = textSpr(cr, 12, C.uiB).width, k = Math.max(cr.indexOf('「'), 1); const mw = w16 + 24 <= W - 8 ? w16 : w12 + 16 <= W - 8 ? w12 : Math.max(textSpr(cr.slice(0, k), 12, C.uiB).width, textSpr(cr.slice(k), 12, C.uiB).width); endc = { ending: TL.scenes.some(s => s.sc.ending), cr, mw, lim: Math.floor(W * 0.92) }; }
+    return { out, endc };
   });
-  const issues = [];
+  const issues = [], endc = res.endc; res = res.out;
+  if (endc && !endc.ending) issues.push(['おわりカードがない（最後の場面に ending と S.tEnd を）', 0, 0, '-']);
+  if (endc && endc.mw > endc.lim) issues.push([`エンドカードの出典が左右4%の余白を超える（${endc.mw}px > ${endc.lim}px）「${endc.cr}」`, 0, 0, '-']);
   // motion: consecutive near-identical samples
   let run = [];
   for (let i = 1; i < res.length; i++) {

@@ -1126,7 +1126,7 @@ function lawFace(id, o = {}) {
 }
 
 /* ---- detailed robed figure (26x58, feet anchor 13,57) for the literature series ----
-   st: { id, robe, robe2, trim, sash, skin, skin2, hair, hat: 'bun'|'cap'|'crown'|null, hatCol, beard, old, female }
+   st: { id, robe, robe2, trim, sash, skin, skin2, hair, hat: 'bun'|'cap'|'eboshi'|null, hatCol, beard, old, female, long (Heian long hair, no bun) }
    o:  { f (walk frame -1..3), pose: 'stand'|'sit'|'bow'|'kneel', arm: null|'up'|'point'|'clasp'|'reach'|'staff', expr: 'normal'|'shock'|'sad'|'cry'|'smile'|'angry', blink, k } */
 const FIG_AX2 = 13, FIG_AY2 = 57;
 /* ---- lip sync for figures in the scene: give a cast member st.spk = '<speaker id>' and its mouth moves while that speaker talks ---- */
@@ -1181,7 +1181,9 @@ function robeFig(st, o = {}) {
     else PF(c, [hx - 6, hy + 1, hx - 6, hy - 5, hx, hy - 8, hx + 6, hy - 5, hx + 6, hy + 1, hx + 4, hy - 3, hx - 4, hy - 3], st.hair || '#1c1c24');
     if (st.hat === 'bun') { E(c, hx, hy - 9, 2.6, 2.4, st.hair || '#1c1c24'); R(c, hx - 1, hy - 7, 3, 1, st.hatCol || '#c8302c'); }
     if (st.hat === 'cap') { R(c, hx - 4, hy - 10, 8, 4, st.hatCol || '#1c1c24'); R(c, hx - 5, hy - 7, 10, 1, st.hatCol || '#1c1c24'); }
-    if (st.female) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
+    if (st.hat === 'eboshi') { PF(c, [hx - 5, hy - 4, hx + 5, hy - 4, hx + 4, hy - 9, hx + 1, hy - 11, hx - 4, hy - 9], st.hatCol || '#141418'); L(c, hx - 5, hy - 4, hx + 5, hy - 4, '#2c2c34'); P(c, hx - 1, hy - 8, '#3c3c48'); }
+    if (st.long) { L(c, hx - 6, hy, hx - 7, hy + 24, st.hair, 3); L(c, hx + 6, hy, hx + 7, hy + 24, st.hair, 3); }
+    if (st.female) { if (!st.long) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); } L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
     // face
     const ey = hy;
     if (bl === 2 || ex === 'cry') { L(c, hx - 3, ey, hx - 2, ey, '#2c1c14'); L(c, hx + 2, ey, hx + 3, ey, '#2c1c14'); }
@@ -1372,6 +1374,63 @@ function seatedFig(c, st, x, y, o = {}) {
   R(c, 8, hipY + 4, 4, -3 - (hipY + 4), shadeCol(shin, 0.85)); R(c, 3, hipY + 4, 4, -3 - (hipY + 4), shin); // shins down to the floor
   R(c, 2, -3, 7, 3, st.shoes || '#2c241c'); R(c, 7, -3, 7, 3, st.shoes || '#2c241c');
   c.restore();
+}
+
+/* ---- acting library (Muse 連絡33-1, 2026-12-06): named expressions + poses + small motions, shared by every work ----
+   A character "acts" through a preset instead of each scene hand-tuning expr/arm/frame offsets.
+   act(name, t, t0, o) -> { f, arm, expr, pose, dx, dy, flip, mark }   (pure: no drawing)
+     name: 'idle' 待機 | 'walk' 歩く | 'run' 走る | 'surprise' 驚く | 'fear' 怯える | 'cry' 泣く | 'sad' うつむく
+           'angry' 怒る | 'look' 見回す | 'nod' うなずく | 'point' 指さす | 'call' 呼びかける | 'think' 考える | 'flinch' のけぞる
+     t: scene time, t0: when the action starts (motions that "happen once" key off it), o: { seed, flip, vx }
+   actMark(c, x, y, a, t) draws the preset's mark above the head (！ ？ 汗 ふるえ線 …).
+   actFig(c, st, x, y, t, name, o) draws a modern figure (modFig, kiroku kit) with the preset; o.t0, o.s, o.flip, o.k, o.noMark.
+   Use it first for any new scene; hand-tuned poses only where no preset fits. */
+const ACT_NAMES = ['idle', 'walk', 'run', 'surprise', 'fear', 'cry', 'sad', 'angry', 'look', 'nod', 'point', 'call', 'think', 'flinch'];
+function actBlink(t, seed) { const p = (t + (seed || 0) * 1.37) % 3.3; return p < 0.12 ? 2 : 0; }
+function act(name, t, t0 = 0, o = {}) {
+  const u = Math.max(0, t - t0), sd = o.seed || 0, a = { f: -1, arm: null, expr: 'normal', pose: 'stand', dx: 0, dy: 0, flip: !!o.flip, mark: null, blink: actBlink(t, sd) };
+  const breath = Math.floor((t + sd) / 1.6) % 2; // 1 px rise every other 1.6 s: never a frozen frame
+  switch (name) {
+    case 'walk': a.f = Math.floor(u * 6) & 3; a.dx = (o.vx || 0) * u; break;
+    case 'run': a.f = Math.floor(u * 11) & 3; a.dx = (o.vx || 0) * u; a.dy = -(Math.floor(u * 11) & 1); break;
+    case 'surprise': a.expr = 'shock'; a.arm = u < 1.2 ? 'up' : null; a.dx = u < 0.25 ? -Math.round(u * 12) * (a.flip ? -1 : 1) : -3 * (a.flip ? -1 : 1); a.dy = u < 0.15 ? -2 : 0; a.blink = 0; a.mark = u < 1.6 ? '！' : null; break;
+    case 'fear': a.expr = 'shock'; a.dx = Math.round(Math.sin(t * 38 + sd) * 0.8); a.mark = 'shiver'; a.blink = 0; break;
+    case 'flinch': a.expr = 'shock'; a.arm = 'up'; a.dx = -Math.min(4, Math.round(u * 20)) * (a.flip ? -1 : 1); a.dy = u < 0.2 ? -1 : 0; a.mark = u < 1 ? '！' : null; break;
+    case 'cry': a.expr = 'cry'; a.dy = Math.floor(t * 2.2 + sd) % 2; a.blink = 0; break;
+    case 'sad': a.expr = 'sad'; a.dy = breath; break;
+    case 'angry': a.expr = 'angry'; a.dx = (Math.floor(t * 1.4 + sd) % 4 === 0) ? Math.round(Math.sin(t * 40)) : 0; a.mark = 'anger'; break;
+    case 'look': a.flip = (Math.floor((u + sd) / 1.3) % 2 === 1) !== !!o.flip; a.dy = breath; a.mark = u > 0.6 && u < 2.2 ? '？' : null; break;
+    case 'nod': a.dy = (u % 1.4) < 0.25 ? 1 : 0; a.expr = o.expr || 'normal'; break;
+    case 'point': a.arm = 'point'; a.dy = breath; break;
+    case 'call': a.arm = 'wave'; a.dy = breath; a.mark = (u % 1.6) < 0.9 ? 'call' : null; break;
+    case 'think': a.dy = breath; a.mark = '…'; break;
+    default: a.dy = breath; // idle
+  }
+  if (o.expr && name !== 'surprise' && name !== 'fear' && name !== 'flinch') a.expr = o.expr;
+  return a;
+}
+function actMark(c, x, y, a, t) {
+  const m = a.mark; if (!m) return;
+  if (m === '！' || m === '？' || m === '…') { const bob = Math.floor(t * 4) % 2; TX(c, m, x + 4, y - 14 - bob, m === '！' ? '#f8e858' : '#e8e8f0', 12, '#1c1c24'); return; }
+  if (m === 'shiver') { for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, k = Math.floor(t * 8) % 2; L(c, x + s * (10 + k), y - 2, x + s * (12 + k), y + 2, '#c8d4e8'); L(c, x + s * (12 + k), y + 2, x + s * (10 + k), y + 6, '#c8d4e8'); } R(c, x + 6, y - 4 + (Math.floor(t * 3) % 3), 2, 3, '#a8d8f8'); return; }
+  if (m === 'anger') { const k = Math.floor(t * 3) % 2; if (k) { L(c, x + 5, y - 8, x + 9, y - 8, '#e83c3c'); L(c, x + 7, y - 10, x + 7, y - 6, '#e83c3c'); } return; }
+  if (m === 'call') { for (let i = 0; i < 2; i++) L(c, x + 10 + i * 3, y - 3 - i * 2, x + 10 + i * 3, y + 3 + i * 2, '#e8e8f0'); }
+}
+// modern figure (kiroku kit: modFig); head top is about 46 px above the feet at s = 1
+function actFig(c, st, x, y, t, name, o = {}) {
+  const a = act(name, t, o.t0 || 0, o), s = o.s || 1;
+  const spr = modFig(st, { f: a.f, arm: o.arm !== undefined ? o.arm : a.arm, expr: a.expr, blink: a.blink, k: o.k || '' });
+  blit(c, spr, Math.round(x + a.dx * s), Math.round(y + a.dy * s), FIG_AX2, FIG_AY2, { flip: a.flip, s });
+  if (!o.noMark) actMark(c, Math.round(x + a.dx * s), Math.round(y - 46 * s), a, t);
+  return a;
+}
+// any figure: sprFn(a) returns the sprite for the preset's { f, arm, expr, blink, pose }; anchor (ax, ay), head top hd px above the feet
+function actWith(c, sprFn, x, y, t, name, o = {}, ax = 13, ay = 57, hd = 46) {
+  const a = act(name, t, o.t0 || 0, o), s = o.s || 1;
+  if (o.arm !== undefined) a.arm = o.arm; if (o.pose) a.pose = o.pose;
+  blit(c, sprFn(a), Math.round(x + a.dx * s), Math.round(y + a.dy * s), ax, ay, { flip: a.flip, s });
+  if (!o.noMark) actMark(c, Math.round(x + a.dx * s), Math.round(y - hd * s), a, t);
+  return a;
 }
 
 /* ================= 記録 #032 よど号ハイジャック事件: helpers, places, props, cast ================= */
@@ -2219,7 +2278,7 @@ function drawDialog(c, T) {
   if (Ln.spk === 'buddha') halo(c, 38, 200, 17, T); else if (Ln.spk === 'narrator') { for (let i = 0; i < 7; i++) { const yy = 228 - fr(T * 0.3 + i / 7) * 50; P(c, 16 + i * 7 + Math.sin(T * 2 + i) * 2, yy, i & 1 ? C.gold0 : '#fcf4dc'); } } else if (Ln.spk === 'lamp') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.35 + i / 6), yy = 228 - u * 48; if (u < 0.9) P(c, 20 + i * 7 + Math.sin(T * 2.5 + i) * 2, yy, i & 1 ? '#f8c860' : '#f49a1c'); } } else if (Ln.spk === 'uwasa') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.25 + i / 6), yy = 228 - u * 48; if (u < 0.92) P(c, 18 + i * 8 + Math.sin(T * 1.7 + i * 2) * 3, yy, i & 1 ? '#b88cf8' : '#e8242c'); } } else if (Ln.spk === 'kandata') { for (let i = 0; i < 6; i++) { const yy = 228 - fr(T * 0.5 + i / 6) * 50; P(c, 18 + i * 8, yy, C.hell5); } } else { for (let i = 0; i < 5; i++) { if ((Math.floor(T * 3) + i) % 4) P(c, 18 + i * 9, 184 + (i * 13 % 36), C.white); } }
   let mouth = 0;
   if (lt > Ln.ss - 0.02 && lt < Ln.se - Ln.t0 + 0.08 && lt >= 0) { const v = Ln.env[Math.floor(lt * 60)] || 0; mouth = v > 0.5 ? 2 : v > 0.16 ? 1 : 0; }
-  let ex = 'normal'; const si = segIndex(Ln, lt); for (const [sx, e] of EXPR[Ln.id]) if (si >= sx && lt >= 0) ex = e;
+  let ex = 'normal'; const si = segIndex(Ln, lt); for (const [sx, e] of (EXPR[Ln.id] || [])) if (si >= sx && lt >= 0) ex = e;
   const breath = Math.round(Math.sin(T * 2.4) * 0.7);
   const fs = facePortrait(Ln.spk, { t: T, mouth, blink: blinkOf(T, Ln.spk.length * 7), expr: ex });
   c.drawImage(fs, 13, 180 + breath);
@@ -2319,7 +2378,7 @@ function render(T, noDialog) {
     const tx = textSpr('おわり', 32, C.uiB), w = tx.width + 30, h = 50;
     const [bc, bx] = slot('owari', w, h); frameBox(bx, 0, 0, w, h, winBg); bx.drawImage(textSpr('おわり', 32, C.uiD), 16, 10); bx.drawImage(tx, 15, 9);
     blit(ctx, bc, 160, 112 + bob, w / 2 + 1, h / 2 + 1, { s: Math.max(0.05, s) });
-    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), hh = Math.max(2, Math.round(26 * k2)), cr = workCredit(), bw = Math.max(248, textSpr(cr, 16, C.uiB).width + 24); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) TX(ctx, cr, 160 - textSpr(cr, 16, C.uiB).width / 2, 150, C.uiB); }
+    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), cr = workCredit(), fs = textSpr(cr, 16, C.uiB).width + 24 <= W - 8 ? 16 : 12, cw = textSpr(cr, fs, C.uiB).width, two = cw + 16 > W - 8, hh = Math.max(2, Math.round((two ? 36 : 26) * k2)), bw = Math.min(W - 8, Math.max(248, cw + 24)); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) { if (!two) TX(ctx, cr, 160 - cw / 2, fs === 16 ? 150 : 152, C.uiB, fs); else { const k = Math.max(cr.indexOf('「'), 1), a = cr.slice(0, k), b = cr.slice(k); TX(ctx, a, 160 - textSpr(a, 12, C.uiB).width / 2, 145, C.uiB, 12); TX(ctx, b, 160 - Math.min(textSpr(b, 12, C.uiB).width, W - 16) / 2, 158, C.uiB, 12); } } }
     if (u > 3 && !window.__ended) { window.__ended = true; const r = document.getElementById('again'); if (r) r.style.display = 'block'; }
   }
 }

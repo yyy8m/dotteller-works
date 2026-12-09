@@ -1763,7 +1763,7 @@ GK.bgmTrack = (S, tr) => { tr.mute = [at(S, 'L26', 4) - 0.2, S.dur + 2]; };
 /* ---- GL: "Gon, it was you" — Gon lying by the door; the chestnuts heaped on the earthen floor; "Oh"; "Gon, it was you who brought the chestnuts"; the nod with eyes shut; the gun falls; blue smoke from the muzzle; the autumn sky (moves: the smoke, the falling gun, the leaves) ---- */
 const GL = {
   name: 'ごん、お前だったのか', ch: 'お前だったのか', bgm: 'requiem',
-  init(S) { S.dur = lastSe(S) + 2.6; },
+  init(S) { S.tEnd = lastSe(S) + 1.4; S.dur = lastSe(S) + 6.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L27', 'H7', 'H8', 'L28', 'L29', 'L30']);
     if (b === 'H7' || b === 'H8') return closeUp(c, t, hyojuFace({ shock: b === 'H7', sad: b === 'H8', blink: b === 'H8' ? blinkOf(t, 5) : 0 }), { bg: ['#0c0c14', '#2c2c44'], spk: 'hyoju' });
@@ -2234,6 +2234,7 @@ GL.bgmTrack = (S, tr) => { tr.mute = [0, at(S, 'L28', 0) + 0.5]; tr.fin = 3; };
 SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'splash'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [GZ, GA, GB, GCs, GD, GE, GF, GG, GH, GI, GJ, GK, GL, SS1, SS2].forEach(sc => sc.wideDY = 30);
+GL.ending = true;
 
 /* ================= timeline, dialog UI, transitions, main loop ================= */
 const SPK = { narrator: { name: '記録の神', bg: ['#6c5430', '#b89c64'] }, lamp: { name: '灯の神', bg: ['#2c1c10', '#5c3c1c'] }, uwasa: { name: '噂の神', bg: ['#140c1c', '#3c2448'] }, spider: { name: '蜘蛛', bg: ['#584c88', '#6c60a4'] }, buddha: { name: 'お釈迦様', bg: ['#8c6420', '#b88c30'] }, kandata: { name: '犍陀多', bg: ['#5c1c1c', '#7c2c24'] } };
@@ -2465,7 +2466,7 @@ function render(T, noDialog) {
     const tx = textSpr('おわり', 32, C.uiB), w = tx.width + 30, h = 50;
     const [bc, bx] = slot('owari', w, h); frameBox(bx, 0, 0, w, h, winBg); bx.drawImage(textSpr('おわり', 32, C.uiD), 16, 10); bx.drawImage(tx, 15, 9);
     blit(ctx, bc, 160, 112 + bob, w / 2 + 1, h / 2 + 1, { s: Math.max(0.05, s) });
-    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), hh = Math.max(2, Math.round(26 * k2)), cr = workCredit(), bw = Math.max(248, textSpr(cr, 16, C.uiB).width + 24); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) TX(ctx, cr, 160 - textSpr(cr, 16, C.uiB).width / 2, 150, C.uiB); }
+    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), cr = workCredit(), fs = textSpr(cr, 16, C.uiB).width + 24 <= W - 8 ? 16 : 12, cw = textSpr(cr, fs, C.uiB).width, two = cw + 16 > W - 8, hh = Math.max(2, Math.round((two ? 36 : 26) * k2)), bw = Math.min(W - 8, Math.max(248, cw + 24)); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) { if (!two) TX(ctx, cr, 160 - cw / 2, fs === 16 ? 150 : 152, C.uiB, fs); else { const k = Math.max(cr.indexOf('「'), 1), a = cr.slice(0, k), b = cr.slice(k); TX(ctx, a, 160 - textSpr(a, 12, C.uiB).width / 2, 145, C.uiB, 12); TX(ctx, b, 160 - Math.min(textSpr(b, 12, C.uiB).width, W - 16) / 2, 158, C.uiB, 12); } } }
     if (u > 3 && !window.__ended) { window.__ended = true; const r = document.getElementById('again'); if (r) r.style.display = 'block'; }
   }
 }

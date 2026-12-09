@@ -228,7 +228,7 @@ function render(T, noDialog) {
     const tx = textSpr('おわり', 32, C.uiB), w = tx.width + 30, h = 50;
     const [bc, bx] = slot('owari', w, h); frameBox(bx, 0, 0, w, h, winBg); bx.drawImage(textSpr('おわり', 32, C.uiD), 16, 10); bx.drawImage(tx, 15, 9);
     blit(ctx, bc, 160, 112 + bob, w / 2 + 1, h / 2 + 1, { s: Math.max(0.05, s) });
-    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), hh = Math.max(2, Math.round(26 * k2)), cr = workCredit(), bw = Math.max(248, textSpr(cr, 16, C.uiB).width + 24); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) TX(ctx, cr, 160 - textSpr(cr, 16, C.uiB).width / 2, 150, C.uiB); }
+    if (u > 1.5) { const k2 = eOut((u - 1.5) / 0.3), cr = workCredit(), fs = textSpr(cr, 16, C.uiB).width + 24 <= W - 8 ? 16 : 12, cw = textSpr(cr, fs, C.uiB).width, two = cw + 16 > W - 8, hh = Math.max(2, Math.round((two ? 36 : 26) * k2)), bw = Math.min(W - 8, Math.max(248, cw + 24)); frameBox(ctx, 160 - bw / 2, 158 - hh / 2, bw, hh, winBg); if (k2 >= 1) { if (!two) TX(ctx, cr, 160 - cw / 2, fs === 16 ? 150 : 152, C.uiB, fs); else { const k = Math.max(cr.indexOf('「'), 1), a = cr.slice(0, k), b = cr.slice(k); TX(ctx, a, 160 - textSpr(a, 12, C.uiB).width / 2, 145, C.uiB, 12); TX(ctx, b, 160 - Math.min(textSpr(b, 12, C.uiB).width, W - 16) / 2, 158, C.uiB, 12); } } }
     if (u > 3 && !window.__ended) { window.__ended = true; const r = document.getElementById('again'); if (r) r.style.display = 'block'; }
   }
 }

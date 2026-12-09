@@ -203,7 +203,7 @@ GK.bgmTrack = (S, tr) => { tr.mute = [at(S, 'L26', 4) - 0.2, S.dur + 2]; };
 /* ---- GL: "Gon, it was you" — Gon lying by the door; the chestnuts heaped on the earthen floor; "Oh"; "Gon, it was you who brought the chestnuts"; the nod with eyes shut; the gun falls; blue smoke from the muzzle; the autumn sky (moves: the smoke, the falling gun, the leaves) ---- */
 const GL = {
   name: 'ごん、お前だったのか', ch: 'お前だったのか', bgm: 'requiem',
-  init(S) { S.dur = lastSe(S) + 2.6; },
+  init(S) { S.tEnd = lastSe(S) + 1.4; S.dur = lastSe(S) + 6.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L27', 'H7', 'H8', 'L28', 'L29', 'L30']);
     if (b === 'H7' || b === 'H8') return closeUp(c, t, hyojuFace({ shock: b === 'H7', sad: b === 'H8', blink: b === 'H8' ? blinkOf(t, 5) : 0 }), { bg: ['#0c0c14', '#2c2c44'], spk: 'hyoju' });

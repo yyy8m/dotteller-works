@@ -46,3 +46,4 @@ QL.bgmTrack = (S, tr) => { tr.fin = 3; };
 SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'drop'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [QZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, SS1, SS2].forEach(sc => sc.wideDY = 30);
+QL.ending = true;

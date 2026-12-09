@@ -201,7 +201,7 @@ const QK = {
 /* ---- QL: the confession — the white face, the sweat, the revolving lantern of memories; "do you hear it? the pen in the next room"; the signature and the thumb print; Akechi's last word; the street at night (moves: the lantern turning, the fusuma sliding, the slow fade) ---- */
 const QL = {
   name: '署名', ch: '署名', bgm: 'requiem',
-  init(S) { S.dur = lastSe(S) + 2.5; },
+  init(S) { S.tEnd = lastSe(S) + 1.2; S.dur = lastSe(S) + 6.0; },
   draw(c, t, S) {
     const b = beat(S, t, ['L37', 'AK7', 'L38', 'L39', 'L40']);
     if (b === 'L37') { if (t > at(S, 'L37', 2) - 0.3 && t < at(S, 'L37', 5) - 0.3) { R(c, 0, 0, W, H, '#0c0808'); const a = t * 0.6; for (let i = 0; i < 6; i++) { const x = 160 + Math.sin(a + i * TAU / 6) * 90, s = Math.cos(a + i * TAU / 6); if (s < 0) continue; c.save(); c.globalAlpha = 0.3 + 0.5 * s; R(c, x - 20, 70, 40, 50, ['#3c2c1c', '#2c3c4c', '#4c2c2c', '#2c4c2c', '#3c3c2c', '#2c2c4c'][i]); person(c, i % 2 ? FUKIYA : Object.assign({}, KIDS[0], { id: 'fy' }), x, 118, { s: 1, k: 'm' + i }); c.restore(); } glow(c, 160, 96, 80, 50, '#f8c868', 0.12); plate(c, 40, 48, '走馬灯', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 96 }; } return FCF(c, t); }
