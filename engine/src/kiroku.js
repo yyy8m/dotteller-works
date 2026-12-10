@@ -139,11 +139,14 @@ function spinPaper(c, spr, cx, cy, u) { // u 0..1 spin-in
 function yearCard(c, x, y, year, sub) {
   if (window.__uiCollect) { window.__uiCollect.push(['year', year, sub, x, y]); return; }
   if (window.__uiq) { window.__uiq.push(cc => { const q = window.__uiq; window.__uiq = null; yearCard(cc, x, y, year, sub); window.__uiq = q; }); return; }
-  const w = 96, h = sub ? 66 : 50;
+  const s = String(year), sw = textSpr(s, 32, K.ink).width, w2s = sub ? textSpr(sub, 16, K.ink).width : 0;
+  const w = Math.max(96, sw + 12, w2s + 12), h = sub ? 66 : 50; // 2026-12-10 連絡36: widen for long years ('十三年前') and keep the card on screen
+  if (w > 96) x -= (w - 96) / 2;
+  x = Math.round(clamp(x, 8, W - 8 - w)); // 8px margin also covers the scene zoom (≈1.04)
   R(c, x, y, w, h, '#000000'); R(c, x + 1, y + 1, w - 2, h - 2, K.paper0); R(c, x + 1, y + 1, w - 2, 12, K.red1);
-  for (const rx of [18, 74]) { R(c, x + rx, y - 3, 4, 7, K.wood3); }
-  const s = String(year), sw = textSpr(s, 32, K.ink).width; TX(c, s, x + w / 2 - sw / 2, y + 14, K.ink, 32, null);
-  if (sub) { const w2 = textSpr(sub, 16, K.ink).width; TX(c, sub, x + w / 2 - w2 / 2, y + 46, K.red2, 16, null); }
+  for (const rx of [18, w - 22]) { R(c, x + rx, y - 3, 4, 7, K.wood3); }
+  TX(c, s, x + w / 2 - sw / 2, y + 14, K.ink, 32, null);
+  if (sub) TX(c, sub, x + w / 2 - w2s / 2, y + 46, K.red2, 16, null);
 }
 
 /* ---- film strip ---- */
