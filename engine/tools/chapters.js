@@ -14,6 +14,8 @@ const fs = require('fs'), path = require('path');
   rows[0][0] = 0;
   // cold open before the title card: name the first chapter as the prologue
   if (sc.findIndex(s => s[0] === 'ドット語り') > 0) { if (sc[0][3]) rows[0][1] = 'プロローグ'; else { rows[0][0] = sc.find(s => s[3])[1] + 0.5; rows.unshift([0, 'プロローグ']); } }
+  // the same label on consecutive scenes is one chapter (2026-12-10: 隙間女 had 隙間女の噂 x3)
+  rows = rows.filter((r, i) => i === 0 || r[1] !== rows[i - 1][1]);
   // YouTube needs every chapter to be at least 10 s long: fold short ones into the previous chapter
   const out = []; for (const r of rows) { if (out.length && r[0] - out[out.length - 1][0] < 10) continue; out.push(r); }
   rows = out;
