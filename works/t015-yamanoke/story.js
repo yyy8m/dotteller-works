@@ -1,7 +1,7 @@
 /* ================= 都市伝説 #015 ヤマノケ: story plan ================= */
 const EXPR = {};
 const SPEAKERS_EXTRA = { haruki: { name: 'ハルキ', bg: ['#101820', '#2c3c4c'] }, harukiY: { name: 'ハルキ？', bg: ['#040406', '#14181c'] }, miyu: { name: 'ミユ', bg: ['#1c1820', '#4c3c4c'] }, jushoku: { name: '住職', bg: ['#1c140c', '#4c3c24'] }, yama: { name: '？？？', bg: ['#020306', '#141c24'] } };
-const HOOK = ['ヤマノケ', '夜の山道で、跳ねてくる'];
+const HOOK = ['ヤマノケ（山の怪）', '夜の山道で、跳ねてくる'];
 const PLAN_FULL = [
   { sc: YZ, pre: 0.8, items: ['C0', 1.2, 'C1', 1.4, 'C2'], tr: 'fromBlack', td: 0.6 },
   { sc: S0, pre: 0.8, items: ['L0'], tr: 'white', td: 1.0 },
