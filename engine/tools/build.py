@@ -19,7 +19,7 @@ rd = lambda p: open(p, encoding='utf-8').read()
 # brand settings live in one place: engine/src/brand.js (const BRAND = {...})
 BRAND = dict(re.findall(r"(\w+): '([^']*)'", re.search(r'const BRAND = \{(.*?)\};', rd(os.path.join(ENGINE, 'brand.js'))).group(1)))
 
-parts = [rd(os.path.join(ENGINE, f)) for f in ['core.js', 'chars.js', 'env.js'] + (['kiroku.js'] if W['series'] in ('kiroku', 'toshi', 'rekishi') or W.get('kit') == 'kiroku' else []) + ['acting.js']]
+parts = [rd(os.path.join(ENGINE, f)) for f in ['core.js', 'chars.js', 'env.js'] + (['kiroku.js'] if W['series'] in ('kiroku', 'toshi', 'rekishi') or W.get('kit') == 'kiroku' else []) + ['acting.js', 'cine.js']]
 parts += [rd(p) for p in sorted(glob.glob(os.path.join(work, 'scenes*.js')))]
 if SHORT and not TIKTOK and os.path.exists(os.path.join(work, 'thumb.js')):  # the YouTube Short shows the thumbnail face mid-video (YouTube's auto-picked cover frame)
     parts += [rd(os.path.join(ENGINE, 'thumb.js')), rd(os.path.join(work, 'thumb.js'))]

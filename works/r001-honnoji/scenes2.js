@@ -15,18 +15,22 @@ function castle(c, t, o = {}) {
   if (o.lake) { R(c, 0, 130, W, 60, '#4c7c9c'); for (let i = 0; i < 8; i++) R(c, ((i * 53 + t * 8) % 360) - 20, 138 + (i % 4) * 10, 26, 1, '#8cb4cc'); } else R(c, 0, 130, W, 60, '#4c5c3c');
 }
 
-/* ---- HZ: cold open — dawn, 6/2; the noise outside; the war cry and gunfire; "こは謀反か" "明智が者" "是非に及ばず"; the name ---- */
+/* ---- HZ: the opening (Muse 連絡44 template): the result in one line (O1: killed in one night by his own retainer; 13,000 men, the temple surrounded by dawn) → the question and the three promises (O2) ---- */
 const HZ = {
   name: '本能寺の朝', ch: '本能寺の朝', bgm: 'dread',
-  init(S) { S.dur = lastSe(S) + 1.4; },
+  init(S) { S.dur = lastSe(S) + 1.0; },
   draw(c, t, S) {
-    const b = beat(S, t, ['C0', 'N1', 'R1', 'N2', 'C2']);
-    if (b === 'C0') { const tr = after(S, t, 'C0', 4); honnoji(c, t, { troops: tr }); if (after(S, t, 'C0', 8)) for (let i = 0; i < 5; i++) if (Math.sin(t * 6 + i * 2.3) > 0.85) muzzleFlash(c, 30 + i * 62, 150, 1, 1); if (after(S, t, 'C0', 7) && !after(S, t, 'C0', 8)) cap(c, '鬨の声', 46, '#f8c8c8'); else if (!after(S, t, 'C0', 4)) cap(c, after(S, t, 'C0', 2) ? '夜明け前の、本能寺' : '天正10年6月2日', 46); return { z: 1.02 + 0.06 * sg(t, 0, at(S, 'N1', 0)), fx: 160, fy: 110 }; }
-    if (b === 'N1') { NC(c, t); return { z: 1.02, fx: 160, fy: 96 }; }
-    if (b === 'R1') { RC(c, t); return { z: 1.02, fx: 160, fy: 96 }; }
-    if (b === 'N2') { NC(c, t, { grim: true, bg: ['#1c0804', '#5c1c0c'] }); return { z: 1.02 + 0.06 * sg(t, at(S, 'N2', 0), at(S, 'C2', 0)), fx: 160, fy: 96 }; }
-    honnoji(c, t, { troops: true, fire: 0.3 + 0.5 * sg(t, at(S, 'C2', 0), S.dur) }); if (after(S, t, 'C2', 3)) stamp(c, t, at(S, 'C2', 3) - 0.1, 160, 58, '本能寺の変', 112, '#c81818');
-    return { z: 1.02 + 0.04 * sg(t, at(S, 'C2', 0), S.dur), fx: 160, fy: 96 };
+    const b = beat(S, t, ['O1', 'O2']);
+    if (b === 'O1') {
+      if (!after(S, t, 'O1', 4)) { honnoji(c, t, { troops: true, fire: 0.55 + 0.35 * sg(t, at(S, 'O1', 0), at(S, 'O1', 4)) }); if (after(S, t, 'O1', 3)) stamp(c, t, at(S, 'O1', 3) - 0.1, 160, 58, '本能寺の変', 112, '#c81818'); else cap(c, after(S, t, 'O1', 1) ? 'ひと晩のうちに' : '天下統一を、目前に', 46, '#f8c8c8'); return { z: 1.03 + 0.05 * sg(t, at(S, 'O1', 0), at(S, 'O1', 4)), fx: 160, fy: 96 }; }
+      if (!after(S, t, 'O1', 6)) { nightKyoto(c, t); R(c, 0, 110, W, 80, '#14120e'); column(c, t, { y: 160, n: 10, s: 0.8, v: 14, fuse: true }); cap(c, '1万3千の兵', 46); return { z: 1.03, fx: 160, fy: 120 }; }
+      honnoji(c, t, { troops: true, dawn: true }); cap(c, '夜明けには、包囲', 46); return { z: 1.03 + 0.04 * sg(t, at(S, 'O1', 6), at(S, 'O2', 0)), fx: 160, fy: 110 };
+    }
+    if (!after(S, t, 'O2', 2)) { MC(c, t, { grim: true }); cap(c, 'なぜ、主君を？', 46, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'O2', 0), at(S, 'O2', 2)), fx: 160, fy: 96 }; }
+    bgF(c, '#1c140c'); glow(c, 160, 90, 120, 70, '#f86830', 0.12);
+    const items = [['一', '決行までの、道のり', 2], ['二', '夜明けの、本能寺', 3], ['三', '謀反の、理由', 7]];
+    items.forEach(([n, tx, k], i) => { if (after(S, t, 'O2', k)) { const e = eOut(sg(t, at(S, 'O2', k) - 0.3, at(S, 'O2', k))), y = 52 + i * 34; c.save(); c.globalAlpha = e; R(c, 64, y - 4, 26, 24, '#8c1c14'); TX(c, n, 69, y, '#f4ecd8', 16, null); plate(c, 100, y, tx, i === 2 ? '#f8c8a8' : '#f8e8b0'); c.restore(); } });
+    return { z: 1.02, fx: 160, fy: 96 };
   }
 };
 
@@ -59,10 +63,10 @@ const HB = {
     }
     if (b === 'L4') {
       if (!after(S, t, 'L4', 5)) { mapJP(c, t, { marks: [[146, 112, '光秀', '#3c4c7c'], [100, 140, '長宗我部', '#8c5c1c']] }); const k = sg(t, at(S, 'L4', 3), at(S, 'L4', 4)); if (k > 0) PL(c, [146, 112, lerp(146, 100, k), lerp(112, 140, k)], '#f4ecd8', 2); cap(c, '四国との、取り次ぎ', 46); return { z: 1.04, fx: 130, fy: 120 }; }
-      bgF(c, '#2c2018'); scroll(c, 100, 28, ['四国の儀は', '元親手柄次第に', '切取候へ']); R(c, 64, 124, 12, 12, '#c82c1c'); plate(c, 170, 70, '信長の朱印状', '#f8e8b0'); return { z: 1.03 + 0.03 * sg(t, at(S, 'L4', 5), S.dur), fx: 160, fy: 80 };
+      bgF(c, '#2c2018'); scroll(c, 100, 28, ['四国の儀は', '元親', '手柄次第に', '切取候へ']); R(c, 64, 124, 12, 12, '#c82c1c'); plate(c, 170, 70, '信長の朱印状', '#f8e8b0'); return { z: 1.03 + 0.03 * sg(t, at(S, 'L4', 5), S.dur), fx: 160, fy: 80 };
     }
     if (b === 'L5') {
-      if (!after(S, t, 'L5', 6)) { bgF(c, '#2c2018'); scroll(c, 100, 28, ['土佐一国と', '南阿波二郡の', 'ほかは返上せよ'], { paper: '#f0e4c4' }); R(c, 64, 124, 12, 12, '#c82c1c'); plate(c, 160, 70, '天正10年の正月', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 80 }; }
+      if (!after(S, t, 'L5', 6)) { bgF(c, '#2c2018'); scroll(c, 100, 28, ['土佐一国と', '南阿波二郡の', 'ほかは', '返上せよ'], { paper: '#f0e4c4' }); R(c, 64, 124, 12, 12, '#c82c1c'); plate(c, 160, 70, '天正10年の正月', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 80 }; }
       if (!after(S, t, 'L5', 9)) { hall(c, t, {}); robe(c, MITSU, 150, 158, { pose: 'kneel', f: -1 }); R(c, 166, 140, 30, 8, '#5c3c24'); R(c, 170, 136, 20, 5, '#ece0c4'); cap(c, '最後の説得', 46); return { z: 1.05, fx: 160, fy: 130 }; }
       mapJP(c, t, { marks: [[146, 112, '', '#3c3c3c'], [100, 140, '四国征伐', '#c81818']] }); const k = sg(t, at(S, 'L5', 9), at(S, 'L5', 11)); PL(c, [146, 112, lerp(146, 104, k), lerp(112, 136, k)], '#c81818', 3); return { z: 1.05, fx: 120, fy: 124 };
     }
@@ -119,7 +123,7 @@ const HE = {
   draw(c, t, S) {
     const b = beat(S, t, ['L10', 'L11', 'L11x']);
     if (b === 'L10') { honnoji(c, t, { dawn: true, gateOpen: true }); const k = sg(t, at(S, 'L10', 0), at(S, 'L10', 5) + 3); for (let i = 0; i < 4; i++) robe(c, i === 1 ? NOBU : PAGE, lerp(-40, 130, k) - i * 22 + (i === 1 ? 30 : 0), 166, { f: Math.floor(t * 4 + i) % 4 }); cap(c, after(S, t, 'L10', 5) ? '京での定宿、本能寺' : '小姓衆だけを、率いて', 46); return { z: 1.03, fx: 140, fy: 120 }; }
-    if (b === 'L11') { hall(c, t, {}); teaSet(c, 140, 150, t); robe(c, NOBU, 110, 164, { pose: 'kneel' }); robe(c, KUGE, 200, 164, { pose: 'kneel', flip: true }); robe(c, KUGE2, 236, 164, { pose: 'kneel', flip: true }); if (after(S, t, 'L11', 4)) robe(c, TADA, 70, 164, { pose: 'kneel' }); if (after(S, t, 'L11', 4)) cap(c, '信忠と、久しぶりの酒', 46); else cap(c, '6月1日、本能寺の茶会', 46); return { z: 1.04, fx: 160, fy: 130 }; }
+    if (b === 'L11') { hall(c, t, {}); if (after(S, t, 'L11', 4)) { for (let i = 0; i < 2; i++) { E(c, 134 + i * 14, 146, 4, 3, '#e8e0d0'); R(c, 132 + i * 14, 136, 4, 10, '#e8e0d0'); R(c, 133 + i * 14, 134, 2, 3, '#8c2c1c'); } R(c, 124, 152, 40, 3, '#8c2c1c'); E(c, 160, 156, 4, 2, '#c8a048'); } else teaSet(c, 140, 150, t); robe(c, NOBU, 110, 164, { pose: 'kneel' }); robe(c, KUGE, 200, 164, { pose: 'kneel', flip: true }); robe(c, KUGE2, 236, 164, { pose: 'kneel', flip: true }); if (after(S, t, 'L11', 4)) robe(c, TADA, 70, 164, { pose: 'kneel' }); if (after(S, t, 'L11', 4)) cap(c, '信忠と、久しぶりの酒', 46); else cap(c, '6月1日、本能寺の茶会', 46); return { z: 1.04, fx: 160, fy: 130 }; }
     const late = after(S, t, 'L11x', 3); hall(c, t, { lamp: !late }); if (late) dim(c, 0.35 * sg(t, at(S, 'L11x', 3), S.dur)); goBoard(c, 170, 150, t); robe(c, SOU, 136, 164, { pose: 'kneel' }); robe(c, SOU, 204, 164, { pose: 'kneel', flip: true }); robe(c, NOBU, 92, 164, { pose: 'sit' });
     if (!late) cap(c, '囲碁の対局', 46); return { z: 1.04, fx: 150, fy: 130 };
   }
@@ -147,7 +151,7 @@ const HG = {
     if (b === 'L16') { katsura(c, t); column(c, t, { y: 172, n: 6, s: 1.1, v: 6, fuse: true }); cap(c, '誰を討つのか', 46); return { z: 1.04, fx: 160, fy: 120 }; }
     if (b === 'H1') { HC(c, t); return { z: 1.02, fx: 160, fy: 96 }; }
     if (b === 'L16x') { if (!after(S, t, 'L16x', 3)) { bgF(c, '#0c1018'); robe(c, IEYASU, 160, 150, { s: 1.6 }); c.save(); c.globalAlpha = 0.55; R(c, 0, 0, W, H, '#0c1018'); c.restore(); cap(c, '徳川家康を、討つ？', 46); return { z: 1.03, fx: 160, fy: 100 }; } bgF(c, '#2c2018'); scroll(c, 100, 28, ['敵は', '本能寺に', 'あり'], { h: 116 }); if (after(S, t, 'L16x', 7)) stamp(c, t, at(S, 'L16x', 7) - 0.1, 210, 90, '俗説', 70, '#c81818'); return { z: 1.03, fx: 160, fy: 84 }; }
-    katsura(c, t, { dawn: true }); column(c, t, { y: 160, n: 10, s: 0.8, v: 16 }); cap(c, after(S, t, 'L17', 3) ? '本能寺の森を、目印に' : '夜が、明けた', 46); return { z: 1.03, fx: 160, fy: 120 };
+    katsura(c, t, { dawn: true }); column(c, t, { y: 160, n: 10, s: 0.8, v: 16 }); if (after(S, t, 'L17', 3)) { for (let i = 0; i < 7; i++) E(c, 196 + i * 16, 96 - (i % 2) * 5, 11, 12, '#0c160e'); for (let i = 0; i < 6; i++) L(c, 292 + i * 4, 100, 293 + i * 4, 72 + (i % 3) * 5, '#142414', 2); tag(c, 214, 70, '本能寺の森', '#f4ecd8', '#8c1c14'); } cap(c, after(S, t, 'L17', 3) ? '本能寺の森を、目印に' : '夜が、明けた', 46); return { z: 1.03, fx: 160, fy: 120 };
   }
 };
 HG.bgmTrack = (S, tr) => { tr.mute = [at(S, 'H1', 0) - 0.4, at(S, 'H1', 0) + 1.6]; };
@@ -164,7 +168,7 @@ const HH = {
     if (b === 'L19x') { hall(c, t, {}); robe(c, NOBU, 110, 160, {}); const k = sg(t, at(S, 'L19x', 0), at(S, 'L19x', 1)); robe(c, RAN, lerp(300, 180, k), 164, { pose: k >= 1 ? 'kneel' : 'stand', flip: true, f: k >= 1 ? -1 : Math.floor(t * 6) % 4 }); return { z: 1.04, fx: 150, fy: 120 }; }
     if (b === 'R2') { RC(c, t); return { z: 1.02, fx: 160, fy: 96 }; }
     if (b === 'N4') { NC(c, t, { grim: true, bg: ['#1c0804', '#5c1c0c'] }); return { z: 1.02 + 0.06 * sg(t, at(S, 'N4', 0), at(S, 'L20', 0)), fx: 160, fy: 96 }; }
-    bgF(c, '#1c0c08'); glow(c, 160, 90, 100, 70, '#f86830', 0.18); scroll(c, 100, 28, ['是非に', '及ばず'], { h: 116 }); if (after(S, t, 'L20', 2)) plate(c, 160, 100, '逃げられない', '#f8e8b0'); return { z: 1.02 + 0.04 * sg(t, at(S, 'L20', 0), S.dur), fx: 160, fy: 84 };
+    bgF(c, '#1c0c08'); glow(c, 160, 90, 100, 70, '#f86830', 0.18); scroll(c, 100, 28, ['是非に', '及ばず'], { h: 116 }); if (after(S, t, 'L20', 2)) { plate(c, 160, 100, '逃げられない', '#f8e8b0'); tag(c, 168, 126, '一般的な解釈'); } return { z: 1.02 + 0.04 * sg(t, at(S, 'L20', 0), S.dur), fx: 160, fy: 84 };
   }
 };
 HH.bgmTrack = (S, tr) => { tr.mute = [at(S, 'N3', 0) - 0.5, at(S, 'L20', 0) + 0.4]; };
@@ -184,7 +188,7 @@ const HI = {
     }
     if (b === 'L22x') { hall(c, t, { fire: 0.5 }); robe(c, NOBU, 110, 164, { arm: 'point' }); const k = sg(t, at(S, 'L22x', 0), S.dur); for (let i = 0; i < 3; i++) robe(c, LADY, lerp(170, 330, k) + i * 26, 164, { f: Math.floor(t * 6 + i) % 4 }); return { z: 1.04, fx: 160, fy: 124 }; }
     if (b === 'N5') { NC(c, t, { fire: true, bg: ['#2c0c04', '#7c2c0c'] }); return { z: 1.02, fx: 160, fy: 96 }; }
-    if (b === 'L23') { const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 3)); hall(c, t, { fire: 0.5 + 0.5 * k }); if (!after(S, t, 'L23', 3)) robe(c, NOBU, 160, 108, { s: 0.9, f: Math.floor(t * 2) % 4 }); R(c, 112, 14, 48 * (after(S, t, 'L23', 2) ? sg(t, at(S, 'L23', 2), at(S, 'L23', 3)) : 0), 96, '#c8b898'); R(c, 208 - 48 * (after(S, t, 'L23', 2) ? sg(t, at(S, 'L23', 2), at(S, 'L23', 3)) : 0), 14, 48 * (after(S, t, 'L23', 2) ? sg(t, at(S, 'L23', 2), at(S, 'L23', 3)) : 0), 96, '#c8b898'); if (after(S, t, 'L23', 3)) { flashScreen(c, 0.15 * (1 + Math.sin(t * 9)), '#f86830'); embers(c, t, 40, 11, [0, 0, W, 160], ['#f8e070', '#f89830', '#c83c1c']); } return { z: 1.04 + 0.05 * k, fx: 160, fy: 80 }; }
+    if (b === 'L23') { const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 3)); hall(c, t, { fire: 0.7 + 0.3 * k }); R(c, 112, 14, 96, 96, '#c8b898'); for (let j = 1; j < 4; j++) R(c, 112, 14 + j * 24, 96, 1, '#8c7c64'); R(c, 159, 14, 2, 96, '#8c7c64'); c.save(); c.globalAlpha = 0.35 + 0.3 * k; R(c, 112, 14, 96, 96, '#f88830'); c.restore(); if (after(S, t, 'L23', 3)) { flashScreen(c, 0.15 * (1 + Math.sin(t * 9)), '#f86830'); embers(c, t, 40, 11, [0, 0, W, 160], ['#f8e070', '#f89830', '#c83c1c']); } cap(c, after(S, t, 'L23', 2) ? '内側から、戸を閉めて' : '御殿には、もう火が', 46); return { z: 1.04 + 0.05 * k, fx: 160, fy: 80 }; }
     VG(c, 0, 0, W, 120, ['#5c6070', '#8c8c90', '#b8b0a0']); R(c, 0, 110, W, 80, '#3c3830'); for (let i = 0; i < 9; i++) { R(c, 30 + i * 32, 70 + (i % 3) * 10, 5, 44 - (i % 3) * 10, '#1c1814'); smoke(c, 32 + i * 32, 74 + (i % 3) * 10, t, i); }
     for (let i = 0; i < 3; i++) robe(c, ASHI, 70 + i * 90 + Math.sin(t * 0.6 + i) * 8, 164, { f: Math.floor(t * 2 + i) % 4, flip: i === 1 }); cap(c, after(S, t, 'L23x', 3) ? '行方は、分からずじまい' : '遺体を、探す', 46); return { z: 1.03, fx: 160, fy: 110 };
   }
@@ -231,7 +235,7 @@ const HL = {
     if (b === 'L32') { bgF(c, '#1c140c'); scroll(c, 100, 28, ['', '', ''], { h: 116, paper: '#e8dcc0' }); if (after(S, t, 'L32', 2)) plate(c, 156, 100, '史料は、ない', '#f8e8b0'); else stamp(c, t, at(S, 'L32', 0), 200, 70, '分かっていない', 120, '#5c5c64'); return { z: 1.03, fx: 160, fy: 84 }; }
     bgF(c, '#1c140c'); const labels = ['野望説', '怨恨説', '四国説', '黒幕説'];
     labels.forEach((lb, i) => { const t0 = b === 'L33' ? at(S, 'L33', [0, 1, 2, 3][i] * 2 + 1) : 0; if (b === 'L33x' || t > t0 - 0.3) { plate(c, 52 + (i % 2) * 120, 52 + Math.floor(i / 2) * 44, lb, i === 3 && b === 'L33x' ? '#8c8c94' : '#f8e8b0'); } });
-    if (b === 'L33x') { for (let i = 0; i < 10; i++) TX(c, '？', 30 + hash(i * 7) * 250, 140 - fr(t * 0.1 + hash(i)) * 120, '#a89870', 16, null); if (after(S, t, 'L33x', 2)) cap(c, 'これほど多くの説は、ほかにない', 146 - 22, '#f8c8a8'); }
+    if (b === 'L33x') { for (let i = 0; i < 10; i++) TX(c, '？', i % 2 ? 10 + hash(i * 7) * 22 : 288 + hash(i * 7) * 18, 150 - fr(t * 0.1 + hash(i)) * 100, '#a89870', 16, null); if (after(S, t, 'L33x', 2)) cap(c, '日本史上の陰謀で、ほかにない', 146 - 22, '#f8c8a8'); }
     return { z: 1.03, fx: 160, fy: 90 };
   }
 };

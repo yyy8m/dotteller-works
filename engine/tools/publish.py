@@ -11,6 +11,7 @@ usage:
   python3 engine/tools/publish.py - whoami                         # 認証確認（チャンネル名とブログ名を表示）
   python3 engine/tools/publish.py - pages                          # blog/pages/*.html で固定ページを上書き更新
   python3 engine/tools/publish.py works/NNN-xxx thumb              # build/thumb.png をYouTube本編・ショートのサムネに設定
+  python3 engine/tools/publish.py works/NNN-xxx thumb_b            # サムネB案（build/thumb_b.png・_tall）に差し替え（連絡44 の CTR ルール）
   python3 engine/tools/publish.py works/NNN-xxx playlist           # シリーズの再生リスト（ドット語り 文庫／記録）に本編・ショートを追加
   python3 engine/tools/publish.py works/NNN-xxx all                # youtube → thumb → blog → link をまとめて実行
   python3 engine/tools/publish.py works/NNN-xxx reschedule         # publish.json の publish_at を書き換えたあと、予約済みの本編・ショート・ブログの公開日時を付け替える
@@ -341,9 +342,10 @@ def reschedule(work):
         if res.get('url') and res['url'] != state.get('blog_url'): state['blog_url'] = res['url']; save_state(work, state)
 
 
-def thumb(work, tok):
-    """set <work>/build/thumb.png (engine/tools/thumb.js) as the thumbnail of the uploaded videos"""
-    state, path = load_state(work), os.path.join(work, 'build', 'thumb.png')
+def thumb(work, tok, name='thumb.png'):
+    """set <work>/build/thumb.png (engine/tools/thumb.js) as the thumbnail of the uploaded videos
+    (name='thumb_b.png': the B composition, for the CTR rule of Muse 連絡44 — 24 h, 500+ impressions, CTR < 4.0 % → B)"""
+    state, path = load_state(work), os.path.join(work, 'build', name)
     if not os.path.exists(path): sys.exit('サムネ画像がありません: node engine/tools/thumb.js ' + os.path.relpath(work, ROOT))
     imgs = {'youtube_main': open(path, 'rb').read()}
     tall = path.replace('.png', '_tall.png')  # the Short gets the vertical thumbnail (the 16:9 one is cut in the middle)
@@ -463,6 +465,7 @@ if __name__ == '__main__':
      'youtube': lambda: youtube(os.path.abspath(work), token('youtube')), 'pages': lambda: pages(token('blogger')),
      'link': lambda: link(os.path.abspath(work)), 'retire': lambda: retire(os.path.abspath(work)),
      'thumb': lambda: thumb(os.path.abspath(work), token('youtube')),
+     'thumb_b': lambda: thumb(os.path.abspath(work), token('youtube'), 'thumb_b.png'),
      'all': lambda: (youtube(os.path.abspath(work), token('youtube')), thumb(os.path.abspath(work), token('youtube')), playlist(os.path.abspath(work)),
                      blog(os.path.abspath(work), token('blogger')), link(os.path.abspath(work)), audit()),
      'playlist': lambda: playlist(os.path.abspath(work)), 'reschedule': lambda: reschedule(os.path.abspath(work)),

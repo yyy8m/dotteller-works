@@ -33,7 +33,16 @@ const PLAN_TIKTOK = [
   { sc: YI, pre: 0.1, items: ['L12'], tr: 'dither', td: 0.25 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
-const PLAN = SHORT ? PLAN_TIKTOK : PLAN_FULL;
+// YouTube Short (Muse 連絡44: 40-55 s; the hopping figure and a hard hit from the first frame, the first fact said outright, the second mystery sent to the main video)
+const PLAN_SHORT = [
+  { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.25 },
+  { sc: YG, pre: 0.1, items: ['L9x'], tr: 'dither', td: 0.25 },
+  { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.25 },
+  { sc: YH, pre: 0.1, items: ['L11x'], tr: 'dither', td: 0.25 },
+  { sc: SZ1, pre: 0.1, items: ['Z1'], tr: 'dither', td: 0.25 },
+  { sc: SZ2, pre: 0.2, items: ['Z2'], tr: 'dither', td: 0.25 },
+];
+const PLAN = TIKTOK ? PLAN_TIKTOK : SHORT ? PLAN_SHORT : PLAN_FULL;
 const EV = ev0 => (t, ...a) => { if (t < 1e8) ev0(t, ...a); };
 const hops = (ev, t0, n, dt = 0.62) => { for (let k = 0; k < n; k++) ev(t0 + k * dt, 'step'); };
 YZ.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.3, 'wind', 3); ev(at(S, 'C0', 2), 'heart'); hops(ev, at(S, 'C1', 0), 7); ev(at(S, 'C2', 1) - 0.1, 'stamp'); ev(at(S, 'C2', 1) + 0.3, 'toll'); };
@@ -55,9 +64,13 @@ YN.bgmTrack = (S, tr) => { tr.mute = [at(S, 'J3', 0) - 1.8, at(S, 'J3', 0) + 0.3
 YO.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L20', 0), 'door'); ev(at(S, 'L20', 2), 'heart'); ev(at(S, 'L20', 3), 'sting'); ev(at(S, 'H3', 0) - 0.2, 'whoosh'); };
 YP.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L22', 0), 'wind', 3); ev(at(S, 'L22x', 1), 'wind', 3); };
 YQ.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.3, 'wind', 3); hops(ev, at(S, 'L23', 2), 5, 0.7); ev(at(S, 'L23', 5), 'heart'); ev(S.tEnd, 'end'); };
-SS1.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.1, 'toll'); hops(ev, 0.4, 9); ev(at(S, 'S1', 3), 'sting'); };
+SS1.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.02, 'thud'); ev(0.1, 'toll'); hops(ev, 0.4, 9); ev(at(S, 'S1', 3), 'sting'); };
 SST.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.2, 'heart'); ev(at(S, 'T2', 2), 'stamp'); ev(at(S, 'T2', 2) + 0.3, 'heart'); };
 SS2.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.2, 'breath'); ev(at(S, 'S2', 2), 'heart'); };
 YQ.bgmTrack = (S, tr) => { tr.fin = 3; };
 YQ.ending = true;
 [YZ, YA, YB, YCs, YD, YE, YF, YG, YH, YI, YJ, YK, YL, YM, YN, YO, YP, YQ, SS1, SST, SS2].forEach(sc => sc.wideDY = 30);
+
+SZ1.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'Z1', 2), 'sting'); for (let k = 0; k < 4; k++) ev(at(S, 'Z1', 5) + k * 0.4, 'tick'); ev(at(S, 'Z1', 6), 'sparkle'); };
+SZ2.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'Z2', 3) - 0.3, 'heart'); ev(at(S, 'Z2', 6), 'toll'); };
+[SZ1, SZ2].forEach(sc => sc.wideDY = SS1.wideDY);

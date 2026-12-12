@@ -20,5 +20,10 @@ const fs = require('fs'), path = require('path');
   const urlT = await p.evaluate(() => { const tc = drawThumbTall(0), [o, x] = mk(1080, 1920); x.imageSmoothingEnabled = false; x.drawImage(tc, 0, 0, 1080, 1920); return o.toDataURL('image/png'); });
   const outT = out.replace(/\.png$/, '_tall.png'); fs.writeFileSync(outT, Buffer.from(urlT.split(',')[1], 'base64'));
   console.log(outT, fs.statSync(outT).size);
+  // Muse 連絡44: a second thumbnail with another composition (THUMB_B in <work>/thumb.js) -> build/thumb_b.png (+ _tall)
+  if (await p.evaluate(() => typeof THUMB_B === 'function')) {
+    const [ub, ubt] = await p.evaluate(() => { const A = THUMB; THUMB = THUMB_B; const tc = drawThumb(0), [o, x] = mk(1280, 720); x.imageSmoothingEnabled = false; x.drawImage(tc, 0, 0, 1280, 720); const tt = drawThumbTall(0), [o2, x2] = mk(1080, 1920); x2.imageSmoothingEnabled = false; x2.drawImage(tt, 0, 0, 1080, 1920); THUMB = A; return [o.toDataURL('image/png'), o2.toDataURL('image/png')]; });
+    const outB = out.replace(/\.png$/, '_b.png'); fs.writeFileSync(outB, Buffer.from(ub.split(',')[1], 'base64')); fs.writeFileSync(outB.replace(/\.png$/, '_tall.png'), Buffer.from(ubt.split(',')[1], 'base64')); console.log(outB);
+  }
   await b.close();
 })();

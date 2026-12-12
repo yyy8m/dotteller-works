@@ -62,9 +62,9 @@ function routeMap(c, t, k = 0, o = {}) {
   L(c, 92, 74, 100, 66, '#8c8060'); PF(c, [84, 76, 96, 58, 108, 76], '#9c9070');
   PL(c, [176, 20, 172, 60, 176, 90, 168, 130, 176, 164], '#6c90b0', 3); // the Katsura river
   R(c, 214, 70, 60, 60, '#c8b88c'); for (let i = 0; i < 4; i++) { L(c, 214, 78 + i * 14, 274, 78 + i * 14, '#b0a078'); L(c, 222 + i * 14, 70, 222 + i * 14, 130, '#b0a078'); } // Kyoto's grid
-  if (o.south) { PL(c, [44, 70, 40, 110, 52, 150], '#8c5c3c', 2); tag(c, 54, 136, '三草山へ', '#2c2018', '#d8c8a0'); }
+  if (o.south) { PL(c, [44, 70, 40, 110, 52, 150], '#8c5c3c', 2); tag(c, 50, 116, '三草山へ', '#2c2018', '#d8c8a0'); }
   PL(c, ROUTE.flat(), '#8c5c3c', 2); PL(c, [128, 82, 150, 120, 166, 150], '#8c5c3c', 1);
-  tag(c, 26, 52, '亀山', '#f4ecd8', '#3c4c7c'); tag(c, 76, 40, '老ノ坂', '#2c2018', '#d8c8a0'); tag(c, 112, 92, '沓掛', '#2c2018', '#d8c8a0'); tag(c, 180, 104, '桂川', '#1c3c5c', '#d8c8a0'); tag(c, 228, 134, '京', '#2c2018', '#d8c8a0'); tag(c, 140, 150, '山崎・西国へ', '#2c2018', '#d8c8a0');
+  tag(c, 36, 52, '亀山', '#f4ecd8', '#3c4c7c'); tag(c, 76, 40, '老ノ坂', '#2c2018', '#d8c8a0'); tag(c, 112, 92, '沓掛', '#2c2018', '#d8c8a0'); tag(c, 180, 104, '桂川', '#1c3c5c', '#d8c8a0'); tag(c, 228, 134, '京', '#2c2018', '#d8c8a0'); tag(c, 120, 128, '山崎・西国へ', '#2c2018', '#d8c8a0');
   E(c, 236, 96, 4, 4, '#c81818'); tag(c, 242, 82, '本能寺', '#f4ecd8', '#8c1c14');
   if (k > 0) { let rem = k * 4, i = 0; while (rem > 1 && i < 3) { rem -= 1; i++; } const [ax, ay] = ROUTE[i], [bx, by] = ROUTE[Math.min(4, i + 1)], x = lerp(ax, bx, Math.min(1, rem)), y = lerp(ay, by, Math.min(1, rem)); for (let j = 0; j < 6; j++) { const u = Math.max(0, k - j * 0.025) * 4; let r2 = u, ii = 0; while (r2 > 1 && ii < 3) { r2 -= 1; ii++; } const [px, py] = ROUTE[ii], [qx, qy] = ROUTE[Math.min(4, ii + 1)]; R(c, lerp(px, qx, Math.min(1, r2)) - 1, lerp(py, qy, Math.min(1, r2)) - 1, 3, 3, '#3c4c8c'); } E(c, x, y, 5, 5, DA('#4c6cc8', 0.4)); }
 }

@@ -99,7 +99,15 @@ function drawTitle(t, fade) {
 const FRAME = {};
 function wrapJa(str, n) { // wrap into lines of at most n characters, keeping punctuation off line starts
   const out = []; let cur = '';
-  for (let i = 0; i < str.length; i++) { cur += str[i]; if (cur.length >= n && !(i + 1 < str.length && KINSOKU.includes(str[i + 1]))) { out.push(cur); cur = ''; } }
+  // 2026-12-12: break after 、。 near the end of a line when there is one, and never inside a number or between a number and its unit (天正10年6／月2 was split)
+  const num = ch => /[0-9０-９]/.test(ch), unit = ch => /[年月日時分秒人万千百十歳km%]/.test(ch);
+  for (let i = 0; i < str.length; i++) {
+    cur += str[i]; if (cur.length < n || (i + 1 < str.length && KINSOKU.includes(str[i + 1]))) continue;
+    let cut = cur.length; const p = Math.max(cur.lastIndexOf('、'), cur.lastIndexOf('。'));
+    if (i + 1 < str.length && p >= n - 6 && p < cur.length - 1) cut = p + 1;
+    else while (cut > n - 4 && cut < cur.length + 1 && i + 1 < str.length && (num(cur[cut - 1]) && (num(str[i + 1 - (cur.length - cut)]) || unit(str[i + 1 - (cur.length - cut)])))) cut--;
+    out.push(cur.slice(0, cut)); cur = cur.slice(cut);
+  }
   if (cur) out.push(cur); return out;
 }
 function outlineText(f, s, x, y, col, size = 16, r = 2) { const o = textSpr(s, size, '#000000'); for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dx || dy) f.drawImage(o, Math.round(x) + dx, Math.round(y) + dy); f.drawImage(textSpr(s, size, col), Math.round(x), Math.round(y)); }
@@ -148,6 +156,10 @@ function composeFrame(mode, T) {
     // captions and year cards are drawn again at their usual place (top) so the shift never cuts them
     const S = T >= 0 && TL ? TL.scenes[sceneAt(T)] : null, wd = S ? S.sc.wideDY : null, dy = wd == null ? WIDE_DY : Math.round(typeof wd === 'function' ? wd(T - S.start, S) : wd); // wideDY may change within a scene: (t, S) => dy
     f.drawImage(cv, 0, dy, W, 180, 0, 0, 640, 360);
+    if (S && S.sc.cine) { // movie cut (cine.js): bars slide in, one line of film subtitle in the lower bar, no window / captions
+      const tl = T - S.start, b = Math.round(46 * eOut(cineK(S, tl))); if (tl < cineBlack(S)) R(f, 0, 0, 640, 360, '#000000'); R(f, 0, 0, 640, b, '#000000'); R(f, 0, 360 - b, 640, b, '#000000');
+      const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; return fc;
+    }
     window.__hiddenTxt = S && S.sc.noWin ? [] : (window.__txtScreen || []).filter(r => r[3] > 1 && r[1] < H - 1 && ((st && r[3] > dy + 137) || r[3] > dy + 180 || r[1] < dy - 1)); // scene text hidden by the dialog window or cut at the top (qc.js reports it)
     f.save(); f.scale(2, 2);
     for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], u[4]); else if (u[0] === 'big') bigCap(f, u[1], u[2], u[3], u[4], u[5]); else yearCard(f, u[3], u[4], u[1], u[2]); }
@@ -169,6 +181,14 @@ function composeFrame(mode, T) {
     if (rs.length) fit = true; // any scene text: show the whole width so the crop never cuts a caption (Muse 連絡20)
     if (rs.length && !fit) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
       if (tlo < sx || thi > sx + 180) { if (hi - lo <= 180) sx = Math.round(clamp(tlo < sx ? lo : hi - 180, 0, W - 180)); else fit = true; window.__tallAdj = (window.__tallAdj || 0) + 1; } } }
+  if (Sc && Sc.sc.cine) { // movie cut: the whole width as a cinema frame in the middle, the line as a film subtitle below it
+    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(22 * k); R(f, 0, 132, 360, 360, '#000000');
+    if (tl >= cineBlack(Sc)) { f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); R(f, 0, 211, 360, b, '#000000'); R(f, 0, 413 - b, 360, b, '#000000'); }
+    R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
+    const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
+    const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+    if (SHORT && !TIKTOK) shortGuide(f, T); return fc;
+  }
   if (fit) { R(f, 0, 132, 360, 360, '#000000'); f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); } // whole width (text that must not be cut)
   else f.drawImage(cv, sx, 0, 180, 180, 0, 132, 360, 360);
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
@@ -176,5 +196,13 @@ function composeFrame(mode, T) {
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+  if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
+}
+// Muse 連絡44: the last 2.6 s of a YouTube Short point down-left, to the related-video link (the main video) under it
+function shortGuide(f, T) {
+  if (!TL || typeof SHORT_GUIDE !== 'undefined' && !SHORT_GUIDE) return; const u = T - (TL.total - 2.6); if (u <= 0) return;
+  const k = eOut(clamp(u / 0.3, 0, 1)), bob = Math.round(Math.sin(u * 8) * 3), s = '本編は、左下のリンクから';
+  R(f, 14, 546, Math.round(332 * k), 30, '#000000'); R(f, 16, 548, Math.round(328 * k), 26, '#b01010');
+  if (k >= 1) { TX(f, s, 180 - textSpr(s, 16, C.white).width / 2, 553, C.white, 16, null); PF(f, [22 + bob, 584 + bob, 44 + bob, 584 + bob, 22 + bob, 606 + bob], '#ffe070'); R(f, 26 + bob, 588 + bob, 4, 4, '#ffe070'); }
 }

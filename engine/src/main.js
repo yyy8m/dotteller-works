@@ -82,7 +82,7 @@ function scheduleAll(T0) {
   const ev = (t, f, ...a) => { if (isFinite(t)) sfx.push([Math.max(0, t), f, a]); }; // a cue before the start (e.g. a scene that opens mid-action) plays at 0
   TL.scenes.forEach((S, i) => {
     const s0 = S.start, L0 = S.lines[0], Ll = S.lines[S.lines.length - 1];
-    if (L0) { ev(s0 + L0.t0 - 0.25, 'open'); ev(s0 + Ll.se + 0.7, 'close'); }
+    if (L0 && !S.sc.cine) { ev(s0 + L0.t0 - 0.25, 'open'); ev(s0 + Ll.se + 0.7, 'close'); }
     for (const Ln of S.lines) {
       const src = ac.createBufferSource(); src.buffer = Ln.buf; src.connect(AU.voice); src.start(T0 + s0 + Ln.t0);
       AU.duck.gain.setTargetAtTime(0.6, T0 + s0 + Ln.t0 - 0.15, 0.08); /* Muse 連絡19: duck floor 0.32 -> 0.6 so the BGM stays audible */ AU.duck.gain.setTargetAtTime(1, T0 + s0 + Ln.se + 0.25, 0.35);
@@ -93,6 +93,7 @@ function scheduleAll(T0) {
   const tracks = TL.scenes.map((S, i) => {
     const nx = TL.scenes[i + 1];
     const tr = { style: S.sc.bgm, a: Math.max(0, S.start - 0.2), b: nx ? nx.start + nx.td * 0.7 : Infinity, fin: i ? 1 : 2, fout: 1.2 };
+    if (nx && nx.sc.cine) { tr.b = nx.start + 0.02; tr.fout = 0.35; } // a movie cut opens on a moment of silence
     if (S.sc.bgmTrack) S.sc.bgmTrack(S, tr);
     if (tr.mute) { tr.muteA = S.start + tr.mute[0]; tr.muteB = S.start + tr.mute[1]; } // silence the music inside the scene (seconds from the scene start)
     return tr;
@@ -222,7 +223,8 @@ function render(T, noDialog) {
   } else ctx.drawImage(B, 0, 0);
   if (SHORT && !TIKTOK && typeof THUMB === 'function') coverFace(T); // the YouTube Short's cover frame (auto-picked by YouTube from the middle) shows the work's face card
   if (TIKTOK && typeof TIKTOK_CARD !== 'undefined' && TIKTOK_CARD) tiktokCard(ctx, T - (TL.total - 2.4)); // 2026-11-15: TikTok もループにする（札は出さない）。古い札が要るときだけ story.js で TIKTOK_CARD = true // TikTok teaser: 「▶ 続きは本編で」 at the end (the YouTube Short loops instead)
-  if (!noDialog) drawDialog(ctx, T);
+  if (S.sc.cine) { const b = Math.round(30 * eOut(cineK(S, tl))); if (tl < cineBlack(S)) R(ctx, 0, 0, W, H, '#000000'); R(ctx, 0, 0, W, b, '#000000'); R(ctx, 0, H - b, W, b, '#000000'); if (!noDialog) { const sub = cineSub(S, tl, subtitleState(T)); if (sub && b >= 30) cineText(ctx, sub, 160, H - 15, 12); } }
+  else if (!noDialog) drawDialog(ctx, T);
   if (S.sc.ending && tl > S.tEnd) { // おわり
     const u = tl - S.tEnd, s = u < 0.25 ? u / 0.25 * 1.2 : u < 0.45 ? lerp(1.2, 1, (u - 0.25) / 0.2) : 1, bob = Math.round(Math.sin(u * 2) * 1);
     const tx = textSpr('おわり', 32, C.uiB), w = tx.width + 30, h = 50;

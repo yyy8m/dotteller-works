@@ -254,6 +254,14 @@ const YQ = {
 };
 
 /* ---- short / TikTok ---- */
-const SS1 = { name: 'ヤマノケ', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { nightRoad(c, t, { fog: 0.8 }); car(c, 70, 150, t, { lights: true, dark: true }); yama(c, lerp(290, 190, sg(t, 0, S.dur)), 146, t, { s: 1.15 }); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 180, fy: 110 }; } };
+const SS1 = { name: 'ヤマノケ', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { nightRoad(c, t, { fog: 0.8 }); car(c, 70, 150, t, { lights: true, dark: true }); yama(c, lerp(225, 185, sg(t, 0, S.dur)), 146, t, { s: 1.15 }); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 180, fy: 110 }; } };
 const SST = { name: '目', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { twoInCar(c, t, { miyu: 'shut', haruki: after(S, t, 'T2', 2) ? 'fear' : 'open', fog: 0.5 }); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: after(S, t, 'T2', 2) ? 220 : 100, fy: 100 }; } };
 const SS2 = { name: '窓', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { const k = sg(t, 0, at(S, 'S2', 2)); sideWin(c, t, { face: k, grin: after(S, t, 'S2', 3) }); return { z: 1.03 + 0.06 * k, fx: 160, fy: 84 }; } };
+/* ---- the YouTube Short (40-55 s, Muse 連絡44): the first fact said outright (Z1: the sister came back after 49 days) … the second mystery sent to the main video (Z2: who had his eyes open?) ---- */
+const SZ1 = { name: '四十九日', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.4; }, draw(c, t, S) {
+  if (!after(S, t, 'Z1', 5)) { MC(c, t, { blank: true, bg: ['#0c0c10', '#2c2430'] }); if (after(S, t, 'Z1', 2)) cap(c, 'はいれた、はいれた', 46, '#f8c8c8'); return { z: 1.02 + 0.04 * sg(t, 0, at(S, 'Z1', 4)), fx: 160, fy: 96 }; }
+  if (!after(S, t, 'Z1', 6)) { dayCount(c, t, Math.max(1, Math.round(49 * sg(t, at(S, 'Z1', 5) - 0.3, at(S, 'Z1', 6) - 0.4))), { bg: '#3c3428' }); return { z: 1.04, fx: 160, fy: 80 }; }
+  temple(c, t, { morning: true }); const k = sg(t, at(S, 'Z1', 6), S.dur); actor(c, MIYU, lerp(160, 138, k), lerp(104, 156, k), t, 'run', { flip: true, k: 'rn', seed: 6, noMark: true }); actor(c, HARUKI, 100, 160, t, 'surprise', { k: 'tg', seed: 7, noMark: true }); cap(c, 'もとに、戻った', 46); return { z: 1.02, fx: 140, fy: 130 }; } };
+const SZ2 = { name: '住職の問い', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 2.8; }, draw(c, t, S) {
+  if (!after(S, t, 'Z2', 3)) { temple(c, t, { morning: true }); robe(c, JUSHOKU, 186, 112, { f: -1, flip: true }); actor(c, HARUKI, 140, 116, t, 'look', { k: 'tq', seed: 8, noMark: true }); return { z: 1.06, fx: 160, fy: 96 }; }
+  JC(c, t); cap(c, '目を開けていたのは、誰？', 46, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'Z2', 3), S.dur), fx: 160, fy: 96 }; } };
