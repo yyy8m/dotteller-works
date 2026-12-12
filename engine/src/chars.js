@@ -326,8 +326,37 @@ function oniSpr(p) {
 function oniClubTip(f, by) { const ang = [-0.5, -1.25, -1.45, 0.95, 0.75][f]; return [20 - Math.cos(ang) * 30, 32 + (by || 0) - Math.sin(ang) * 30]; }
 
 /* ================= portraits (48x48) ================= */
+/* 琵琶の神 (歴史シリーズの語り部, 2026-12-12 連絡42): shaved head with closed eyes, an ink-black robe and kesa, a biwa and its plectrum */
+function biwaFace(p) {
+  const t = p.t || 0, m = p.mouth || 0, ex = p.expr || 'normal';
+  const [cv, c] = mk(48, 48);
+    const skin = '#e4b88c', skin2 = '#b48460', skin3 = '#845c40', robe = '#2c2830', robe2 = '#46404c', kesa = '#94703c', kesa2 = '#6c4c24';
+    PF(c, [0, 48, 4, 38, 14, 33, 24, 35, 34, 33, 44, 38, 48, 48], robe); L(c, 14, 34, 8, 48, robe2); L(c, 34, 34, 40, 48, robe2);
+    PF(c, [16, 34, 22, 34, 34, 48, 26, 48], kesa); L(c, 18, 36, 29, 48, kesa2); L(c, 21, 35, 32, 48, kesa2); // 袈裟（斜め）
+    PF(c, [18, 33, 24, 37, 30, 33, 28, 32, 24, 35, 20, 32], '#d8d0c0'); // 襟
+    E(c, 24, 20, 12, 13, skin3); E(c, 24, 19.5, 11.5, 12.5, skin2); E(c, 23.5, 19, 11, 12, skin); // 頭
+    c.fillStyle = DP(skin, '#a89ca0', 2); E(c, 24, 10, 8, 4); // 剃り跡
+    E(c, 19, 9, 3, 1.5, '#f8dcc0'); // 頭の光
+    E(c, 12.5, 21, 2, 3, skin2); E(c, 35.5, 21, 2, 3, skin2); // 耳
+    const sad = ex === 'sad';
+    L(c, 16, 17, 21, 16 + (sad ? 1 : 0), '#d8d0c8'); L(c, 27, 16 + (sad ? 1 : 0), 32, 17, '#d8d0c8'); // 白い眉
+    for (const x0 of [16, 27]) ER(c, x0 + 2.5, 19.5, 3, 1.6, C.ol, Math.PI * 0.1, Math.PI * 0.9); // いつも閉じた目
+    E(c, 24, 23.5, 2, 2.4, skin2); P(c, 23, 22, '#f8dcc0');
+    L(c, 18, 26, 20, 28, skin2); L(c, 30, 26, 28, 28, skin2); // ほうれい線
+    if (m === 0) R(c, 22, 28, 5, 1, sad ? skin3 : '#7c4c3c'); else E(c, 24, 28.5, 1.5 + m, 0.7 + m * 0.6, '#4c2020');
+    // 琵琶：胴は左下、棹は右上へ
+    L(c, 22, 40, 43, 22, '#5c3418', 3); L(c, 22, 40, 42, 23, '#7c4820', 1);
+    PF(c, [42, 22, 46, 18, 47, 20, 44, 24], '#4c2c14'); P(c, 44, 20, '#e8d8a8'); P(c, 45, 21, '#e8d8a8'); // 糸巻き
+    E(c, 14, 41, 11, 8, '#5c3418'); E(c, 14, 40.5, 10, 7, '#a0642c'); E(c, 11, 38, 4, 2.5, '#c08040');
+    R(c, 8, 44, 12, 2, '#3c200c'); E(c, 10, 39, 1.5, 1, '#3c200c'); E(c, 18, 39, 1.5, 1, '#3c200c'); // 覆手・半月
+    for (let k = 0; k < 2; k++) L(c, 10 + k * 2, 44, 41, 22 + k, '#d8ccA8'); // 弦
+    const sw = Math.round(Math.sin(t * 3) * 1);
+    E(c, 30, 40, 3, 2.5, skin); PF(c, [27, 36 + sw, 35, 34 + sw, 31, 41], '#f0e8d0'); L(c, 27, 36 + sw, 35, 34 + sw, '#c8b890'); // 撥を持つ手
+  return cv;
+}
 function facePortrait(who, p) {
   if (typeof PORTRAITS !== 'undefined' && PORTRAITS[who]) return PORTRAITS[who](p); // per-work cast
+  if (who === 'biwa') return biwaFace(p);
   const t = p.t, m = p.mouth || 0, bl = p.blink || 0, ex = p.expr || 'normal';
   return SPR('face_' + who, 48, 48, c => {
     if (who === 'spider') {

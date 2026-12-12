@@ -35,7 +35,7 @@ BLOG_ID = os.environ.get('BLOGGER_BLOG_ID', '6071876282678666099')
 BRAND = dict(re.findall(r"(\w+): '([^']*)'", re.search(r'const BRAND = \{(.*?)\};', open(os.path.join(ROOT, 'engine', 'src', 'brand.js'), encoding='utf-8').read()).group(1)))
 PH = re.compile(r'\{(BLOG_URL|MAIN_URL|SHORT_URL|TIKTOK_URL|MAIN_EMBED_URL|CHAPTERS|PLAYLIST_URL)\}')
 # each series has its own playlist on the channel (made by the owner; found by exact title)
-SERIES_PLAYLIST = {'bunko': 'ドット語り 文庫', 'kiroku': 'ドット語り 記録', 'toshi': 'ドット語り 都市伝説'}  # 都市伝説: 2026-11-18 Muse 指示8
+SERIES_PLAYLIST = {'bunko': 'ドット語り 文庫', 'kiroku': 'ドット語り 記録', 'toshi': 'ドット語り 都市伝説', 'rekishi': 'ドット語り 歴史'}  # 都市伝説: 2026-11-18 Muse 指示8 / 歴史: 2026-12-12 Muse 指示40 (made here if missing)
 WORK_DIR = None  # set in __main__; build/chapters.txt (engine/tools/chapters.js) fills {CHAPTERS}
 
 
@@ -252,7 +252,10 @@ def series_playlist(work, tok):
         for p in r.get('items', []):
             if p['snippet']['title'].strip() == title: return p['id']
         pt = r.get('nextPageToken')
-        if not pt: return None
+        if not pt: break
+    if series != 'rekishi': return None  # 文庫・記録・都市伝説 are made by the owner; 歴史 (Muse 指示40) is made here when missing
+    r, _ = call('POST', 'https://www.googleapis.com/youtube/v3/playlists?part=snippet,status', tok, {'snippet': {'title': title, 'description': 'ドット語り 歴史 …… 語り部「琵琶の神」が、歴史の大事件をドット絵で語るシリーズ。', 'defaultLanguage': 'ja'}, 'status': {'privacyStatus': 'public'}})
+    print('playlist: created', title, r.get('id')); return r.get('id')
 
 
 def playlist(work, tok=None):

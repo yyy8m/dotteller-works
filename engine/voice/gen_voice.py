@@ -36,6 +36,7 @@ FIX = reading.load_fix()
 SPEAKERS = {
     'narrator': ('nitech_jp_atr503_m001.htsvoice', 0.55, 2.0, 1.18),  # 2026-11-15: 0.95 → 1.18（オーナー「話す速さは早く」）    # 記録の神 (青空文庫シリーズの語り部): やさしいおじいさん, 約142Hz
     'lamp':     ('nitech_jp_atr503_m001.htsvoice', 0.50, -2.0, 1.18),
+    'biwa':     ('nitech_jp_atr503_m001.htsvoice', 0.52, -3.0, 1.18),  # 2026-12-12: 琵琶の神 (歴史シリーズの語り部): 低く落ちついた老僧の声
     'uwasa':    ('nitech_jp_atr503_m001.htsvoice', 0.54, -0.5, 1.18),  # 2026-11-18: 噂の神 (都市伝説シリーズの語り部): 灯の神より少し高く、ささやくように  # 2026-11-15: 0.93 → 1.18   # 灯の神 (Wikipediaシリーズの語り部)
     'spider':   ('mei_happy.htsvoice', 0.53, 3.0, 1.02),
     'buddha':   ('nitech_jp_atr503_m001.htsvoice', 0.58, -4.5, 0.80),
@@ -153,6 +154,12 @@ def post(spk, x, sr):
         b, a = peaking(sr, 5000, -6.0, 0.7)
         x = biquad(x, b, a)
         x = reverb(x, sr, 1.2, 0.2, seed=3)
+    elif spk == 'biwa':  # 琵琶の神: warm and low, a temple hall's long room
+        b, a = peaking(sr, 150, 3.5, 0.8)
+        x = biquad(x, b, a)
+        b, a = peaking(sr, 4800, -5.0, 0.7)
+        x = biquad(x, b, a)
+        x = reverb(x, sr, 1.4, 0.22, seed=7)
     elif spk == 'uwasa':  # 噂の神: a little breathy and far, with a longer room
         b, a = peaking(sr, 180, 3.0, 0.8)
         x = biquad(x, b, a)

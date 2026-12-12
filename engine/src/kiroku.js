@@ -316,6 +316,7 @@ function robeFig(st, o = {}) {
       R(c, 4 + sw * 0.5, 51, 18, 3, st.trim || R2); L(c, 13, 32, 13 + sw * 0.3, 52, DA('#000000', 0.25));
     }
     const by = 20 + top + bow * 8 - bob;
+    if (st.armor) { R(c, 3, by, 7, 9, st.robe2 || st.robe); R(c, 16, by, 7, 9, st.robe2 || st.robe); for (let yy = by + 2; yy < by + 30; yy += 4) { L(c, 7, yy, 19, yy, st.armor); if (yy < by + 9) { L(c, 3, yy, 9, yy, st.armor); L(c, 17, yy, 22, yy, st.armor); } } } // 鎧: shoulder plates and lacing
     R(c, 7, by + 10, 12, 3, st.sash || '#1c1c24'); L(c, 15, by + 13, 16, by + 22, st.sash || '#1c1c24', 2);
     L(c, 10, by, 13, by + 6, st.trim || '#f4f0e8', 2); L(c, 16, by, 13, by + 6, st.trim || '#f4f0e8', 2); // crossed collar
     // sleeves / arms (wide sleeves)
@@ -338,6 +339,9 @@ function robeFig(st, o = {}) {
     else PF(c, [hx - 6, hy + 1, hx - 6, hy - 5, hx, hy - 8, hx + 6, hy - 5, hx + 6, hy + 1, hx + 4, hy - 3, hx - 4, hy - 3], st.hair || '#1c1c24');
     if (st.hat === 'bun') { E(c, hx, hy - 9, 2.6, 2.4, st.hair || '#1c1c24'); R(c, hx - 1, hy - 7, 3, 1, st.hatCol || '#c8302c'); }
     if (st.hat === 'cap') { R(c, hx - 4, hy - 10, 8, 4, st.hatCol || '#1c1c24'); R(c, hx - 5, hy - 7, 10, 1, st.hatCol || '#1c1c24'); }
+    if (st.hat === 'mage') { E(c, hx, hy - 5, 4, 2.6, shadeCol(sk, 0.92)); R(c, hx - 1, hy - 10, 3, 3, st.hair || '#1c1c24'); L(c, hx, hy - 10, hx + 3, hy - 12, st.hair || '#1c1c24', 2); } // 月代と髷
+    if (st.hat === 'kabuto') { const hc = st.hatCol || '#2c2c34'; PF(c, [hx - 7, hy - 2, hx - 6, hy - 7, hx, hy - 10, hx + 6, hy - 7, hx + 7, hy - 2], hc); PF(c, [hx - 9, hy - 2, hx + 9, hy - 2, hx + 8, hy + 3, hx - 8, hy + 3], hc); L(c, hx - 9, hy - 2, hx + 9, hy - 2, shadeCol(hc, 1.5)); L(c, hx - 3, hy - 9, hx - 7, hy - 15, st.crest || '#e8c040'); L(c, hx + 3, hy - 9, hx + 7, hy - 15, st.crest || '#e8c040'); } // 兜と鍬形
+    if (st.hat === 'jingasa') { PF(c, [hx - 10, hy - 3, hx, hy - 10, hx + 10, hy - 3, hx, hy - 5], st.hatCol || '#2c2c30'); L(c, hx - 10, hy - 3, hx + 10, hy - 3, '#5c5c64'); } // 足軽の陣笠
     if (st.hat === 'eboshi') { PF(c, [hx - 5, hy - 4, hx + 5, hy - 4, hx + 4, hy - 9, hx + 1, hy - 11, hx - 4, hy - 9], st.hatCol || '#141418'); L(c, hx - 5, hy - 4, hx + 5, hy - 4, '#2c2c34'); P(c, hx - 1, hy - 8, '#3c3c48'); }
     if (st.long) { L(c, hx - 6, hy, hx - 7, hy + 24, st.hair, 3); L(c, hx + 6, hy, hx + 7, hy + 24, st.hair, 3); }
     if (st.female) { if (!st.long) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); } L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
@@ -366,7 +370,7 @@ function closeUp(c, t, face, o = {}) {
   if (o.lines) for (let i = 0; i < 18; i++) { const a = i / 18 * TAU + t * 0.2; L(c, 160 + Math.cos(a) * 90, 104 + Math.sin(a) * 90, 160 + Math.cos(a) * 200, 104 + Math.sin(a) * 200, DA(o.lines, 0.35)); }
   const br = Math.round(Math.sin(t * 2.2) * 1);
   const tk = window.__talk;
-  if (o.talk !== false && tk && tk.mouth && tk.spk !== 'lamp' && tk.spk !== 'uwasa' && tk.spk !== 'narrator' && (!o.spk || o.spk === tk.spk)) { // the speaker's big face talks: draw the open mouth on a 1x copy, then enlarge
+  if (o.talk !== false && tk && tk.mouth && tk.spk !== 'lamp' && tk.spk !== 'uwasa' && tk.spk !== 'narrator' && tk.spk !== 'biwa' && (!o.spk || o.spk === tk.spk)) { // the speaker's big face talks: draw the open mouth on a 1x copy, then enlarge
     const [mc, mxc] = slot('cuMouth', face.width, face.height); mxc.clearRect(0, 0, face.width, face.height); mxc.drawImage(face, 0, 0); mxc.save(); mxc.translate(1, 1); const [mx, my] = o.mouthAt || [24, 31]; portraitMouth(mxc, face, mx, my, tk.mouth); mxc.restore(); face = mc; }
   blit(c, face, 160, 110 + br, 24, 24, { s: o.s || 3.5 });
   if (o.after) o.after(c, t);
