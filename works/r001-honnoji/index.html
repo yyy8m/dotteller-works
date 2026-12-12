@@ -1715,7 +1715,7 @@ const HZ = {
       if (!after(S, t, 'O1', 6)) { nightKyoto(c, t); R(c, 0, 110, W, 80, '#14120e'); column(c, t, { y: 160, n: 10, s: 0.8, v: 14, fuse: true }); cap(c, '1万3千の兵', 46); return { z: 1.03, fx: 160, fy: 120 }; }
       honnoji(c, t, { troops: true, dawn: true }); cap(c, '夜明けには、包囲', 46); return { z: 1.03 + 0.04 * sg(t, at(S, 'O1', 6), at(S, 'O2', 0)), fx: 160, fy: 110 };
     }
-    if (!after(S, t, 'O2', 2)) { MC(c, t, { grim: true }); cap(c, 'なぜ、主君を？', 46, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'O2', 0), at(S, 'O2', 2)), fx: 160, fy: 96 }; }
+    if (!after(S, t, 'O2', 2)) { MC(c, t, { grim: true }); cap(c, 'なぜ、主君を？', 124, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'O2', 0), at(S, 'O2', 2)), fx: 160, fy: 96 }; }
     bgF(c, '#1c140c'); glow(c, 160, 90, 120, 70, '#f86830', 0.12);
     const items = [['一', '決行までの、道のり', 2], ['二', '夜明けの、本能寺', 3], ['三', '謀反の、理由', 7]];
     items.forEach(([n, tx, k], i) => { if (after(S, t, 'O2', k)) { const e = eOut(sg(t, at(S, 'O2', k) - 0.3, at(S, 'O2', k))), y = 52 + i * 34; c.save(); c.globalAlpha = e; R(c, 64, y - 4, 26, 24, '#8c1c14'); TX(c, n, 69, y, '#f4ecd8', 16, null); plate(c, 100, y, tx, i === 2 ? '#f8c8a8' : '#f8e8b0'); c.restore(); } });
@@ -1877,7 +1877,7 @@ const HI = {
     }
     if (b === 'L22x') { hall(c, t, { fire: 0.5 }); robe(c, NOBU, 110, 164, { arm: 'point' }); const k = sg(t, at(S, 'L22x', 0), S.dur); for (let i = 0; i < 3; i++) robe(c, LADY, lerp(170, 330, k) + i * 26, 164, { f: Math.floor(t * 6 + i) % 4 }); return { z: 1.04, fx: 160, fy: 124 }; }
     if (b === 'N5') { NC(c, t, { fire: true, bg: ['#2c0c04', '#7c2c0c'] }); return { z: 1.02, fx: 160, fy: 96 }; }
-    if (b === 'L23') { const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 3)); hall(c, t, { fire: 0.7 + 0.3 * k }); R(c, 112, 14, 96, 96, '#c8b898'); for (let j = 1; j < 4; j++) R(c, 112, 14 + j * 24, 96, 1, '#8c7c64'); R(c, 159, 14, 2, 96, '#8c7c64'); c.save(); c.globalAlpha = 0.35 + 0.3 * k; R(c, 112, 14, 96, 96, '#f88830'); c.restore(); if (after(S, t, 'L23', 3)) { flashScreen(c, 0.15 * (1 + Math.sin(t * 9)), '#f86830'); embers(c, t, 40, 11, [0, 0, W, 160], ['#f8e070', '#f89830', '#c83c1c']); } cap(c, after(S, t, 'L23', 2) ? '内側から、戸を閉めて' : '御殿には、もう火が', 46); return { z: 1.04 + 0.05 * k, fx: 160, fy: 80 }; }
+    if (b === 'L23') { const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 3)); hall(c, t, { fire: 0.7 + 0.3 * k }); R(c, 112, 14, 96, 96, '#c8b898'); for (let j = 1; j < 4; j++) R(c, 112, 14 + j * 24, 96, 1, '#8c7c64'); R(c, 159, 14, 2, 96, '#8c7c64'); c.save(); c.globalAlpha = 0.45 + 0.3 * k + 0.08 * Math.sin(t * 9); R(c, 0, 14, W, 96, '#f88830'); c.restore(); embers(c, t, 30, 13, [0, 10, W, 140], ['#f8e070', '#f89830']); smoke(c, 60, 40, t, 3); smoke(c, 260, 40, t, 6); if (after(S, t, 'L23', 3)) { flashScreen(c, 0.15 * (1 + Math.sin(t * 9)), '#f86830'); embers(c, t, 40, 11, [0, 0, W, 160], ['#f8e070', '#f89830', '#c83c1c']); } cap(c, after(S, t, 'L23', 2) ? '内側から、戸を閉めて' : '御殿には、もう火が', 46); return { z: 1.04 + 0.05 * k, fx: 160, fy: 80 }; }
     VG(c, 0, 0, W, 120, ['#5c6070', '#8c8c90', '#b8b0a0']); R(c, 0, 110, W, 80, '#3c3830'); for (let i = 0; i < 9; i++) { R(c, 30 + i * 32, 70 + (i % 3) * 10, 5, 44 - (i % 3) * 10, '#1c1814'); smoke(c, 32 + i * 32, 74 + (i % 3) * 10, t, i); }
     for (let i = 0; i < 3; i++) robe(c, ASHI, 70 + i * 90 + Math.sin(t * 0.6 + i) * 8, 164, { f: Math.floor(t * 2 + i) % 4, flip: i === 1 }); cap(c, after(S, t, 'L23x', 3) ? '行方は、分からずじまい' : '遺体を、探す', 46); return { z: 1.03, fx: 160, fy: 110 };
   }
@@ -1979,8 +1979,10 @@ const CB = {
     VG(c, 0, 0, W, 132, ['#04070f', '#0c1428', '#262e4c']); ditherLight(c, 250, 120, 130, 26, '#5c6c9c', 0.5);
     PF(c, [-40 + plx(d, 0), 122, 40 + plx(d, 0), 96, 120 + plx(d, 0), 112, 200 + plx(d, 0), 90, 300 + plx(d, 0), 108, 380 + plx(d, 0), 98, 380, 132, -40, 132], '#0a1020');
     R(c, 0, 120, W, 70, '#0c1626'); c.save(); c.globalAlpha = 0.16; for (let i = 0; i < 3; i++) R(c, 0, 114 + i * 7, W, 3, '#8c9cbc'); c.restore();
-    for (let i = 0; i < 9; i++) { const x = ((i * 44 + t * 9 + plx(d, 0.6)) % 400 + 400) % 400 - 40, y = 180 + (i % 2) * 3; robeSil(c, i % 3 === 1 ? SAMU : ASHI, x, y, { s: 1.05, arm: 'staff', f: Math.floor(t * 3 + i) % 4, rim: '#7c94cc', dark: '#05070c', side: 1 }); E(c, x + 10, y - 31, 1.3, 1.3, '#f86830'); glow(c, x + 10, y - 31, 8, 8, '#f86830', 0.45); }
-    R(c, 0, 166, W, 80, '#0a1424'); for (let i = 0; i < 16; i++) R(c, ((i * 37 + t * 7 + plx(d, 0.6)) % 360 + 360) % 360 - 20, 168 + (i % 5) * 4, 20, 1, i % 3 ? '#2c4c7c' : '#8c4c2c');
+    for (let i = 0; i < 9; i++) { const x = ((i * 44 + t * 9 + plx(d, 0.6)) % 400 + 400) % 400 - 40, y = 180 + (i % 2) * 3; robeSil(c, i % 3 === 1 ? SAMU : ASHI, x, y, { s: 1.05, arm: 'staff', f: Math.floor(t * 3 + i) % 4, rim: '#7c94cc', dark: '#05070c', side: 1 }); E(c, x + 10, y - 31, 1.3, 1.3, '#f86830'); glow(c, x + 10, y - 31, 8, 8, '#f86830', 0.45); if (i % 3 !== 2) { L(c, x - 4, y - 74, x - 4, y - 20, '#05070c'); L(c, x - 3, y - 74, x - 3, y - 30, '#7c94cc'); PF(c, [x - 6, y - 74, x - 4, y - 82, x - 2, y - 74], '#a8b8dc'); } if (i % 3 === 1) nobori(c, x + 2, y - 96, t, i); }
+    R(c, 0, 166, W, 80, '#0a1424');
+    for (let i = 0; i < 9; i++) { const x = ((i * 44 + t * 9 + plx(d, 0.6)) % 400 + 400) % 400 - 40; for (let k = 0; k < 3; k++) R(c, x + 6 + Math.sin(t * 3 + k + i) * 2, 170 + k * 5, 7 - k * 2, 1, '#f88838'); }
+    for (let i = 0; i < 16; i++) R(c, ((i * 37 + t * 7 + plx(d, 0.6)) % 360 + 360) % 360 - 20, 168 + (i % 5) * 4, 20, 1, i % 3 ? '#2c4c7c' : '#8c4c2c');
     for (let i = 0; i < 18; i++) { const x = ((i * 23 + plx(d, 1) * 1.8) % 380 + 380) % 380 - 30; L(c, x, 240, x + 3, 176 - (i % 4) * 9, '#02040a', 2); }
     return { z: 1.05, fx: 160, fy: 120 };
   }
@@ -1992,11 +1994,11 @@ const CC = {
   draw(c, t, S) {
     const u = t / S.dur;
     VG(c, 0, 0, W, 150, ['#10162a', '#4c3c58', '#d88c6c']); ditherLight(c, 160, 146, 190, 46, '#ffc890', 0.6);
-    PF(c, [0, 104, 40, 92, 90, 100, 120, 88, 160, 94, 200, 86, 250, 98, 320, 90, 320, 140, 0, 140], '#1c1a2a');
-    for (let i = 0; i < 11; i++) { const t0 = 0.7 + (i * 7 % 11) * 0.28, k = eOut(sg(t, t0, t0 + 0.7)), x = 12 + i * 29 + (i % 2) * 6, y = 138 - k * (54 + (i % 3) * 9);
+    for (let i = 0; i < 11; i++) { const t0 = 0.3 + (i * 7 % 11) * 0.28, k = eOut(sg(t, t0, t0 + 0.7)), x = 12 + i * 29 + (i % 2) * 6, y = 138 - k * (54 + (i % 3) * 9);
       L(c, x - 7, y + 6, x - 7, 140, '#08080e'); PF(c, [x - 8, y + 6, x - 7, y - 2, x - 6, y + 6], '#c8c8d4');
       L(c, x, y, x, 140, '#08080e', 2); PF(c, [x + 1, y + 2, x + 14, y + 2, x + 14, y + 36, x + 1, y + 36], '#0e1426'); bellflower(c, x + 7.5, y + 14, 3.6, '#ece8e0'); }
-    R(c, 0, 134, W, 8, '#16121a'); for (let i = 0; i < 40; i++) R(c, i * 8, 133, 6, 2, '#24202c'); R(c, 0, 142, W, 100, '#0a080c');
+    PF(c, [-4, 132, 4, 124, 316, 124, 324, 132], '#14121c'); for (let i = 0; i < 40; i++) R(c, i * 8 + 1, 126, 5, 2, '#2c2838'); // the tiled cap of the temple wall
+    R(c, 0, 132, W, 44, '#3c3438'); R(c, 0, 132, W, 2, '#5c5058'); for (let i = 0; i < 8; i++) R(c, i * 42 + 10, 136, 2, 36, '#2c262c'); R(c, 0, 176, W, 70, '#0a080c'); // the earthen wall (lit faintly by the dawn)
     return cineCam('rise', u, { z: 1.12, fx: 160, fy: 112, y0: 18, y1: -8 });
   }
 };
@@ -2203,7 +2205,7 @@ function composeFrame(mode, T) {
     if (rs.length && !fit) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
       if (tlo < sx || thi > sx + 180) { if (hi - lo <= 180) sx = Math.round(clamp(tlo < sx ? lo : hi - 180, 0, W - 180)); else fit = true; window.__tallAdj = (window.__tallAdj || 0) + 1; } } }
   if (Sc && Sc.sc.cine) { // movie cut: the whole width as a cinema frame in the middle, the line as a film subtitle below it
-    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(22 * k); R(f, 0, 132, 360, 360, '#000000');
+    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(10 * k); // thin bars: the vertical frame is narrow already R(f, 0, 132, 360, 360, '#000000');
     if (tl >= cineBlack(Sc)) { f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); R(f, 0, 211, 360, b, '#000000'); R(f, 0, 413 - b, 360, b, '#000000'); }
     R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
     const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
@@ -2216,7 +2218,7 @@ function composeFrame(mode, T) {
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
-  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
 }

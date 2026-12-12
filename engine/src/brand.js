@@ -182,7 +182,7 @@ function composeFrame(mode, T) {
     if (rs.length && !fit) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
       if (tlo < sx || thi > sx + 180) { if (hi - lo <= 180) sx = Math.round(clamp(tlo < sx ? lo : hi - 180, 0, W - 180)); else fit = true; window.__tallAdj = (window.__tallAdj || 0) + 1; } } }
   if (Sc && Sc.sc.cine) { // movie cut: the whole width as a cinema frame in the middle, the line as a film subtitle below it
-    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(22 * k); R(f, 0, 132, 360, 360, '#000000');
+    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(10 * k); // thin bars: the vertical frame is narrow already R(f, 0, 132, 360, 360, '#000000');
     if (tl >= cineBlack(Sc)) { f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); R(f, 0, 211, 360, b, '#000000'); R(f, 0, 413 - b, 360, b, '#000000'); }
     R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
     const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
@@ -195,7 +195,7 @@ function composeFrame(mode, T) {
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
-  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
 }

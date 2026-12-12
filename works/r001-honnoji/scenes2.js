@@ -26,7 +26,7 @@ const HZ = {
       if (!after(S, t, 'O1', 6)) { nightKyoto(c, t); R(c, 0, 110, W, 80, '#14120e'); column(c, t, { y: 160, n: 10, s: 0.8, v: 14, fuse: true }); cap(c, '1万3千の兵', 46); return { z: 1.03, fx: 160, fy: 120 }; }
       honnoji(c, t, { troops: true, dawn: true }); cap(c, '夜明けには、包囲', 46); return { z: 1.03 + 0.04 * sg(t, at(S, 'O1', 6), at(S, 'O2', 0)), fx: 160, fy: 110 };
     }
-    if (!after(S, t, 'O2', 2)) { MC(c, t, { grim: true }); cap(c, 'なぜ、主君を？', 46, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'O2', 0), at(S, 'O2', 2)), fx: 160, fy: 96 }; }
+    if (!after(S, t, 'O2', 2)) { MC(c, t, { grim: true }); cap(c, 'なぜ、主君を？', 124, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'O2', 0), at(S, 'O2', 2)), fx: 160, fy: 96 }; }
     bgF(c, '#1c140c'); glow(c, 160, 90, 120, 70, '#f86830', 0.12);
     const items = [['一', '決行までの、道のり', 2], ['二', '夜明けの、本能寺', 3], ['三', '謀反の、理由', 7]];
     items.forEach(([n, tx, k], i) => { if (after(S, t, 'O2', k)) { const e = eOut(sg(t, at(S, 'O2', k) - 0.3, at(S, 'O2', k))), y = 52 + i * 34; c.save(); c.globalAlpha = e; R(c, 64, y - 4, 26, 24, '#8c1c14'); TX(c, n, 69, y, '#f4ecd8', 16, null); plate(c, 100, y, tx, i === 2 ? '#f8c8a8' : '#f8e8b0'); c.restore(); } });
@@ -188,7 +188,7 @@ const HI = {
     }
     if (b === 'L22x') { hall(c, t, { fire: 0.5 }); robe(c, NOBU, 110, 164, { arm: 'point' }); const k = sg(t, at(S, 'L22x', 0), S.dur); for (let i = 0; i < 3; i++) robe(c, LADY, lerp(170, 330, k) + i * 26, 164, { f: Math.floor(t * 6 + i) % 4 }); return { z: 1.04, fx: 160, fy: 124 }; }
     if (b === 'N5') { NC(c, t, { fire: true, bg: ['#2c0c04', '#7c2c0c'] }); return { z: 1.02, fx: 160, fy: 96 }; }
-    if (b === 'L23') { const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 3)); hall(c, t, { fire: 0.7 + 0.3 * k }); R(c, 112, 14, 96, 96, '#c8b898'); for (let j = 1; j < 4; j++) R(c, 112, 14 + j * 24, 96, 1, '#8c7c64'); R(c, 159, 14, 2, 96, '#8c7c64'); c.save(); c.globalAlpha = 0.35 + 0.3 * k; R(c, 112, 14, 96, 96, '#f88830'); c.restore(); if (after(S, t, 'L23', 3)) { flashScreen(c, 0.15 * (1 + Math.sin(t * 9)), '#f86830'); embers(c, t, 40, 11, [0, 0, W, 160], ['#f8e070', '#f89830', '#c83c1c']); } cap(c, after(S, t, 'L23', 2) ? '内側から、戸を閉めて' : '御殿には、もう火が', 46); return { z: 1.04 + 0.05 * k, fx: 160, fy: 80 }; }
+    if (b === 'L23') { const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 3)); hall(c, t, { fire: 0.7 + 0.3 * k }); R(c, 112, 14, 96, 96, '#c8b898'); for (let j = 1; j < 4; j++) R(c, 112, 14 + j * 24, 96, 1, '#8c7c64'); R(c, 159, 14, 2, 96, '#8c7c64'); c.save(); c.globalAlpha = 0.45 + 0.3 * k + 0.08 * Math.sin(t * 9); R(c, 0, 14, W, 96, '#f88830'); c.restore(); embers(c, t, 30, 13, [0, 10, W, 140], ['#f8e070', '#f89830']); smoke(c, 60, 40, t, 3); smoke(c, 260, 40, t, 6); if (after(S, t, 'L23', 3)) { flashScreen(c, 0.15 * (1 + Math.sin(t * 9)), '#f86830'); embers(c, t, 40, 11, [0, 0, W, 160], ['#f8e070', '#f89830', '#c83c1c']); } cap(c, after(S, t, 'L23', 2) ? '内側から、戸を閉めて' : '御殿には、もう火が', 46); return { z: 1.04 + 0.05 * k, fx: 160, fy: 80 }; }
     VG(c, 0, 0, W, 120, ['#5c6070', '#8c8c90', '#b8b0a0']); R(c, 0, 110, W, 80, '#3c3830'); for (let i = 0; i < 9; i++) { R(c, 30 + i * 32, 70 + (i % 3) * 10, 5, 44 - (i % 3) * 10, '#1c1814'); smoke(c, 32 + i * 32, 74 + (i % 3) * 10, t, i); }
     for (let i = 0; i < 3; i++) robe(c, ASHI, 70 + i * 90 + Math.sin(t * 0.6 + i) * 8, 164, { f: Math.floor(t * 2 + i) % 4, flip: i === 1 }); cap(c, after(S, t, 'L23x', 3) ? '行方は、分からずじまい' : '遺体を、探す', 46); return { z: 1.03, fx: 160, fy: 110 };
   }

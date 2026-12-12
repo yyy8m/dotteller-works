@@ -1990,7 +1990,7 @@ const YQ = {
 };
 
 /* ---- short / TikTok ---- */
-const SS1 = { name: 'ヤマノケ', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { nightRoad(c, t, { fog: 0.8 }); car(c, 70, 150, t, { lights: true, dark: true }); yama(c, lerp(290, 190, sg(t, 0, S.dur)), 146, t, { s: 1.15 }); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 180, fy: 110 }; } };
+const SS1 = { name: 'ヤマノケ', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { nightRoad(c, t, { fog: 0.8 }); car(c, 70, 150, t, { lights: true, dark: true }); yama(c, lerp(225, 185, sg(t, 0, S.dur)), 146, t, { s: 1.15 }); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 180, fy: 110 }; } };
 const SST = { name: '目', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { twoInCar(c, t, { miyu: 'shut', haruki: after(S, t, 'T2', 2) ? 'fear' : 'open', fog: 0.5 }); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: after(S, t, 'T2', 2) ? 220 : 100, fy: 100 }; } };
 const SS2 = { name: '窓', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { const k = sg(t, 0, at(S, 'S2', 2)); sideWin(c, t, { face: k, grin: after(S, t, 'S2', 3) }); return { z: 1.03 + 0.06 * k, fx: 160, fy: 84 }; } };
 /* ---- the YouTube Short (40-55 s, Muse 連絡44): the first fact said outright (Z1: the sister came back after 49 days) … the second mystery sent to the main video (Z2: who had his eyes open?) ---- */
@@ -2000,7 +2000,7 @@ const SZ1 = { name: '四十九日', ch: '', bgm: 'dread', init(S) { S.dur = last
   temple(c, t, { morning: true }); const k = sg(t, at(S, 'Z1', 6), S.dur); actor(c, MIYU, lerp(160, 138, k), lerp(104, 156, k), t, 'run', { flip: true, k: 'rn', seed: 6, noMark: true }); actor(c, HARUKI, 100, 160, t, 'surprise', { k: 'tg', seed: 7, noMark: true }); cap(c, 'もとに、戻った', 46); return { z: 1.02, fx: 140, fy: 130 }; } };
 const SZ2 = { name: '住職の問い', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 2.8; }, draw(c, t, S) {
   if (!after(S, t, 'Z2', 3)) { temple(c, t, { morning: true }); robe(c, JUSHOKU, 186, 112, { f: -1, flip: true }); actor(c, HARUKI, 140, 116, t, 'look', { k: 'tq', seed: 8, noMark: true }); return { z: 1.06, fx: 160, fy: 96 }; }
-  JC(c, t); cap(c, '目を開けていたのは、誰？', 46, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'Z2', 3), S.dur), fx: 160, fy: 96 }; } };
+  JC(c, t); cap(c, '目を開けていたのは、誰？', 124, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'Z2', 3), S.dur), fx: 160, fy: 96 }; } };
 
 /* ================= ドット語り. branding: logo, intro scene, title, video frames ================= */
 const BR = { bg: '#0c2418', bg2: '#123222', bg3: '#1c4430', cream: '#f4ecd8', orange: '#f49a1c', dark: '#06140c', paper: '#ecdcb4', paper2: '#d4bc8c', ink: '#2c2018' };
@@ -2186,7 +2186,7 @@ function composeFrame(mode, T) {
     if (rs.length && !fit) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
       if (tlo < sx || thi > sx + 180) { if (hi - lo <= 180) sx = Math.round(clamp(tlo < sx ? lo : hi - 180, 0, W - 180)); else fit = true; window.__tallAdj = (window.__tallAdj || 0) + 1; } } }
   if (Sc && Sc.sc.cine) { // movie cut: the whole width as a cinema frame in the middle, the line as a film subtitle below it
-    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(22 * k); R(f, 0, 132, 360, 360, '#000000');
+    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(10 * k); // thin bars: the vertical frame is narrow already R(f, 0, 132, 360, 360, '#000000');
     if (tl >= cineBlack(Sc)) { f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); R(f, 0, 211, 360, b, '#000000'); R(f, 0, 413 - b, 360, b, '#000000'); }
     R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
     const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
@@ -2199,7 +2199,7 @@ function composeFrame(mode, T) {
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
-  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
 }

@@ -264,4 +264,4 @@ const SZ1 = { name: '四十九日', ch: '', bgm: 'dread', init(S) { S.dur = last
   temple(c, t, { morning: true }); const k = sg(t, at(S, 'Z1', 6), S.dur); actor(c, MIYU, lerp(160, 138, k), lerp(104, 156, k), t, 'run', { flip: true, k: 'rn', seed: 6, noMark: true }); actor(c, HARUKI, 100, 160, t, 'surprise', { k: 'tg', seed: 7, noMark: true }); cap(c, 'もとに、戻った', 46); return { z: 1.02, fx: 140, fy: 130 }; } };
 const SZ2 = { name: '住職の問い', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 2.8; }, draw(c, t, S) {
   if (!after(S, t, 'Z2', 3)) { temple(c, t, { morning: true }); robe(c, JUSHOKU, 186, 112, { f: -1, flip: true }); actor(c, HARUKI, 140, 116, t, 'look', { k: 'tq', seed: 8, noMark: true }); return { z: 1.06, fx: 160, fy: 96 }; }
-  JC(c, t); cap(c, '目を開けていたのは、誰？', 46, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'Z2', 3), S.dur), fx: 160, fy: 96 }; } };
+  JC(c, t); cap(c, '目を開けていたのは、誰？', 124, '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, at(S, 'Z2', 3), S.dur), fx: 160, fy: 96 }; } };
