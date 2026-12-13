@@ -40,7 +40,7 @@ const PLAN_SHORT = [
 const PLAN_TIKTOK = [
   { sc: CS, pre: 0, items: [], tr: 'fromBlack', td: 0.05 },
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.2 },
-  { sc: HG, pre: 0.1, items: ['L15', 0.3, 'M3'], tr: 'dither', td: 0.25 },
+  { sc: HG, pre: 0.1, items: ['L15', 0.1, 'M3'], tr: 'dither', td: 0.25 },
   { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.25 },
   { sc: HG, pre: 0.1, items: ['H1'], tr: 'dither', td: 0.25 },
   { sc: HH, pre: 0.1, items: ['L18', 0.2, 'L19', 0.2, 'N3'], tr: 'dither', td: 0.25 },
