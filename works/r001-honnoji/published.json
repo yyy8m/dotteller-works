@@ -1,10 +1,13 @@
 {
- "youtube_main": "https://youtu.be/JfqtwLQOy1Y",
+ "youtube_main": "https://youtu.be/OZA7IHRO_bE",
  "youtube_short": "https://youtu.be/cNEvRXrLIqs",
  "playlist_id": "PLLNZaHWL4fi0",
  "blog_post_id": "8848065031487208290",
  "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-rekishi-001-honnoji.html",
  "retired_shorts": [
   "https://youtu.be/7GTE6IVb6ys"
+ ],
+ "retired_mains": [
+  "https://youtu.be/JfqtwLQOy1Y"
  ]
 }
