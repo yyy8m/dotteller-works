@@ -1,7 +1,10 @@
 {
- "youtube_main": "https://youtu.be/w4XvmwLOeZU",
+ "youtube_main": "https://youtu.be/8ayVeevv5Ag",
  "youtube_short": "https://youtu.be/jkCJV2vnJqU",
  "playlist_id": "PLB1Jw-JyKW5k",
  "blog_post_id": "8213503913365675362",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-038-hakkoda.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-038-hakkoda.html",
+ "retired_mains": [
+  "https://youtu.be/w4XvmwLOeZU"
+ ]
 }
