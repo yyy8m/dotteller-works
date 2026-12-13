@@ -48,3 +48,5 @@ SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'splash'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [GZ, GA, GB, GCs, GD, GE, GF, GG, GH, GI, GJ, GK, GL, SS1, SS2].forEach(sc => sc.wideDY = 30);
 GL.ending = true;
+/* Muse 連絡45 rule 7: heartbeats only at the cold open, Gon's regret in the hole and the last scene; the short keeps its own two */
+limitSE([GZ, GA, GB, GCs, GD, GE, GF, GG, GH, GI, GJ, GK, GL, SS1, SS2], { heart: [GZ, GF, GL, SS2], sting: [GCs, GH, GJ, SS1] });
