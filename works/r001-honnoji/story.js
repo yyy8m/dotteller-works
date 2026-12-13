@@ -81,3 +81,5 @@ HM.bgmTrack = (S, tr) => { tr.fin = 3; };
 HM.ending = true;
 [HZ, HA, HB, HC_, HD, HE, HF, HG, HH, HH2, HI, HI2, HJ, HK, HL, HM, SS1, SST, SS2, CA, CB, CC, CD, CS, SY, SY2].forEach(sc => sc.wideDY = 30);
 HH2.sfx = HH.sfx; HI2.sfx = HI.sfx; HH.bgmTrack = (S, tr) => { tr.mute = [at(S, 'N3', 0) - 0.5, S.dur + 1]; }; HH2.bgmTrack = (S, tr) => { tr.mute = [0, at(S, 'L20', 0) + 0.4]; };
+// 連絡45 rule 7: heart/sting about 3 each in the main (the drops fall back to a quieter cue)
+limitSE([HZ, CA, HA, HB, HC_, HD, HE, HF, HG, HH, HH2, HI, HI2, HJ, HK, HL, HM, SS1, SST, SS2], { heart: [HZ, HG, HH, HH2, SS2], sting: [HZ, HK, HL, SST] }, { heart: 'thump', sting: 'toll' });
