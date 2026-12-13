@@ -612,7 +612,7 @@ function bunzoFace(p) {
   // 烏帽子：高く黒い。左上に光
   PF(c, [16, 10, 17, 2, 21, 0, 30, 0, 31, 3, 32, 10], ink); R(c, 15, 8, 18, 3, '#0c0c10'); L(c, 20, 2, 20, 8, '#3c3c4c'); L(c, 21, 1, 21, 3, '#4c4c5c');
   // 眉：太く黒い。通常は少しゆるめ、深刻で険しく、驚愕で上がる、ニヤリは片眉だけ上げる
-  const by = ex === 'surp' ? -2 : 0, sl = ex === 'serious' ? 2 : ex === 'surp' ? -1 : 1;
+  const by = ex === 'surp' ? -1 : 0, sl = ex === 'serious' ? 2 : ex === 'surp' ? -1 : 0; // 通常は眉をゆるめ（水平）、深刻で険しく
   for (const [x0, x1, d] of [[15, 21, 1], [33, 27, -1]]) { const lift = ex === 'grin' && d < 0 ? -1.5 : 0; L(c, x0, 14 + by + lift, x1, 14 + by + lift + sl, ink, 2); }
   // 目
   const ey = 18.5;
