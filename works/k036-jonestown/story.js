@@ -49,3 +49,5 @@ JL.bgmTrack = (S, tr) => { tr.fin = 3; };
 JL.ending = true;
 [JZ, JA, JB, JC, JD, JE, JF, JG, JH, JI, JJ, JK, JL, SS1, SS2].forEach(sc => sc.wideDY = 30);
 function TITLE_DECO(c, t) { for (let i = 0; i < 5; i++) { const x = 30 + i * 64, sw = Math.sin(t * 0.8 + i) * 2; c.fillStyle = '#1c3c24'; c.fillRect(x, 200, 3, 40); for (let a = 0; a < 5; a++) { const ang = -2.6 + a * 0.55; L(c, x + 1, 200, x + 1 + Math.cos(ang) * 16 + sw, 200 + Math.sin(ang) * 9 + 5, '#2c5c34'); } } }
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, the defection and the last evening (main); the short keeps its own */
+limitSE([JZ, JA, JB, JC, JD, JE, JF, JG, JH, JI, JJ, JK, JL, SS1, SS2], { heart: [JZ, JF, JH, SS2], sting: [JZ, JF, JH] });

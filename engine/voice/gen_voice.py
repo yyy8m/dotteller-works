@@ -37,6 +37,9 @@ SPEAKERS = {
     'narrator': ('nitech_jp_atr503_m001.htsvoice', 0.55, 2.0, 1.18),  # 2026-11-15: 0.95 → 1.18（オーナー「話す速さは早く」）    # 記録の神 (青空文庫シリーズの語り部): やさしいおじいさん, 約142Hz
     'lamp':     ('nitech_jp_atr503_m001.htsvoice', 0.50, -2.0, 1.18),
     'biwa':     ('nitech_jp_atr503_m001.htsvoice', 0.52, -3.0, 1.18),  # 2026-12-12: 琵琶の神 (歴史シリーズの語り部): 低く落ちついた老僧の声
+    'bunzo':      ('nitech_jp_atr503_m001.htsvoice', 0.53, -3.5, 1.18),  # 2026-12-13 連絡48: 文蔵（歴史シリーズの語り部）: 渋く落ちついた老人の声
+    'bunzo_fast': ('nitech_jp_atr503_m001.htsvoice', 0.53, -2.5, 1.30),  #   合戦・急襲の行は、テンポを上げて張る
+    'bunzo_low':  ('nitech_jp_atr503_m001.htsvoice', 0.53, -4.5, 1.10),  #   謎の提示は、声を落としてゆっくり
     'uwasa':    ('nitech_jp_atr503_m001.htsvoice', 0.54, -0.5, 1.18),  # 2026-11-18: 噂の神 (都市伝説シリーズの語り部): 灯の神より少し高く、ささやくように  # 2026-11-15: 0.93 → 1.18   # 灯の神 (Wikipediaシリーズの語り部)
     'spider':   ('mei_happy.htsvoice', 0.53, 3.0, 1.02),
     'buddha':   ('nitech_jp_atr503_m001.htsvoice', 0.58, -4.5, 0.80),
@@ -154,6 +157,14 @@ def post(spk, x, sr):
         b, a = peaking(sr, 5000, -6.0, 0.7)
         x = biquad(x, b, a)
         x = reverb(x, sr, 1.2, 0.2, seed=3)
+    elif spk.startswith('bunzo'):  # 文蔵: warm and low, a study lined with old books (a shorter room than the temple hall)
+        b, a = peaking(sr, 140, 4.0, 0.8)
+        x = biquad(x, b, a)
+        b, a = peaking(sr, 3200, 1.5, 1.0)
+        x = biquad(x, b, a)
+        b, a = peaking(sr, 6000, -5.0, 0.7)
+        x = biquad(x, b, a)
+        x = reverb(x, sr, 0.9, 0.16, seed=11)
     elif spk == 'biwa':  # 琵琶の神: warm and low, a temple hall's long room
         b, a = peaking(sr, 150, 3.5, 0.8)
         x = biquad(x, b, a)
@@ -260,7 +271,7 @@ def main():
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ar', str(SR_OUT), '-ac', '1',
                         '-codec:a', 'libmp3lame', '-b:a', '48k', mp3], check=True)
         dur = len(y) / sr
-        meta[lid] = dict(speaker=spk.replace('_sad', ''), text=text, segs=segs,
+        meta[lid] = dict(speaker=spk.replace('_sad', '').replace('bunzo_fast', 'bunzo').replace('bunzo_low', 'bunzo'), text=text, segs=segs,
                          start=round(speech_start, 3), bounds=[[round(a, 3), round(b, 3)] for a, b in bounds],
                          end=round(speech_end, 3), dur=round(dur, 3))
         print(lid, spk, 'dur=%.2f' % dur, 'speech %.2f-%.2f' % (speech_start, speech_end), bounds, segs)

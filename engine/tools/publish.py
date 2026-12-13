@@ -255,7 +255,7 @@ def series_playlist(work, tok):
         pt = r.get('nextPageToken')
         if not pt: break
     if series != 'rekishi': return None  # 文庫・記録・都市伝説 are made by the owner; 歴史 (Muse 指示40) is made here when missing
-    r, _ = call('POST', 'https://www.googleapis.com/youtube/v3/playlists?part=snippet,status', tok, {'snippet': {'title': title, 'description': 'ドット語り 歴史 …… 語り部「琵琶の神」が、歴史の大事件をドット絵で語るシリーズ。', 'defaultLanguage': 'ja'}, 'status': {'privacyStatus': 'public'}})
+    r, _ = call('POST', 'https://www.googleapis.com/youtube/v3/playlists?part=snippet,status', tok, {'snippet': {'title': title, 'description': 'ドット語り 歴史 …… 語り部「文蔵」が、古文書をひもといて歴史をドット絵で語るシリーズ。', 'defaultLanguage': 'ja'}, 'status': {'privacyStatus': 'public'}})
     print('playlist: created', title, r.get('id')); return r.get('id')
 
 

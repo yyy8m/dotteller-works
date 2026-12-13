@@ -137,7 +137,7 @@ const HF = {
     const b = beat(S, t, ['L12', 'L13', 'L14']);
     if (b === 'L12') { VG(c, 0, 0, W, 130, ['#2c3450', '#8c6c7c', '#e8a87c']); PF(c, [0, 130, 100, 74, 200, 96, 320, 70, 320, 130], '#2c3c2c'); R(c, 0, 126, W, 64, '#3c3c2c'); column(c, t, { y: 160, n: 10, s: 0.8 }); if (after(S, t, 'L12', 4)) cap(c, '信長様が、陣容を見たい', 46); else cap(c, '1万3千の兵', 46); return { z: 1.03, fx: 160, fy: 120 }; }
     if (b === 'L13') { VG(c, 0, 0, W, 130, ['#0c1020', '#1c2440', '#3c3c5c']); R(c, 0, 126, W, 64, '#1c1c18'); torch(c, 160, 118, t, 1); glow(c, 160, 130, 80, 40, '#f8a040', 0.2); robe(c, MITSU_A, 160, 150, { pose: 'sit' }); for (let i = 0; i < 5; i++) robe(c, SAMU, [70, 104, 216, 250, 284][i], 166, { pose: 'kneel', flip: i > 1 }); cap(c, after(S, t, 'L13', 4) ? 'ここで初めて、謀反を' : '重臣5人', 46); return { z: 1.03 + 0.05 * sg(t, at(S, 'L13', 0), S.dur), fx: 160, fy: 130 }; }
-    routeMap(c, t, after(S, t, 'L14', 2) ? 0.5 * sg(t, at(S, 'L14', 2), at(S, 'L14', 6)) : 0, { south: true }); return { z: 1.03, fx: 160, fy: 96 };
+    routeMap(c, t, after(S, t, 'L14', 2) ? 0.5 * sg(t, at(S, 'L14', 2), at(S, 'L14b', 0)) : 0, { south: true }); return { z: 1.03, fx: 160, fy: 96 };
   }
 };
 
@@ -147,7 +147,7 @@ const HG = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L15', 'L16', 'H1', 'L16x', 'L17']);
-    if (b === 'L15') { katsura(c, t); column(c, t, { y: 160, n: 10, s: 0.8, v: 8, fuse: after(S, t, 'L15', 5) }); if (after(S, t, 'L15', 5)) cap(c, '火縄に、火を', 46, '#f8c8a8'); else if (after(S, t, 'L15', 2)) cap(c, '馬の沓を、切り捨て', 46); else cap(c, '6月2日、桂川', 46); return { z: 1.03 + 0.04 * sg(t, at(S, 'L15', 0), at(S, 'L16', 0)), fx: 160, fy: 120 }; }
+    if (b === 'L15') { katsura(c, t); column(c, t, { y: 160, n: 10, s: 0.8, v: 8, fuse: after(S, t, 'M3', 0) }); if (after(S, t, 'M3', 0)) cap(c, '火縄に、火を', 46, '#f8c8a8'); else if (after(S, t, 'L15', 2)) cap(c, '馬の沓を、切り捨て', 46); else cap(c, '6月2日、桂川', 46); return { z: 1.03 + 0.04 * sg(t, at(S, 'L15', 0), at(S, 'L16', 0)), fx: 160, fy: 120 }; }
     if (b === 'L16') { katsura(c, t); column(c, t, { y: 172, n: 6, s: 1.1, v: 6, fuse: true }); cap(c, '誰を討つのか', 46); return { z: 1.04, fx: 160, fy: 120 }; }
     if (b === 'H1') { HC(c, t); return { z: 1.02, fx: 160, fy: 96 }; }
     if (b === 'L16x') { if (!after(S, t, 'L16x', 3)) { bgF(c, '#0c1018'); robe(c, IEYASU, 160, 150, { s: 1.6 }); c.save(); c.globalAlpha = 0.55; R(c, 0, 0, W, H, '#0c1018'); c.restore(); cap(c, '徳川家康を、討つ？', 46); return { z: 1.03, fx: 160, fy: 100 }; } bgF(c, '#2c2018'); scroll(c, 100, 28, ['敵は', '本能寺に', 'あり'], { h: 116 }); if (after(S, t, 'L16x', 7)) stamp(c, t, at(S, 'L16x', 7) - 0.1, 210, 90, '俗説', 70, '#c81818'); return { z: 1.03, fx: 160, fy: 84 }; }

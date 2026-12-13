@@ -354,8 +354,47 @@ function biwaFace(p) {
     E(c, 30, 40, 3, 2.5, skin); PF(c, [27, 36 + sw, 35, 34 + sw, 31, 41], '#f0e8d0'); L(c, 27, 36 + sw, 35, 34 + sw, '#c8b890'); // 撥を持つ手
   return cv;
 }
+/* 文蔵（ぶんぞう、歴史シリーズの語り部, 2026-12-13 連絡48 CEO決定・参考画像の案3）: a tall black eboshi, thick black brows (relaxed when normal),
+   a long white beard, a dark green robe, an unrolled scroll held in both hands and a brush. expr: normal / surp（驚愕）/ grin（ニヤリ）/ serious（深刻） */
+function bunzoFace(p) {
+  const t = p.t || 0, m = p.mouth || 0, ex = p.expr || 'normal', bl = p.blink || 0;
+  const [cv, c] = mk(48, 48);
+  const skin = '#e4b48c', skin2 = '#bc8a64', skin3 = '#8c6044', robe = '#34442c', robe2 = '#4c5c3c', robe3 = '#24301c', beard = '#dcdcd6', beard2 = '#a8a8a4', ink = '#141418';
+  PF(c, [0, 48, 3, 37, 13, 32, 24, 34, 35, 32, 45, 37, 48, 48], robe); PF(c, [24, 34, 35, 32, 45, 37, 48, 48, 24, 48], robe3); L(c, 13, 33, 8, 48, robe2);
+  PF(c, [17, 32, 24, 40, 31, 32, 28, 31, 24, 36, 20, 31], '#e8e4d8'); // 白い襟
+  E(c, 24, 19, 11, 12, skin3); E(c, 24, 18.5, 10.5, 11.5, skin2); E(c, 23.5, 18, 10, 11, skin); // 顔
+  E(c, 13, 20, 2, 3, skin2); E(c, 35, 20, 2, 3, skin2); // 耳
+  // 烏帽子：高く黒い。左上に光
+  PF(c, [16, 10, 17, 2, 21, 0, 30, 0, 31, 3, 32, 10], ink); R(c, 15, 8, 18, 3, '#0c0c10'); L(c, 20, 2, 20, 8, '#3c3c4c'); L(c, 21, 1, 21, 3, '#4c4c5c');
+  // 眉：太く黒い。通常は少しゆるめ、深刻で険しく、驚愕で上がる、ニヤリは片眉だけ上げる
+  const by = ex === 'surp' ? -2 : 0, sl = ex === 'serious' ? 2 : ex === 'surp' ? -1 : 1;
+  for (const [x0, x1, d] of [[15, 21, 1], [33, 27, -1]]) { const lift = ex === 'grin' && d < 0 ? -1.5 : 0; L(c, x0, 14 + by + lift, x1, 14 + by + lift + sl, ink, 2); }
+  // 目
+  const ey = 18.5;
+  if (bl > 0.5) { L(c, 16, ey, 21, ey, ink); L(c, 27, ey, 32, ey, ink); }
+  else for (const ex0 of [18.5, 29.5]) {
+    const big = ex === 'surp' ? 1.4 : 1, nar = ex === 'serious' ? 0.7 : ex === 'grin' ? 0.8 : 1;
+    E(c, ex0, ey, 2.6 * big, 1.7 * big * nar, '#f8f4ec'); R(c, Math.round(ex0 - 1), Math.round(ey - 1), 2, 2, ink);
+  }
+  L(c, 23, 18, 23, 22, skin2); P(c, 24, 22, skin3); // 鼻
+  // 白い長いひげ（口ひげ・あごひげ）
+  PF(c, [14, 22, 19, 24, 24, 23, 29, 24, 34, 22, 33, 29, 29, 36, 26, 41, 24, 43, 22, 41, 19, 36, 15, 29], beard);
+  L(c, 24, 30, 24, 42, beard2); L(c, 20, 30, 22, 39, beard2); L(c, 28, 30, 26, 39, beard2);
+  PF(c, [18, 24, 24, 23, 30, 24, 28, 26, 24, 25, 20, 26], beard2); // 口ひげの影
+  if (m > 0) E(c, 24, 27, 1.6 + m * 0.8, 0.8 + m * 0.7, '#6c1c1c');
+  else if (ex === 'grin') { L(c, 21, 27, 24, 28, '#6c3c2c'); L(c, 24, 28, 27, 26, '#6c3c2c'); }
+  else R(c, 22, 27, 5, 1, ex === 'serious' ? skin3 : '#7c4c3c');
+  // 広げた巻物（両手で持つ）と筆
+  R(c, 6, 40, 36, 7, '#ece2c4'); R(c, 6, 40, 36, 1, '#f8f0dc'); for (let k = 0; k < 6; k++) { R(c, 9 + k * 5, 42, 3, 1, '#4c4034'); R(c, 9 + k * 5, 44, 3, 1, '#4c4034'); }
+  E(c, 5, 43.5, 2.6, 4.2, '#8c5c2c'); E(c, 5, 43.5, 1.4, 3, '#a8743c'); E(c, 43, 43.5, 2.6, 4.2, '#8c5c2c'); E(c, 43, 43.5, 1.4, 3, '#a8743c');
+  E(c, 9, 41, 2.4, 2.2, skin); // 左手
+  const sw = Math.round(Math.sin(t * 2.2) * 0.8);
+  E(c, 39, 35 + sw, 2.4, 2.4, skin); L(c, 40, 34 + sw, 44, 28 + sw, '#4c3420', 1); L(c, 44, 28 + sw, 45, 26 + sw, ink, 1); // 右手と筆
+  return cv;
+}
 function facePortrait(who, p) {
   if (typeof PORTRAITS !== 'undefined' && PORTRAITS[who]) return PORTRAITS[who](p); // per-work cast
+  if (who === 'bunzo') return bunzoFace(p);
   if (who === 'biwa') return biwaFace(p);
   const t = p.t, m = p.mouth || 0, bl = p.blink || 0, ex = p.expr || 'normal';
   return SPR('face_' + who, 48, 48, c => {

@@ -8,8 +8,8 @@ const JZ = {
   init(S) { S.t1 = at(S, 'C1', 0); S.t2 = at(S, 'C2', 0); S.dur = lastSe(S) + 1.0; },
   draw(c, t, S) {
     if (t < S.t1 - 0.3) { jungle(c, t, 'dusk'); huts(c, 18, 'dusk'); pavilion(c, t, { dusk: true, lamp: true }); plate(c, 40, 48, '1978年11月18日', '#f8e8b0'); plate(c, 40, 72, 'ガイアナ', '#c8d8f0'); return { z: 1.04 + 0.04 * sg(t, 0, S.t1), fx: 160, fy: 104 }; }
-    if (t < S.t2 - 0.3) { R(c, 0, 0, W, H, '#1c1418'); R(c, 0, 136, W, H - 136, '#2c2018'); R(c, 156, 30, 2, 40, '#3c3c3c'); E(c, 157, 72, 4, 4, '#f8e098'); vat(c, 120, 140, { cups: Math.floor(18 * sg(t, S.t1, S.t1 + 4)) }); if (t > at(S, 'C1', 3) - 0.3) plate(c, 40, 48, '毒が、混ぜられていた', '#f86868'); return { z: 1.08, fx: 150, fy: 116 }; }
-    jungle(c, t, 'night'); pavilion(c, t, { dusk: true }); dim(c, 0.35); bigNum(c, t, S.t2 + 0.5, 40, 48, 900, 0, '人を超える'); if (t > at(S, 'C2', 1) - 0.3) plate(c, 40, 72, 'うち、子ども 276人', '#c8d8f0'); return { z: 1.05, fx: 160, fy: 110 };
+    if (t < S.t2 - 0.3) { jungle(c, t, 'dusk'); huts(c, 18, 'dusk'); pavilion(c, t, { dusk: true, lamp: true }); dim(c, 0.2 * sg(t, S.t1, S.t2)); plate(c, 40, 48, '夕方の集会', '#f8e8b0'); return { z: 1.08 + 0.06 * sg(t, S.t1, S.t2), fx: 160, fy: 100 }; } /* 連絡45: the cold open asks, it does not tell the end */
+    jungle(c, t, 'night'); pavilion(c, t, { dusk: true }); dim(c, 0.35); if (t > S.t2 + 0.3) plate(c, 40, 48, '「社会主義者の楽園」', '#f8e8b0'); if (t > at(S, 'C2', 1) - 0.3) plate(c, 40, 72, '何が起きたのか', '#f86868'); return { z: 1.05, fx: 160, fy: 110 };
   }
 };
 

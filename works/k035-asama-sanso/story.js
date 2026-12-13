@@ -47,3 +47,5 @@ AL.bgmTrack = (S, tr) => { tr.fin = 3; };
 AL.ending = true;
 [AZ, AA, AB, AC, AD, AE, AF, AG, AH, AI, AJ, AK, AL, SS1, SS2].forEach(sc => sc.wideDY = 30);
 function TITLE_DECO(c, t) { for (let i = 0; i < 24; i++) { const x = (i * 53 + t * 9) % 320, y = (i * 37 + t * 22) % 240; c.fillStyle = "#e8eef4"; c.fillRect(Math.round(x), Math.round(y), 1, 1); } }
+/* Muse 連絡45 rule 7: heartbeats and stings only at the turning points and the climax (main); the short keeps its own */
+limitSE([AZ, AA, AB, AC, AD, AE, AF, AG, AH, AI, AJ, AK, AL, SS1, SS2], { heart: [AD, AG, AJ, SS1, SS2], sting: [AA, AD, AK] });

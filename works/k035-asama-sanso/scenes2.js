@@ -12,7 +12,7 @@ const AZ = {
   init(S) { S.t1 = at(S, 'C1', 0); S.t2 = at(S, 'C2', 0); S.dur = lastSe(S) + 1.0; },
   draw(c, t, S) {
     if (t < S.t2 - 0.3) { siege(c, t, { broken: t > S.t1 + 3 ? 1 : 0 }); if (t > S.t1 - 0.3) { const sw = Math.sin((t - S.t1) * 1.4) * 0.9; crane(c, 10, 166, sw); } return { z: 1.05 + 0.05 * sg(t, 0, S.t2), fx: 190, fy: 100 }; }
-    R(c, 0, 0, W, H, '#2c241c'); R(c, 0, 140, W, H - 140, '#4c3c2c'); tv(c, 30, 40, 140, 96, (cc, tt) => { siege(cc, tt, { snow: true }); }, t); bigNum(c, t, S.t2 + 0.6, 196, 84, 89.7, 1, '％');
+    siege(c, t, { time: 'night', snow: true }); dim(c, 0.25); if (t > S.t2 + 0.4) plate(c, 40, 48, '人質：管理人の妻', '#f8e8b0'); if (t > at(S, 'C2', 2) - 0.3) plate(c, 40, 72, '10日間の籠城', '#c8d8f0'); /* 連絡45: the 89.7% TV rating is told once, at the end (L43) */
     return { z: 1.08, fx: 160, fy: 96 };
   }
 };

@@ -1,5 +1,6 @@
 /* ================= 歴史 #001 本能寺の変: story plan ================= */
-const EXPR = {};
+const EXPR = {}; // 文蔵の表情（連絡48）：通常／surp（驚愕）／grin（ニヤリ）／serious（深刻）
+[['L9x', 'grin'], ['L16x', 'grin'], ['L33x', 'grin'], ['L19', 'surp'], ['L18', 'surp'], ['L20', 'serious'], ['L23', 'serious'], ['L27x', 'serious'], ['L31', 'serious'], ['L32', 'serious'], ['O2', 'serious']].forEach(([id, e]) => EXPR[id] = [[0, e]]);
 const SPEAKERS_EXTRA = { nobunaga: { name: '織田信長', bg: ['#140c08', '#3c2414'] }, ranmaru: { name: '森蘭丸', bg: ['#1c0c10', '#4c2028'] }, mitsuhide: { name: '明智光秀', bg: ['#0c1020', '#2c3c5c'] }, honjo: { name: '本城惣右衛門', bg: ['#0c1018', '#24304c'] }, murai: { name: '村井貞勝', bg: ['#1c140c', '#4c3c24'] } };
 const HOOK = ['本能寺の変', '是非に及ばず'];
 // HH / HI are split around the movie cuts ③ and ④ (same drawing and cues; a cue whose line is not in the half never fires)
@@ -13,9 +14,9 @@ const PLAN_FULL = [
   { sc: HC_, pre: 1.2, items: ['L6', 1.0, 'L7', 1.0, 'L8'], tr: 'blinds', td: 1.0 },
   { sc: HD, pre: 1.0, items: ['L9', 0.8, 'M1', 1.2, 'L9x'], tr: 'dither', td: 1.0 },
   { sc: HE, pre: 1.2, items: ['L10', 1.0, 'L11', 1.0, 'L11x'], tr: 'dither', td: 1.0 },
-  { sc: HF, pre: 1.2, items: ['L12', 1.0, 'L13', 1.0, 'L14'], tr: 'dither', td: 1.0 },
+  { sc: HF, pre: 1.2, items: ['L12', 1.0, 'L13', 1.0, 'L14', 0.5, 'M2', 0.7, 'L14b'], tr: 'dither', td: 1.0 },
   { sc: CB, pre: 0, items: [], tr: 'fromBlack', td: 0.05 }, // ② movie cut: the turning point (the Katsura) — the midpoint pause
-  { sc: HG, pre: 0.8, items: ['L15', 1.0, 'L16', 0.6, 'H1', 0.8, 'L16x', 1.0, 'L17'], tr: 'fromBlack', td: 0.25 },
+  { sc: HG, pre: 0.8, items: ['L15', 0.5, 'M3', 1.0, 'L16', 0.6, 'H1', 0.8, 'L16x', 1.0, 'L17'], tr: 'fromBlack', td: 0.25 },
   { sc: HH, pre: 1.2, items: ['L18', 1.0, 'L19', 0.6, 'N3', 0.8, 'L19x', 0.4, 'R2'], tr: 'dither', td: 1.0 },
   { sc: CC, pre: 0, items: [], tr: 'fromBlack', td: 0.05 }, // ③ movie cut: the danger made certain (the bellflower banners)
   { sc: HH2, pre: 0.3, items: ['N4', 1.4, 'L20'], tr: 'fromBlack', td: 0.25 },
@@ -31,7 +32,7 @@ const PLAN_FULL = [
 const PLAN_SHORT = [
   { sc: CS, pre: 0, items: [], tr: 'fromBlack', td: 0.05 },
   { sc: SY, pre: 0.1, items: ['Y1'], tr: 'fromBlack', td: 0.2 },
-  { sc: HG, pre: 0.1, items: ['L15'], tr: 'dither', td: 0.25 },
+  { sc: HG, pre: 0.1, items: ['L15', 0.3, 'M3'], tr: 'dither', td: 0.25 },
   { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.25 },
   { sc: SY2, pre: 0.2, items: ['Y2'], tr: 'dither', td: 0.25 },
 ];
@@ -39,7 +40,7 @@ const PLAN_SHORT = [
 const PLAN_TIKTOK = [
   { sc: CS, pre: 0, items: [], tr: 'fromBlack', td: 0.05 },
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.2 },
-  { sc: HG, pre: 0.1, items: ['L15'], tr: 'dither', td: 0.25 },
+  { sc: HG, pre: 0.1, items: ['L15', 0.3, 'M3'], tr: 'dither', td: 0.25 },
   { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.25 },
   { sc: HG, pre: 0.1, items: ['H1'], tr: 'dither', td: 0.25 },
   { sc: HH, pre: 0.1, items: ['L18', 0.2, 'L19', 0.2, 'N3'], tr: 'dither', td: 0.25 },
@@ -64,7 +65,7 @@ HC_.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L7', 0), 'whoosh'); ev(at(
 HD.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'M1', 0) - 0.2, 'toll'); ev(at(S, 'L9x', 1), 'tick'); ev(at(S, 'L9x', 4), 'tick'); ev(at(S, 'L9x', 6), 'stamp'); ev(at(S, 'L9x', 8), 'sting'); };
 HE.sfx = (S, ev0) => { const ev = EV(ev0); steps(ev, at(S, 'L10', 0), 8, 0.55); ev(at(S, 'L11', 0), 'sparkle'); ev(at(S, 'L11x', 0), 'tick'); ev(at(S, 'L11x', 1) + 0.6, 'tick'); ev(at(S, 'L11x', 3), 'close'); };
 HF.sfx = (S, ev0) => { const ev = EV(ev0); steps(ev, at(S, 'L12', 0), 12, 0.42); ev(at(S, 'L13', 0), 'crackle'); ev(at(S, 'L13', 4), 'sting'); ev(at(S, 'L14', 2), 'whoosh'); };
-HG.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L15', 0), 'splash'); ev(at(S, 'L15', 2), 'snap'); ev(at(S, 'L15', 5), 'crackle'); ev(at(S, 'H1', 0) - 0.2, 'heart'); ev(at(S, 'L16x', 7) - 0.1, 'stamp'); ev(at(S, 'L17', 0), 'wind', 2); steps(ev, at(S, 'L17', 0), 10, 0.45); };
+HG.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L15', 0), 'splash'); ev(at(S, 'L15', 2), 'snap'); ev(at(S, 'M3', 0), 'crackle'); ev(at(S, 'H1', 0) - 0.2, 'heart'); ev(at(S, 'L16x', 7) - 0.1, 'stamp'); ev(at(S, 'L17', 0), 'wind', 2); steps(ev, at(S, 'L17', 0), 10, 0.45); };
 HH.sfx = (S, ev0) => { const ev = EV(ev0); steps(ev, at(S, 'L18', 0), 8, 0.4); ev(at(S, 'L18', 3), 'creak'); ev(at(S, 'L19', 7), 'thunder'); guns(ev, at(S, 'L19', 8), 6); ev(at(S, 'L19x', 0), 'slam'); ev(at(S, 'N4', 0) - 0.4, 'heart'); ev(at(S, 'L20', 0), 'toll'); };
 HI.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L21', 0), 'clang'); ev(at(S, 'L21', 2), 'clang'); ev(at(S, 'L21', 5), 'toll'); ev(at(S, 'L22', 2), 'snap'); ev(at(S, 'L22', 4), 'clang'); ev(at(S, 'L22', 6), 'hit'); ev(at(S, 'L22x', 0), 'step', 3); ev(at(S, 'L23', 0), 'burn'); ev(at(S, 'L23', 2), 'slam'); ev(at(S, 'L23', 3), 'crackle'); ev(at(S, 'L23x', 0), 'wind', 3); };
 HJ.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L24', 4), 'step'); ev(at(S, 'L25', 0), 'door'); ev(at(S, 'L26', 0), 'thunder'); ev(at(S, 'L26', 6), 'clang'); ev(at(S, 'L26', 9), 'clang'); guns(ev, at(S, 'L27', 0), 6, 0.5); ev(at(S, 'L27', 6), 'burn'); ev(at(S, 'L27x', 0), 'crackle'); };
