@@ -1,7 +1,10 @@
 {
- "youtube_main": "https://youtu.be/HG9juoainwg",
+ "youtube_main": "https://youtu.be/x-p8vSt1xMQ",
  "youtube_short": "https://youtu.be/HleN6NJzyh8",
  "playlist_id": "PLB1Jw-JyKW5k",
  "blog_post_id": "8738115456365702011",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-036-jonestown.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-036-jonestown.html",
+ "retired_mains": [
+  "https://youtu.be/HG9juoainwg"
+ ]
 }
