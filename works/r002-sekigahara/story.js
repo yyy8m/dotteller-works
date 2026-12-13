@@ -38,11 +38,10 @@ const PLAN_SHORT = [
 ];
 // TikTok (60-75 s): + the fog of the morning and Mitsunari holding the line
 const PLAN_TIKTOK = [
-  { sc: CS, pre: 0, items: [], tr: 'fromBlack', td: 0.05 },
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.2 },
   { sc: GG, pre: 0.1, items: ['L20', 0.2, 'M2'], tr: 'dither', td: 0.25 },
   { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.25 },
-  { sc: GH, pre: 0.1, items: ['L23', 0.2, 'I3', 0.2, 'L24'], tr: 'dither', td: 0.25 },
+  { sc: GH, pre: 0.1, items: ['L22', 0.2, 'L23', 0.2, 'I3', 0.2, 'L24'], tr: 'dither', td: 0.25 },
   { sc: GH2, pre: 0.1, items: ['H1'], tr: 'dither', td: 0.25 },
   { sc: GI, pre: 0.1, items: ['L25', 0.2, 'L26'], tr: 'dither', td: 0.25 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
