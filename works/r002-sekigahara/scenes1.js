@@ -116,7 +116,7 @@ function minoMap(c, t, o = {}) {
   for (let i = 0; i < 9; i++) PF(c, [130 + i * 14, 72 - (i % 2) * 5, 138 + i * 14, 54 - (i % 3) * 5, 146 + i * 14, 72 - (i % 2) * 5], '#b0a47c');
   PF(c, [160, 104, 170, 90, 180, 104], '#a8986c'); PF(c, [200, 110, 214, 94, 228, 110], '#a8986c');
   PL(c, [16, 132, 44, 126, 96, 118, 118, 96, 150, 84, 176, 78, 222, 68, 246, 86, 304, 84], '#8c5c3c', 2);
-  PL(c, [246, 86, 264, 44], '#8c5c3c', 1); TX(c, '→', 292, 76, '#5c3c1c', 12, null); tag(c, 276, 60, '江戸', '#2c2018', '#d8c8a0');
+  PL(c, [246, 86, 264, 44], '#8c5c3c', 1); TX(c, '→', 292, 76, '#5c3c1c', 12, null); tag(c, 268, 60, '江戸へ', '#2c2018', '#d8c8a0');
   if (o.arrow) arrowPath(c, o.arrow[0], o.arrow[1], o.arrow[2] || '#c81818');
   for (const [n, [x, y]] of Object.entries(MINO)) { const hl = (o.hl || []).includes(n); if (!hl && !(o.all)) continue; const col = (o.cols || {})[n] || '#5c1c14'; E(c, x, y, 3.5, 3.5, col); E(c, x, y, 1.5, 1.5, '#f4ecd8'); tag(c, x + 5, y - 7, n, '#f4ecd8', col); }
   if (o.night) { c.save(); c.globalAlpha = 0.45; R(c, 0, 0, W, H, '#0c1020'); c.restore(); }
@@ -138,7 +138,7 @@ function battleMap(c, t, o = {}) {
     if (n === '島津' && o.shimazu) { const k = o.shimazu; x = lerp(84, 200, k); y = lerp(60, 98, k) + Math.sin(k * 6) * 4; a = 1; }
     if (o.clash && sd === 'E' && n !== '家康') x += Math.sin(t * 8 + x) * 1.2;
     c.save(); c.globalAlpha = a; R(c, x - 9, y - 6, 18, 12, '#1c1c14'); R(c, x - 8, y - 5, 16, 10, cl); for (let k = 0; k < 3; k++) R(c, x - 6 + k * 5, y - 11 - (k % 2), 1, 6, '#2c2018'); for (let k = 0; k < 3; k++) R(c, x - 5 + k * 5, y - 11 - (k % 2), 3, 3, cl);
-    if (o.labels !== false) { const hl = (o.hl || []).includes(n); tag(c, x - 10, y + 7, n, hl ? '#1c1c14' : '#f4ecd8', hl ? '#f8e070' : '#2c2018'); }
+    if (o.labels !== false && !(n === '井伊' && o.shimazu > 0.5)) { const hl = (o.hl || []).includes(n); tag(c, x - 10, y + 7, n, hl ? '#1c1c14' : '#f4ecd8', hl ? '#f8e070' : '#2c2018'); }
     c.restore();
   }
   if (o.clash) for (let i = 0; i < 6; i++) { if (Math.sin(t * 7 + i * 2.1) > 0.6) { const x = 90 + i * 10, y = 40 + i * 12; E(c, x, y, 3, 3, '#f8f0c0'); glow(c, x, y, 10, 10, '#f8c870', 0.4); } }
