@@ -1756,7 +1756,7 @@ function nwMap(c, t, o = {}) {
   L(c, 140, 144, 136, 170, '#3c6c9c', 2); L(c, 162, 114, 132, 138, '#3c6c9c', 1); // Willamette, Lewis
   E(c, 168, 118, 6, 3, '#3c6c9c'); // Lake Merwin
   L(c, 78, 146, 320, 146, '#5c7c5c', 1); // the state line (along the river, roughly)
-  if (o.labels !== false) { TX(c, 'ワシントン州', 200, 30, '#a8c8a8', 16, null); TX(c, 'オレゴン州', 196, 168, '#a8c8a8', 16, null); }
+  if (o.labels !== false) { TX(c, 'ワシントン州', 236, 40, '#a8c8a8', 12, null); TX(c, 'オレゴン州', 196, 168, '#a8c8a8', 16, null); }
   if (o.zone) { c.save(); c.globalAlpha = 0.35 + 0.1 * Math.sin(t * 3); E(c, o.zone[0], o.zone[1], o.zone[2], o.zone[3], '#f84c4c'); c.restore(); }
   const rt = o.route; if (rt) { const k = o.k == null ? 1 : o.k, n = rt.length - 1, upto = k * n; for (let i = 0; i < n; i++) { if (upto <= i) break; const f = Math.min(1, upto - i), [x0, y0] = rt[i], [x1, y1] = rt[i + 1]; L(c, x0, y0, lerp(x0, x1, f), lerp(y0, y1, f), o.col || '#f8c84c', 2); } }
   for (const [nm, x, y, col, left] of (o.pts || [])) { E(c, x, y, 3, 3, col || '#f8e8b0'); TX(c, nm, left ? x - 5 - textSpr(nm, 16, '#fff').width : x + 5, y - 8, col || '#f8e8b0', 16, '#0c1c2c'); }
@@ -1844,7 +1844,7 @@ const NB = withCuts({
     plate(c, 40, 48, '客室乗務員', '#f8e8b0'); if (t > at(S, 'L6', 2) - 0.3) plate(c, 40, 72, 'フローレンス・シャフナー', '#f8e8b0');
     return { z: 1.06, fx: 160, fy: 110 };
   }
-}, [['K1', KC(0)], ['F1', FC], ['K2', (c, t, S) => { const r = closeUp(c, t, cooperFace({ blink: blinkOf(t, 3) }), { bg: CUB, spk: 'cooper' }); plate(c, 40, 48, '20万ドル', '#f8e8b0'); if (t > at(S, 'K2', 2) - 0.3) plate(c, 40, 72, 'パラシュート 4つ', '#f8e8b0'); if (t > at(S, 'K2', 4) - 0.3) plate(c, 40, 118, '給油車', '#f8e8b0'); return r; }]]);
+}, [['K1', KC(0)], ['F1', FC], ['K2', (c, t, S) => { const r = closeUp(c, t, cooperFace({ blink: blinkOf(t, 3) }), { bg: CUB, spk: 'cooper' }); plate(c, 40, 96, '20万ドル', '#f8e8b0'); if (t > at(S, 'K2', 2) - 0.3) plate(c, 40, 118, 'パラシュート 4つ', '#f8e8b0'); if (t > at(S, 'K2', 4) - 0.3) plate(c, 214, 118, '給油車', '#f8e8b0'); return r; }]]);
 
 /* ---- NC: two hours over the Sound — Captain William Scott radios; police and FBI; 36 passengers told "a minor mechanical problem"; the president agrees to pay; circling Puget Sound ~2 h; 10,000 twenties, all numbers on microfilm; civilian ripcord parachutes from a skydiving school; "Looks like Tacoma down there"; McChord 20 minutes by car; polite, paid for his second bourbon (moves: the radio, the loop, the counter, the window) ---- */
 const NC = withCuts({
@@ -1853,7 +1853,7 @@ const NC = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19']);
     if (b === 'L19') { aftCabin(c, t, { dark: false }); seatBench(c, 64, 168, 40, '#3c5c8c'); seatedFig(c, COOPG, 80, 168, {}); person(c, MUCK, 150, 168, { flip: true }); R(c, 104, 128, 6, 9, '#c8a868'); plate(c, 40, 48, '穏やか・礼儀正しい', '#f8e8b0'); if (t > at(S, 'L19', 6) - 0.3) plate(c, 40, 72, '飲み物の代金を払う', '#f8e8b0'); return { z: 1.08, fx: 110, fy: 120 }; }
-    if (b === 'L18') { nwMap(c, t, { pts: [['シアトル・タコマ空港', 130, 62], ['マッコード空軍基地', 116, 82, '#c8d8f8', true]], route: [[130, 62], [116, 82]], k: sg(t, at(S, 'L18', 1), at(S, 'L18', 2)) }); if (t > at(S, 'L18', 2) - 0.3) plate(c, 150, 100, '車で約20分', '#f8e8b0'); if (t > at(S, 'L18', 3) - 0.3) plate(c, 150, 124, '土地に詳しい？', '#f8c8c8'); return { z: 1.1, fx: 140, fy: 80 }; }
+    if (b === 'L18') { nwMap(c, t, { pts: [['シアトル・タコマ空港', 130, 62], ['マッコード空軍基地', 116, 82, '#c8d8f8']], route: [[130, 62], [116, 82]], k: sg(t, at(S, 'L18', 1), at(S, 'L18', 2)) }); if (t > at(S, 'L18', 2) - 0.3) plate(c, 150, 100, '車で約20分', '#f8e8b0'); if (t > at(S, 'L18', 3) - 0.3) plate(c, 150, 124, '土地に詳しい？', '#f8c8c8'); return { z: 1.1, fx: 140, fy: 80 }; }
     if (b === 'L17') { bgF(c, '#2c2c34', t); R(c, 100, 50, 120, 90, '#dcdcd4'); E(c, 160, 95, 46, 38, '#8c9cac'); c.save(); c.beginPath(); c.ellipse(160, 95, 44, 36, 0, 0, TAU); c.clip(); VG(c, 110, 58, 100, 74, ['#c87c5c', '#7c6c5c']); for (let i = 0; i < 12; i++) R(c, 120 + (i % 4) * 22 + ((t * 4) % 22), 96 + Math.floor(i / 4) * 10, 12, 4, '#e8d888'); c.restore(); plate(c, 40, 48, 'ティナ・マックロー', '#f8e8b0'); return { z: 1.06, fx: 160, fy: 96 }; }
     if (b === 'L16') { bgF(c, '#24242c', t); for (let i = 0; i < 4; i++) chutePack(c, 70 + i * 60, 150, { col: i < 2 ? '#4c5c3c' : '#c8c8c0' }); plate(c, 40, 48, '軍のパラシュートは断る', '#f8e8b0'); if (t > at(S, 'L16', 2) - 0.3) plate(c, 40, 72, '手でひもを引く、民間のもの', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 120 }; }
     if (b === 'L15') { bgF(c, '#1c2018', t); const n = Math.floor(sg(t, at(S, 'L15', 1), at(S, 'L15', 3)) * 12); for (let i = 0; i < n; i++) billBundle(c, 60 + (i % 6) * 36, 150 - Math.floor(i / 6) * 18); counter(c, t, at(S, 'L15', 1), 40, 48, 10000, '枚', '#f8e8b0'); if (t > at(S, 'L15', 3) - 0.3) { plate(c, 160, 48, '番号はすべて記録', '#f8e8b0'); for (let i = 0; i < 5; i++) R(c, 40 + i * 50, 80, 40, 30, '#3c3428'); for (let i = 0; i < 5; i++) R(c, 44 + i * 50, 84, 32, 22, '#a8b4a0'); } return { z: 1.04, fx: 160, fy: 110 }; }
@@ -1885,7 +1885,7 @@ const NE = withCuts({
   init(S) { S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
     const b = beat(S, t, ['L23', 'L24', 'L25', 'L26', 'L27']);
-    if (b === 'L27') { rainSky(c, t, { n: 30, a: 0.3 }); plane727(c, 170, 96, 1.6, { night: true, stair: 1, gear: true }); const L5 = [['低く', 40, 48], ['遅く', 40, 72], ['与圧なし', 40, 96], ['尾の下の階段', 150, 48]]; L5.forEach(([s, x, y], i) => { if (t > at(S, 'L27', i) - 0.3) plate(c, x, y, s, '#f8e8b0'); }); if (t > at(S, 'L27', 5) - 0.3) plate(c, 40, 118, '飛び降りるための条件', '#f8c8c8'); return { z: 1.04 + 0.04 * sg(t, at(S, 'L27', 0), S.dur), fx: 160, fy: 100 }; }
+    if (b === 'L27') { rainSky(c, t, { n: 30, a: 0.3 }); plane727(c, 170, 96, 1.6, { night: true, stair: 1, gear: true }); const L5 = [['低く', 210, 48], ['遅く', 210, 72], ['与圧なし', 210, 96], ['尾の下の階段', 40, 48]]; L5.forEach(([s, x, y], i) => { if (t > at(S, 'L27', i) - 0.3) plate(c, x, y, s, '#f8e8b0'); }); if (t > at(S, 'L27', 5) - 0.3) plate(c, 40, 118, '飛び降りるための条件', '#f8c8c8'); return { z: 1.04 + 0.04 * sg(t, at(S, 'L27', 0), S.dur), fx: 160, fy: 100 }; }
     if (b === 'L26') { runway(c, t, { night: true, term: false }); plane727(c, 180, 100, 1.1, { night: true, blind: true, stair: sg(t, at(S, 'L26', 0), at(S, 'L26', 1)), gear: true }); plate(c, 40, 48, '階段を下ろしたまま離陸？', '#f8e8b0'); if (t > at(S, 'L26', 2) - 0.3) stamp(c, t, at(S, 'L26', 2) - 0.2, 110, 110, '航空会社は反対', 130, '#5c5c8c'); if (t > at(S, 'L26', 4) - 0.3) plate(c, 150, 72, '飛び立ってから、自分で', '#f8c8c8'); return { z: 1.04, fx: 160, fy: 100 }; }
     if (b === 'L25') { nwMap(c, t, { pts: [['シアトル', ...NW.seattle], ['リノ', ...NW.reno, '#f8c8c8']], route: [NW.seattle, [150, 120], NW.reno], k: sg(t, at(S, 'L25', 0), at(S, 'L25', 2)) }); if (t > at(S, 'L25', 2) - 0.3) plate(c, 150, 118, 'リノで給油', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 110 }; }
     if (b === 'L24') { skyBg(c, t, { night: true }); plane727(c, 160, 104, 1.9, { night: true, gear: true }); const st = [['車輪は下ろしたまま', 40, 160, 'L24', 0], ['フラップ 15度', 150, 48, 'L24', 1], ['与圧なし', 40, 48, 'L24', 2]]; st.forEach(([s, x, y, id, k]) => { if (t > at(S, id, k) - 0.3) plate(c, x, y, s, '#f8e8b0'); }); if (t > at(S, 'L24', 1) - 0.3) { L(c, 150, 70, 150, 128, '#f8e8b0', 1); } return { z: 1.04, fx: 160, fy: 104 }; }
@@ -1938,7 +1938,7 @@ const NH = {
   draw(c, t, S) {
     const b = beat(S, t, ['L43', 'L44', 'L45', 'L46']);
     if (b === 'L46') { bgF(c, '#1c2018', t); for (let r = 0; r < 6; r++) for (let i = 0; i < 5; i++) { const x = 40 + i * 54, y = 60 + r * 18; R(c, x, y, 50, 14, '#3c4c3c'); TX(c, 'L' + String(Math.floor(hash(r * 7 + i) * 9e5 + 1e5)), x + 2, y - 2, '#a8c8a0', 16, null); } counter(c, t, at(S, 'L46', 0), 40, 118, 9710, '枚が、今も行方不明', '#f8c8c8'); if (t > at(S, 'L46', 2) - 0.3) plate(c, 40, 48, '番号は、インターネットで公開', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 110 }; }
-    if (b === 'L45') { nwMap(c, t, { pts: [['ティナ・バー', ...NW.tena, '#f8c8c8', true], ['マーウィン湖', ...NW.merwin]] }); const k = (t * 0.4) % 1; E(c, lerp(200, 124, k), 136 + 6 * k, 3, 2, '#f8e8b0'); if (t > at(S, 'L45', 0) - 0.3) plate(c, 160, 96, '川に流されて？', '#f8e8b0'); if (t > at(S, 'L45', 1) - 0.3) plate(c, 160, 118, 'だれかが埋めた？', '#f8e8b0'); if (t > at(S, 'L45', 3) - 0.3) plate(c, 40, 48, 'すべてを説明する答えは、まだ', '#c8c8e0'); return { z: 1.04, fx: 160, fy: 120 }; }
+    if (b === 'L45') { nwMap(c, t, { pts: [['札束の発見場所', ...NW.tena, '#f8c8c8'], ['マーウィン湖', ...NW.merwin]] }); const k = (t * 0.4) % 1; E(c, lerp(200, 124, k), 136 + 6 * k, 3, 2, '#f8e8b0'); if (t > at(S, 'L45', 0) - 0.3) plate(c, 160, 56, '川に流されて？', '#f8e8b0'); if (t > at(S, 'L45', 1) - 0.3) plate(c, 160, 80, 'だれかが埋めた？', '#f8e8b0'); if (t > at(S, 'L45', 3) - 0.3) plate(c, 40, 104, 'すべてを説明する答えは、まだ', '#c8c8e0'); return { z: 1.04, fx: 160, fy: 120 }; }
     if (b === 'L44') { riverBank(c, t); const k = sg(t, at(S, 'L44', 0), at(S, 'L44', 1)); for (let i = 0; i < 3; i++) if (k > i / 3) billBundle(c, 100 + i * 42, 140 + (i % 2) * 6, { worn: true, band: '#a87c4c' }); plate(c, 40, 48, '20ドル札の束が3つ', '#f8e8b0'); if (t > at(S, 'L44', 2) - 0.3) plate(c, 40, 72, '輪ゴムは残っていた', '#f8e8b0'); counter(c, t, at(S, 'L44', 4), 160, 118, 5800, 'ドル', '#f8c8c8'); return { z: 1.08, fx: 160, fy: 130 }; }
     riverBank(c, t); person(c, DAD, 240, 150, { flip: true }); const dig = Math.floor(t * 3) % 2; person(c, BOY, 140, 160, { arm: dig ? 'dig' : null }); L(c, 152, 140, 168, 160 + dig * 2, '#8c6c4c', 2);
     yearFlash(c, t, at(S, 'L43', 0), '1980', 216, 10, '2月10日'); if (t > at(S, 'L43', 1) - 0.3) plate(c, 40, 48, 'コロンビア川の岸辺', '#f8e8b0'); if (t > at(S, 'L43', 2) - 0.3) plate(c, 40, 72, '8歳の少年', '#f8e8b0');
@@ -2425,7 +2425,7 @@ const PLAN_SHORT = [
 // TikTok (60-75 s): the short plus the note, the bomb, the cockpit door, "No."
 const PLAN_TIKTOK = [
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.3 },
-  { sc: NB, pre: 0.1, items: ['L7', 0.2, 'K1', 0.3, 'F1', 0.2, 'L10'], tr: 'dither', td: 0.3 },
+  { sc: NB, pre: 0.1, items: ['K1', 0.3, 'F1', 0.2, 'L10'], tr: 'dither', td: 0.3 },
   { sc: NE, pre: 0.1, items: ['K4', 0.2, 'L27'], tr: 'dither', td: 0.3 },
   { sc: NF, pre: 0.1, items: ['K5', 0.3, 'L31', 0.2, 'P1', 0.2, 'K6', 0.4, 'T2'], tr: 'dither', td: 0.3 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
