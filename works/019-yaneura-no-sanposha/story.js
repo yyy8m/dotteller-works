@@ -52,3 +52,5 @@ SST.sfx = EV((S, ev) => { ev(0.1, 'sting'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'creak'); ev(0.8, 'heart'); });
 [YZ, YA, YB, YC, YD, YE, YF, YG, YH, YI, YJ, YK, YL, YM, SS1, SST, SS2].forEach(sc => sc.wideDY = 30);
 YM.ending = true;
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, the murderous idea, that night and the truth (main); the short keeps its own */
+limitSE([YZ, YA, YB, YC, YD, YE, YF, YG, YH, YI, YJ, YK, YL, YM, SS1, SST, SS2], { heart: [YF, YH, YL, SS2], sting: [YZ, YH, YK, SS1, SST] });

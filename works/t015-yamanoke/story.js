@@ -74,3 +74,5 @@ YQ.ending = true;
 SZ1.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'Z1', 2), 'sting'); for (let k = 0; k < 4; k++) ev(at(S, 'Z1', 5) + k * 0.4, 'tick'); ev(at(S, 'Z1', 6), 'sparkle'); };
 SZ2.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'Z2', 3) - 0.3, 'heart'); ev(at(S, 'Z2', 6), 'toll'); };
 [SZ1, SZ2].forEach(sc => sc.wideDY = SS1.wideDY);
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, the hopping white thing, "close your eyes", Miyu and the mirror (main); the shorts keep their own */
+limitSE([YZ, YA, YB, YCs, YD, YE, YF, YG, YH, YI, YJ, YK, YL, YM, YN, YO, YP, YQ, SS1, SST, SS2, SZ1, SZ2], { heart: [YZ, YH, YO, SST, SS2, SZ2], sting: [YG, YI, YK, SS1, SZ1] });

@@ -10,9 +10,9 @@ const PLAN_FULL = [
   { sc: HC, pre: 1.2, items: ['L6', 1.0, 'L7', 0.6, 'HA1'], tr: 'dither', td: 1.0 },
   { sc: HD, pre: 1.2, items: ['L8', 1.0, 'L9', 1.0, 'L10', 1.0, 'L11'], tr: 'dither', td: 1.0 },
   { sc: HE, pre: 1.2, items: ['L12', 1.0, 'L13', 0.6, 'SE1', 1.0, 'L14', 1.0, 'L15'], tr: 'dither', td: 1.0 },
-  { sc: HF, pre: 1.2, items: ['L16', 1.0, 'L17'], tr: 'dither', td: 1.0 },
-  { sc: HG, pre: 1.6, items: ['L18', 1.0, 'L19', 1.0, 'L20', 1.0, 'L21', 1.2, 'L22'], tr: 'blinds', td: 1.2 },
-  { sc: HH, pre: 1.2, items: ['L23', 1.0, 'L24', 0.4, 'SE2', 0.8, 'L25', 1.5, 'L26'], tr: 'dither', td: 1.0 },
+  { sc: HF, pre: 1.2, items: ['L16', 1.0, 'L17', 0.5, 'YA2'], tr: 'dither', td: 1.0 },
+  { sc: HG, pre: 1.6, items: ['L18', 0.5, 'KA0', 1.0, 'L19', 1.0, 'L20', 0.5, 'KA3', 1.0, 'L21', 1.2, 'L22'], tr: 'blinds', td: 1.2 },
+  { sc: HH, pre: 1.2, items: ['L23', 0.5, 'YA0', 1.0, 'L24', 0.4, 'SE2', 0.8, 'L25', 1.5, 'L26'], tr: 'dither', td: 1.0 },
   { sc: HI, pre: 1.2, items: ['L27', 0.6, 'KA1', 1.2, 'L28', 1.0, 'L29'], tr: 'dither', td: 1.2 },
   { sc: HJ, pre: 1.2, items: ['L30', 1.0, 'L31', 1.2, 'L32'], tr: 'dither', td: 1.0 },
   { sc: HK, pre: 1.2, items: ['L33', 0.6, 'YA1', 1.2, 'L34', 1.0, 'L35', 1.0, 'L36', 1.0, 'L37'], tr: 'blinds', td: 1.0 },
@@ -58,3 +58,5 @@ HO.bgmTrack = (S, tr) => { tr.fin = 3; };
 HO.ending = true;
 [HZ, HA, HB, HC, HD, HE, HF, HG, HH, HI, HJ, HK, HL, HM, HN, HO, SS1, SST, SS2].forEach(sc => sc.wideDY = 30);
 function TITLE_DECO(c, t) { snowfall(c, t, 50, 3, 10, 16); }
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, losing the way, the line of trees and Corporal Goto (main); the short keeps its own */
+limitSE([HZ, HA, HB, HC, HD, HE, HF, HG, HH, HI, HJ, HK, HL, HM, HN, HO, SS1, SST, SS2], { heart: [HZ, HH, HJ, SS2], sting: [HZ, HG, HH, SS1, SST] });

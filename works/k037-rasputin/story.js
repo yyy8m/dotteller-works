@@ -5,7 +5,7 @@ const HOOK = ['怪僧ラスプーチン', '毒も効かなかった男'];
 const PLAN_FULL = [
   { sc: RZ, pre: 0.8, items: ['C0', 1.2, 'C1', 1.4, 'C2'], tr: 'fromBlack', td: 0.6 },
   { sc: S0, pre: 0.8, items: ['L0'], tr: 'white', td: 1.0 },
-  { sc: RA, pre: 1.3, items: ['L1', 1.0, 'L2', 1.0, 'L3', 1.0, 'L4', 1.0, 'L5'], tr: 'dither', td: 1.0 },
+  { sc: RA, pre: 1.3, items: ['L1', 1.0, 'L2', 1.0, 'L3', 0.5, 'RA0', 0.7, 'L3b', 1.0, 'L4', 1.0, 'L5'], tr: 'dither', td: 1.0 },
   { sc: RB, pre: 1.2, items: ['L6', 1.0, 'L7', 1.0, 'L8', 1.0, 'L9', 1.0, 'L10'], tr: 'blinds', td: 1.0 },
   { sc: RC, pre: 1.2, items: ['L11', 0.6, 'RA1', 1.0, 'L12', 1.0, 'L13', 1.0, 'L14'], tr: 'dither', td: 1.0 },
   { sc: RD, pre: 1.2, items: ['L15', 1.0, 'L16', 1.0, 'L17'], tr: 'dither', td: 1.0 },
@@ -55,3 +55,5 @@ RM.bgmTrack = (S, tr) => { tr.fin = 3; };
 RM.ending = true;
 [RZ, RA, RB, RC, RD, RE, RF, RG, RH, RI, RJ, RK, RL, RM, SS1, SST, SS2].forEach(sc => sc.wideDY = 30);
 function TITLE_DECO(c, t) { for (let i = 0; i < 40; i++) { const x = (i * 37 + t * 8) % W, y = (i * 53 + t * 18) % H; P(c, x, y, '#e8ecf4'); } }
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, the last weeks and the night at the Moika (main); the short keeps its own */
+limitSE([RZ, RA, RB, RC, RD, RE, RF, RG, RH, RI, RJ, RK, RL, RM, SS1, SST, SS2], { heart: [RZ, RH, RI, SS1, SST, SS2], sting: [RZ, RI, RK, SS1] });

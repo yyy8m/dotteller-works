@@ -9,13 +9,13 @@ const PLAN_FULL = [
   { sc: KB, pre: 1.0, items: ['L2', 1.2, 'L2x'], tr: 'dither', td: 1.0 },
   { sc: KC, pre: 1.2, items: ['L3', 1.0, 'L3x', 1.2, 'L4'], tr: 'blinds', td: 1.0 },
   { sc: KD, pre: 1.2, items: ['L5', 1.0, 'L5x', 1.0, 'L5y'], tr: 'dither', td: 1.0 },
-  { sc: KE, pre: 1.2, items: ['L6', 1.0, 'L6x', 1.0, 'L6y'], tr: 'dither', td: 1.0 },
+  { sc: KE, pre: 1.2, items: ['L6', 1.0, 'L6x', 0.6, 'S0a', 1.0, 'L6y'], tr: 'dither', td: 1.0 },
   { sc: KF, pre: 1.2, items: ['L7', 0.6, 'M1', 0.8, 'L7x', 0.6, 'M2', 1.0, 'L8', 1.0, 'L8x', 0.6, 'M3'], tr: 'dither', td: 1.0 },
   { sc: KG, pre: 1.2, items: ['L9', 1.0, 'L9x', 1.0, 'L9y', 1.2, 'L10', 0.6, 'S1a', 1.0, 'L11'], tr: 'blinds', td: 1.0 },
   { sc: KH, pre: 1.6, items: ['L12', 1.0, 'L12x', 1.0, 'L12y', 1.6, 'L13'], tr: 'dither', td: 1.2 },
-  { sc: KI, pre: 1.2, items: ['L14', 1.0, 'L14x', 1.0, 'L15', 1.0, 'L15x', 1.2, 'L16', 1.5, 'L16x', 1.0, 'L17', 0.8, 'W1'], tr: 'dither', td: 1.0 },
+  { sc: KI, pre: 1.2, items: ['L14', 1.0, 'L14x', 1.0, 'L15', 1.0, 'L15x', 0.5, 'S1b', 1.2, 'L16', 1.5, 'L16x', 1.0, 'L17', 0.8, 'W1'], tr: 'dither', td: 1.0 },
   { sc: KJ, pre: 1.4, items: ['L18', 0.6, 'S2a', 1.2, 'L19', 1.0, 'L19x', 1.0, 'L19y', 1.2, 'L20', 1.6, 'L20x'], tr: 'dither', td: 1.2 },
-  { sc: KK, pre: 2.0, items: ['L21', 1.8, 'L22', 1.0, 'L22x', 1.0, 'L22y'], tr: 'dither', td: 1.2 },
+  { sc: KK, pre: 2.0, items: ['L21', 1.8, 'L22'] /* 連絡45 rule 9: the musing after the story (L22x, L22y) is cut; the ending is L23 alone */, tr: 'dither', td: 1.2 },
   { sc: KM, pre: 1.3, items: ['L23'], tr: 'iris', td: 1.4 },
 ];
 // Short / TikTok: S1 the gap, the eye → the stare from the shelf → "something moved in the gap" → mid-hook T2 (taped every gap; the last tenant too) → the vanished tenant → the lifted tape, the door → S2 "from that gap," loops into S1
@@ -52,3 +52,6 @@ SS2.sfx = (S, ev0) => { const ev = EV(ev0); ev(0.2, 'creak'); ev(at(S, 'S2', 1),
 KM.bgmTrack = (S, tr) => { tr.fin = 3; };
 KM.ending = true;
 [KZ, KA, KB, KC, KD, KE, KF, KG, KH, KI, KJ, KK, KM, SS1, SST, SS2].forEach(sc => sc.wideDY = 30);
+
+/* Muse 連絡45 rule 7: heartbeats and stings only at the first stare, the open door and the empty room (main); the short keeps its own */
+limitSE([KZ, KA, KB, KC, KD, KE, KF, KG, KH, KI, KJ, KK, KM, SS1, SST, SS2], { heart: [KE, KI, KJ, SST, SS2], sting: [KC, KI, KJ, SS1] });
