@@ -47,3 +47,5 @@ SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'drop'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [QZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, SS1, SS2].forEach(sc => sc.wideDY = 30);
 QL.ending = true;
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, the trap and the climax (main); the short keeps its own two */
+limitSE([QZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, SS1, SS2], { heart: [QZ, QI, QK, SS2], sting: [QZ, QI, QK, SS1] });

@@ -14,7 +14,7 @@ const QZ = {
   init(S) { S.t1 = at(S, 'C1', 0, 1e9); S.t2 = at(S, 'C2', 0, 1e9); S.dur = lastSe(S) + 1.0; },
   draw(c, t, S) {
     if (t < S.t1 - 0.3) { streetMachi(c, t, { time: 'night', gas: 90 }); person(c, FUKIYA_M, lerp(-10, 200, sg(t, 0, S.t1)), 156, { f: walk(t) }); plate(c, 40, 48, '大正の東京', '#c8d8f0'); return { z: 1.06, fx: lerp(80, 200, sg(t, 0, S.t1)), fy: 110 }; }
-    if (t < S.t2 - 0.3) { policeDesk(c, t); person(c, JUNSA, 200, 122, { flip: true, blink: blinkOf(t, 3) }); person(c, FUKIYA, 110, 160, { arm: 'reach' }); R(c, 130, 108, 14, 9, '#6c3c24'); R(c, 132, 110, 10, 2, '#8c5c3c'); for (let i = 0; i < 3; i++) if (t > S.t1 + 0.8 + i * 1.2) plate(c, 40, 44 + i * 24, ['変装しない', '指紋も残さない', 'お金は警察へ'][i], '#f8e8b0'); return { z: 1.05, fx: 150, fy: 110 }; }
+    if (t < S.t2 - 0.3) { policeDesk(c, t, { behind: () => person(c, JUNSA, 200, 134, { flip: true, blink: blinkOf(t, 3) }) }); person(c, FUKIYA, 110, 160, { arm: 'reach' }); R(c, 130, 108, 14, 9, '#6c3c24'); R(c, 132, 110, 10, 2, '#8c5c3c'); for (let i = 0; i < 3; i++) if (t > S.t1 + 0.8 + i * 1.2) plate(c, 40, 44 + i * 24, ['変装しない', '指紋も残さない', 'お金は警察へ'][i], '#f8e8b0'); return { z: 1.05, fx: 150, fy: 110 }; }
     R(c, 0, 0, W, H, '#0c0806'); byobu(c, 96, 50, 128, 120, { tear: sg(t, S.t2 + 1.5, S.t2 + 2), big: 2.2 }); glow(c, 160, 100, 120, 80, '#f8d888', 0.12); dim(c, 0.35);
     return { z: 1.1 + 0.6 * sg(t, S.t2, S.dur), fx: 208, fy: 95 };
   }
@@ -82,7 +82,7 @@ const QD = {
       if (t < at(S, 'L11', 4) - 0.3) { park(c, t); person(c, FUKIYA, 90, 142, { blink: blinkOf(t, 2) }); plate(c, 40, 48, 'のんびりと、公園で', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 104 }; }
       streetMachi(c, t, { time: 'dusk', house: false, gas: 260 }); person(c, FUKIYA, lerp(40, 220, sg(t, at(S, 'L11', 4), S.dur)), 156, { f: walk(t), blink: blinkOf(t, 2) }); plate(c, 40, 48, '帰り道、警察署へ', '#f8e8b0'); return { z: 1.05, fx: 160, fy: 110 };
     }
-    if (b === 'FK1' || b === 'L12') { policeDesk(c, t); person(c, JUNSA, 200, 122, { flip: true, blink: blinkOf(t, 3), arm: b === 'L12' ? 'reach' : null }); person(c, FUKIYA, 110, 160, { arm: b === 'FK1' ? 'reach' : null, blink: blinkOf(t, 2) }); R(c, b === 'FK1' ? 130 : 160, 108, 14, 9, '#6c3c24'); R(c, b === 'FK1' ? 132 : 162, 110, 10, 2, '#8c5c3c');
+    if (b === 'FK1' || b === 'L12') { policeDesk(c, t, { behind: () => person(c, JUNSA, 200, 134, { flip: true, blink: blinkOf(t, 3), arm: b === 'L12' ? 'reach' : null }) }); person(c, FUKIYA, 110, 160, { arm: b === 'FK1' ? 'reach' : null, blink: blinkOf(t, 2) }); R(c, b === 'FK1' ? 130 : 160, 108, 14, 9, '#6c3c24'); R(c, b === 'FK1' ? 132 : 162, 110, 10, 2, '#8c5c3c');
       if (b === 'L12') { plate(c, 40, 48, '落とし主は、現れない', '#f8e8b0'); if (t > at(S, 'L12', 3) - 0.3) plate(c, 40, 72, '一年後には、自分のもの', '#f8c858'); }
       return { z: 1.05, fx: 150, fy: 110 }; }
     return FCG(c, t);
@@ -216,7 +216,7 @@ const QL = {
 };
 
 /* ---- short-only scenes ---- */
-const SS1 = { name: '完全な殺人', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { policeDesk(c, t); person(c, JUNSA, 200, 122, { flip: true }); person(c, FUKIYA, 110, 160, { arm: 'reach', blink: blinkOf(t, 2) }); R(c, 130, 108, 14, 9, '#6c3c24'); return { z: 1.25 + 0.1 * sg(t, 0, S.dur), fx: 140, fy: 112 }; } };
+const SS1 = { name: '完全な殺人', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { policeDesk(c, t, { behind: () => person(c, JUNSA, 200, 134, { flip: true }) }); person(c, FUKIYA, 110, 160, { arm: 'reach', blink: blinkOf(t, 2) }); R(c, 130, 108, 14, 9, '#6c3c24'); return { z: 1.08 + 0.06 * sg(t, 0, S.dur), fx: 166, fy: 104 }; } };
 const SS2 = { name: '屏風', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { R(c, 0, 0, W, H, '#0c0806'); byobu(c, 60, 40, 200, 150, { big: 3, tear: 1 }); dim(c, 0.3); return { z: 1.1 + 0.2 * sg(t, 0, S.dur), fx: 210, fy: 80 }; } };
 
 /* slow camera drift so that no shot stands still */

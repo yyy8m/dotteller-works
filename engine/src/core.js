@@ -190,3 +190,13 @@ function TX(c, str, x, y, col, size = 16, sh = C.uiD) {
   if (sh) c.drawImage(textSpr(str, size, sh), Math.round(x) + 1, Math.round(y) + 1);
   const s = textSpr(str, size, col); c.drawImage(s, Math.round(x), Math.round(y)); return s.width - 2;
 }
+
+/* Muse 連絡45 rule 7: heart / sting at most ~3 each per work, kept for the climaxes. limitSE(scenes, {heart: [scA, scB], sting: [...]}, swap)
+   keeps only the FIRST heart/sting cue of each listed scene and drops the rest; swap = {heart: 'tick'} plays a quieter cue instead of dropping. */
+function limitSE(scenes, keep, swap = {}) {
+  scenes.forEach(sc => { const base = sc.sfx; if (!base) return;
+    sc.sfx = (S, ev) => { const used = {}; base(S, (t, f, ...a) => {
+      if (f in keep) { if (!keep[f].includes(sc) || used[f]) { if (swap[f]) ev(t, swap[f], ...a); return; } used[f] = 1; }
+      ev(t, f, ...a); }); };
+  });
+}

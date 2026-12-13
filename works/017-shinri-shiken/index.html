@@ -233,6 +233,16 @@ function TX(c, str, x, y, col, size = 16, sh = C.uiD) {
   const s = textSpr(str, size, col); c.drawImage(s, Math.round(x), Math.round(y)); return s.width - 2;
 }
 
+/* Muse 連絡45 rule 7: heart / sting at most ~3 each per work, kept for the climaxes. limitSE(scenes, {heart: [scA, scB], sting: [...]}, swap)
+   keeps only the FIRST heart/sting cue of each listed scene and drops the rest; swap = {heart: 'tick'} plays a quieter cue instead of dropping. */
+function limitSE(scenes, keep, swap = {}) {
+  scenes.forEach(sc => { const base = sc.sfx; if (!base) return;
+    sc.sfx = (S, ev) => { const used = {}; base(S, (t, f, ...a) => {
+      if (f in keep) { if (!keep[f].includes(sc) || used[f]) { if (swap[f]) ev(t, swap[f], ...a); return; } used[f] = 1; }
+      ev(t, f, ...a); }); };
+  });
+}
+
 /* ================= characters (procedural pixel sprites) ================= */
 function ik(sx, sy, tx, ty, l1, l2, bend) { // 2-bone IK -> elbow
   let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy);
@@ -561,8 +571,37 @@ function oniSpr(p) {
 function oniClubTip(f, by) { const ang = [-0.5, -1.25, -1.45, 0.95, 0.75][f]; return [20 - Math.cos(ang) * 30, 32 + (by || 0) - Math.sin(ang) * 30]; }
 
 /* ================= portraits (48x48) ================= */
+/* 琵琶の神 (歴史シリーズの語り部, 2026-12-12 連絡42): shaved head with closed eyes, an ink-black robe and kesa, a biwa and its plectrum */
+function biwaFace(p) {
+  const t = p.t || 0, m = p.mouth || 0, ex = p.expr || 'normal';
+  const [cv, c] = mk(48, 48);
+    const skin = '#e4b88c', skin2 = '#b48460', skin3 = '#845c40', robe = '#2c2830', robe2 = '#46404c', kesa = '#94703c', kesa2 = '#6c4c24';
+    PF(c, [0, 48, 4, 38, 14, 33, 24, 35, 34, 33, 44, 38, 48, 48], robe); L(c, 14, 34, 8, 48, robe2); L(c, 34, 34, 40, 48, robe2);
+    PF(c, [16, 34, 22, 34, 34, 48, 26, 48], kesa); L(c, 18, 36, 29, 48, kesa2); L(c, 21, 35, 32, 48, kesa2); // 袈裟（斜め）
+    PF(c, [18, 33, 24, 37, 30, 33, 28, 32, 24, 35, 20, 32], '#d8d0c0'); // 襟
+    E(c, 24, 20, 12, 13, skin3); E(c, 24, 19.5, 11.5, 12.5, skin2); E(c, 23.5, 19, 11, 12, skin); // 頭
+    c.fillStyle = DP(skin, '#a89ca0', 2); E(c, 24, 10, 8, 4); // 剃り跡
+    E(c, 19, 9, 3, 1.5, '#f8dcc0'); // 頭の光
+    E(c, 12.5, 21, 2, 3, skin2); E(c, 35.5, 21, 2, 3, skin2); // 耳
+    const sad = ex === 'sad';
+    L(c, 16, 17, 21, 16 + (sad ? 1 : 0), '#d8d0c8'); L(c, 27, 16 + (sad ? 1 : 0), 32, 17, '#d8d0c8'); // 白い眉
+    for (const x0 of [16, 27]) ER(c, x0 + 2.5, 19.5, 3, 1.6, C.ol, Math.PI * 0.1, Math.PI * 0.9); // いつも閉じた目
+    E(c, 24, 23.5, 2, 2.4, skin2); P(c, 23, 22, '#f8dcc0');
+    L(c, 18, 26, 20, 28, skin2); L(c, 30, 26, 28, 28, skin2); // ほうれい線
+    if (m === 0) R(c, 22, 28, 5, 1, sad ? skin3 : '#7c4c3c'); else E(c, 24, 28.5, 1.5 + m, 0.7 + m * 0.6, '#4c2020');
+    // 琵琶：胴は左下、棹は右上へ
+    L(c, 22, 40, 43, 22, '#5c3418', 3); L(c, 22, 40, 42, 23, '#7c4820', 1);
+    PF(c, [42, 22, 46, 18, 47, 20, 44, 24], '#4c2c14'); P(c, 44, 20, '#e8d8a8'); P(c, 45, 21, '#e8d8a8'); // 糸巻き
+    E(c, 14, 41, 11, 8, '#5c3418'); E(c, 14, 40.5, 10, 7, '#a0642c'); E(c, 11, 38, 4, 2.5, '#c08040');
+    R(c, 8, 44, 12, 2, '#3c200c'); E(c, 10, 39, 1.5, 1, '#3c200c'); E(c, 18, 39, 1.5, 1, '#3c200c'); // 覆手・半月
+    for (let k = 0; k < 2; k++) L(c, 10 + k * 2, 44, 41, 22 + k, '#d8ccA8'); // 弦
+    const sw = Math.round(Math.sin(t * 3) * 1);
+    E(c, 30, 40, 3, 2.5, skin); PF(c, [27, 36 + sw, 35, 34 + sw, 31, 41], '#f0e8d0'); L(c, 27, 36 + sw, 35, 34 + sw, '#c8b890'); // 撥を持つ手
+  return cv;
+}
 function facePortrait(who, p) {
   if (typeof PORTRAITS !== 'undefined' && PORTRAITS[who]) return PORTRAITS[who](p); // per-work cast
+  if (who === 'biwa') return biwaFace(p);
   const t = p.t, m = p.mouth || 0, bl = p.blink || 0, ex = p.expr || 'normal';
   return SPR('face_' + who, 48, 48, c => {
     if (who === 'spider') {
@@ -985,11 +1024,14 @@ function spinPaper(c, spr, cx, cy, u) { // u 0..1 spin-in
 function yearCard(c, x, y, year, sub) {
   if (window.__uiCollect) { window.__uiCollect.push(['year', year, sub, x, y]); return; }
   if (window.__uiq) { window.__uiq.push(cc => { const q = window.__uiq; window.__uiq = null; yearCard(cc, x, y, year, sub); window.__uiq = q; }); return; }
-  const w = 96, h = sub ? 66 : 50;
+  const s = String(year), sw = textSpr(s, 32, K.ink).width, w2s = sub ? textSpr(sub, 16, K.ink).width : 0;
+  const w = Math.max(96, sw + 12, w2s + 12), h = sub ? 66 : 50; // 2026-12-10 連絡36: widen for long years ('十三年前') and keep the card on screen
+  if (w > 96) x -= (w - 96) / 2;
+  x = Math.round(clamp(x, 8, W - 8 - w)); // 8px margin also covers the scene zoom (≈1.04)
   R(c, x, y, w, h, '#000000'); R(c, x + 1, y + 1, w - 2, h - 2, K.paper0); R(c, x + 1, y + 1, w - 2, 12, K.red1);
-  for (const rx of [18, 74]) { R(c, x + rx, y - 3, 4, 7, K.wood3); }
-  const s = String(year), sw = textSpr(s, 32, K.ink).width; TX(c, s, x + w / 2 - sw / 2, y + 14, K.ink, 32, null);
-  if (sub) { const w2 = textSpr(sub, 16, K.ink).width; TX(c, sub, x + w / 2 - w2 / 2, y + 46, K.red2, 16, null); }
+  for (const rx of [18, w - 22]) { R(c, x + rx, y - 3, 4, 7, K.wood3); }
+  TX(c, s, x + w / 2 - sw / 2, y + 14, K.ink, 32, null);
+  if (sub) TX(c, sub, x + w / 2 - w2s / 2, y + 46, K.red2, 16, null);
 }
 
 /* ---- film strip ---- */
@@ -1159,6 +1201,7 @@ function robeFig(st, o = {}) {
       R(c, 4 + sw * 0.5, 51, 18, 3, st.trim || R2); L(c, 13, 32, 13 + sw * 0.3, 52, DA('#000000', 0.25));
     }
     const by = 20 + top + bow * 8 - bob;
+    if (st.armor) { R(c, 3, by, 7, 9, st.robe2 || st.robe); R(c, 16, by, 7, 9, st.robe2 || st.robe); for (let yy = by + 2; yy < by + 30; yy += 4) { L(c, 7, yy, 19, yy, st.armor); if (yy < by + 9) { L(c, 3, yy, 9, yy, st.armor); L(c, 17, yy, 22, yy, st.armor); } } } // 鎧: shoulder plates and lacing
     R(c, 7, by + 10, 12, 3, st.sash || '#1c1c24'); L(c, 15, by + 13, 16, by + 22, st.sash || '#1c1c24', 2);
     L(c, 10, by, 13, by + 6, st.trim || '#f4f0e8', 2); L(c, 16, by, 13, by + 6, st.trim || '#f4f0e8', 2); // crossed collar
     // sleeves / arms (wide sleeves)
@@ -1181,6 +1224,9 @@ function robeFig(st, o = {}) {
     else PF(c, [hx - 6, hy + 1, hx - 6, hy - 5, hx, hy - 8, hx + 6, hy - 5, hx + 6, hy + 1, hx + 4, hy - 3, hx - 4, hy - 3], st.hair || '#1c1c24');
     if (st.hat === 'bun') { E(c, hx, hy - 9, 2.6, 2.4, st.hair || '#1c1c24'); R(c, hx - 1, hy - 7, 3, 1, st.hatCol || '#c8302c'); }
     if (st.hat === 'cap') { R(c, hx - 4, hy - 10, 8, 4, st.hatCol || '#1c1c24'); R(c, hx - 5, hy - 7, 10, 1, st.hatCol || '#1c1c24'); }
+    if (st.hat === 'mage') { E(c, hx, hy - 5, 4, 2.6, shadeCol(sk, 0.92)); R(c, hx - 1, hy - 10, 3, 3, st.hair || '#1c1c24'); L(c, hx, hy - 10, hx + 3, hy - 12, st.hair || '#1c1c24', 2); } // 月代と髷
+    if (st.hat === 'kabuto') { const hc = st.hatCol || '#2c2c34'; PF(c, [hx - 7, hy - 2, hx - 6, hy - 7, hx, hy - 10, hx + 6, hy - 7, hx + 7, hy - 2], hc); PF(c, [hx - 9, hy - 2, hx + 9, hy - 2, hx + 8, hy + 3, hx - 8, hy + 3], hc); L(c, hx - 9, hy - 2, hx + 9, hy - 2, shadeCol(hc, 1.5)); L(c, hx - 3, hy - 9, hx - 7, hy - 15, st.crest || '#e8c040'); L(c, hx + 3, hy - 9, hx + 7, hy - 15, st.crest || '#e8c040'); } // 兜と鍬形
+    if (st.hat === 'jingasa') { PF(c, [hx - 10, hy - 3, hx, hy - 10, hx + 10, hy - 3, hx, hy - 5], st.hatCol || '#2c2c30'); L(c, hx - 10, hy - 3, hx + 10, hy - 3, '#5c5c64'); } // 足軽の陣笠
     if (st.hat === 'eboshi') { PF(c, [hx - 5, hy - 4, hx + 5, hy - 4, hx + 4, hy - 9, hx + 1, hy - 11, hx - 4, hy - 9], st.hatCol || '#141418'); L(c, hx - 5, hy - 4, hx + 5, hy - 4, '#2c2c34'); P(c, hx - 1, hy - 8, '#3c3c48'); }
     if (st.long) { L(c, hx - 6, hy, hx - 7, hy + 24, st.hair, 3); L(c, hx + 6, hy, hx + 7, hy + 24, st.hair, 3); }
     if (st.female) { if (!st.long) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); } L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
@@ -1209,7 +1255,7 @@ function closeUp(c, t, face, o = {}) {
   if (o.lines) for (let i = 0; i < 18; i++) { const a = i / 18 * TAU + t * 0.2; L(c, 160 + Math.cos(a) * 90, 104 + Math.sin(a) * 90, 160 + Math.cos(a) * 200, 104 + Math.sin(a) * 200, DA(o.lines, 0.35)); }
   const br = Math.round(Math.sin(t * 2.2) * 1);
   const tk = window.__talk;
-  if (o.talk !== false && tk && tk.mouth && tk.spk !== 'lamp' && tk.spk !== 'uwasa' && tk.spk !== 'narrator' && (!o.spk || o.spk === tk.spk)) { // the speaker's big face talks: draw the open mouth on a 1x copy, then enlarge
+  if (o.talk !== false && tk && tk.mouth && tk.spk !== 'lamp' && tk.spk !== 'uwasa' && tk.spk !== 'narrator' && tk.spk !== 'biwa' && (!o.spk || o.spk === tk.spk)) { // the speaker's big face talks: draw the open mouth on a 1x copy, then enlarge
     const [mc, mxc] = slot('cuMouth', face.width, face.height); mxc.clearRect(0, 0, face.width, face.height); mxc.drawImage(face, 0, 0); mxc.save(); mxc.translate(1, 1); const [mx, my] = o.mouthAt || [24, 31]; portraitMouth(mxc, face, mx, my, tk.mouth); mxc.restore(); face = mc; }
   blit(c, face, 160, 110 + br, 24, 24, { s: o.s || 3.5 });
   if (o.after) o.after(c, t);
@@ -1433,6 +1479,62 @@ function actWith(c, sprFn, x, y, t, name, o = {}, ax = 13, ay = 57, hd = 46) {
   return a;
 }
 
+/* ===== ドット絵の映画調ムービーカット（Muse 連絡44） =====
+   A scene with  cine: { black: 0.25, sub: '…' | (tl, S) => '…' }  is a movie cut:
+   - the dialog window, name tag, captions and year cards are hidden;
+   - it opens on a short black (the music has faded out just before it, so there is a moment of silence),
+     then cinema-scope bars slide in over 0.4 s;
+   - one line of film subtitle sits in the lower bar (the spoken line, if any, else cine.sub);
+   - the next scene comes back through a short black (use tr: 'fromBlack', td: 0.25).
+   The picture stays pixel art at the same 320x240 grid and palette; the helpers below give it the film look
+   (backlit silhouettes, dithered light, parallax layers, camera presets). */
+const CINE_IN = 0.4;
+const cineBlack = S => (S.sc.cine.black == null ? 0.25 : S.sc.cine.black);
+function cineK(S, tl) { return clamp((tl - cineBlack(S)) / CINE_IN, 0, 1); }
+function cineSub(S, tl, st) {
+  if (st) return st.full.join('');
+  const c = S.sc.cine, s = typeof c.sub === 'function' ? c.sub(tl, S) : c.sub;
+  return s && tl > cineBlack(S) + CINE_IN + 0.25 && tl < S.dur - 0.15 ? s : null;
+}
+// one line of film subtitle, centred at (cx, cy), white with a thin dark edge
+function cineText(f, s, cx, cy, size) { const w = textSpr(s, size, '#fff').width - 2; outlineText(f, s, cx - w / 2, cy - size / 2, '#f4f0e8', size, 1); }
+// camera presets for a movie cut; u = 0..1 through the shot
+function cineCam(kind, u, o = {}) {
+  const e = u * u * (3 - 2 * u), fx = o.fx == null ? 160 : o.fx, fy = o.fy == null ? 110 : o.fy;
+  if (kind === 'push') return { z: (o.z0 || 1.05) + (o.dz == null ? 0.16 : o.dz) * e, fx, fy };
+  if (kind === 'pan') return { z: o.z || 1.2, fx, fy, sx: lerp(o.x0 == null ? -36 : o.x0, o.x1 == null ? 36 : o.x1, e) };
+  if (kind === 'rise') return { z: o.z || 1.2, fx, fy, sy: lerp(o.y0 == null ? 24 : o.y0, o.y1 == null ? -12 : o.y1, e) };
+  return { z: o.z || 1.05, fx, fy };
+}
+// backlit silhouette of a sprite: a flat dark shape with a 1-px rim of light on the side facing the light
+const _silC = new WeakMap();
+function silSpr(spr, rim = '#f8a040', dark = '#0a0608', side = -1) {
+  let m = _silC.get(spr); if (!m) { m = {}; _silC.set(spr, m); }
+  const key = rim + dark + side; if (m[key]) return m[key];
+  const w = spr.width, h = spr.height, [cv, x] = mk(w, h);
+  const tint = col => { const [tc, tx] = mk(w, h); tx.drawImage(spr, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = col; tx.fillRect(0, 0, w, h); return tc; };
+  const r = tint(rim), d = tint(dark);
+  x.drawImage(r, side, 0); x.drawImage(r, 0, -1); x.drawImage(d, 0, 0);
+  return (m[key] = cv);
+}
+function robeSil(c, st, x, y, o = {}) { blit(c, silSpr(robeFig(st, { f: o.f, pose: o.pose, arm: o.arm }), o.rim, o.dark, o.side || -1), x, y, FIG_AX2, FIG_AY2, { flip: !!o.flip, s: o.s || 1 }); }
+// a pool of light drawn with ordered dither (pseudo lighting that keeps the dot look)
+function ditherLight(c, x, y, rx, ry, col, a = 0.6) {
+  const spr = cached('dl' + rx + ',' + ry + col + a, () => {
+    const w = rx * 2, h = ry * 2, [cv, g] = mk(w, h), im = g.createImageData(w, h), d = im.data, [r0, g0, b0] = hex(col);
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+      const q = Math.hypot((xx - rx) / rx, (yy - ry) / ry), v = Math.max(0, 1 - q) * a;
+      if (BAYER8[(yy & 7) * 8 + (xx & 7)] < v) { const i = (yy * w + xx) * 4; d[i] = r0; d[i + 1] = g0; d[i + 2] = b0; d[i + 3] = 255; }
+    }
+    g.putImageData(im, 0, 0); return cv;
+  });
+  c.drawImage(spr, Math.round(x - rx), Math.round(y - ry));
+}
+// slanted shafts of light / smoke, dithered
+function lightShafts(c, t, x, y, n, col, a = 0.18) { c.save(); for (let i = 0; i < n; i++) { const xx = x + i * 26 + Math.sin(t * 0.7 + i) * 4; c.globalAlpha = a * (0.6 + 0.4 * Math.sin(t * 1.3 + i * 2)); PF(c, [xx, y, xx + 10, y, xx + 60, y + 150, xx + 40, y + 150], col); } c.restore(); }
+// parallax: layer offset for depth d (0 = far, 1 = near) under a camera drift of `drift` px
+const plx = (drift, d) => Math.round(drift * (0.15 + d * 0.85));
+
 /* ================= 文庫 #017 心理試験: helpers, cast, places, props & portraits ================= */
 const ln = (S, id) => S.lines.find(l => l.id === id);
 const at = (S, id, k = 0, def = 1e9) => { const l = ln(S, id); return l ? l.t0 + l.segs[Math.min(k, l.segs.length - 1)].a : def; };
@@ -1477,9 +1579,9 @@ function pinePot(c, x, y, o = {}) { // the plant pot on the alcove: a pine (or m
 function byobu(c, x, y, w, h, o = {}) { // the two-fold gold screen of the Six Poets; o.tear: Komachi's face torn
   const half = w / 2;
   for (let p = 0; p < 2; p++) { const px = x + p * half, sh = p ? 0.85 : 1; R(c, px, y, half, h, '#3c2c1c'); VG(c, px + 2, y + 2, half - 4, h - 4, [shadeCol('#d8b048', sh), shadeCol('#b8902c', sh), shadeCol('#d8b048', sh)]); for (let i = 0; i < 5; i++) R(c, px + 3 + hash(i + p * 7) * (half - 12), y + 4 + hash(i * 3 + p) * (h - 10), 6, 2, DA('#f8e8a8', 0.4)); }
-  const poet = (px, py, col, female, s = 1) => { PF(c, [px - 6 * s, py + 14 * s, px - 4 * s, py + 2 * s, px + 4 * s, py + 2 * s, px + 7 * s, py + 14 * s], col); E(c, px, py, 3 * s, 3.5 * s, '#f8ece0'); if (female) { PF(c, [px - 4 * s, py + 1, px - 3 * s, py - 4 * s, px + 3 * s, py - 4 * s, px + 4 * s, py + 1, px + 5 * s, py + 12 * s, px - 5 * s, py + 12 * s], '#141418'); E(c, px, py + 0.5, 2.6 * s, 3 * s, '#f8ece0'); R(c, px - 1, py + 2 * s, 2, 1, '#c81c2c'); } else R(c, px - 3 * s, py - 6 * s, 6 * s, 3 * s, '#141418'); };
+  const poet = (px, py, col, female, s = 1) => { R(c, px - 10 * s, py + 13 * s, 20 * s, 3 * s, '#5c3c1c'); R(c, px - 9 * s, py + 12 * s, 18 * s, 2 * s, '#7c9c5c'); R(c, px - 10 * s, py + 16 * s, 20 * s, 1, DA('#3c2c1c', 0.5)); PF(c, [px - 6 * s, py + 14 * s, px - 4 * s, py + 2 * s, px + 4 * s, py + 2 * s, px + 7 * s, py + 14 * s], col); E(c, px, py, 3 * s, 3.5 * s, '#f8ece0'); if (female) { PF(c, [px - 4 * s, py + 1, px - 3 * s, py - 4 * s, px + 3 * s, py - 4 * s, px + 4 * s, py + 1, px + 5 * s, py + 12 * s, px - 5 * s, py + 12 * s], '#141418'); E(c, px, py + 0.5, 2.6 * s, 3 * s, '#f8ece0'); R(c, px - 1, py + 2 * s, 2, 1, '#c81c2c'); } else R(c, px - 3 * s, py - 6 * s, 6 * s, 3 * s, '#141418'); };
   poet(x + half * 0.28, y + h * 0.28, '#3c5c9c', false); poet(x + half * 0.72, y + h * 0.5, '#5c7c3c', false); poet(x + half * 0.3, y + h * 0.66, '#7c4c8c', false);
-  poet(x + half + half * 0.3, y + h * 0.3, '#2c6c6c', false); poet(x + half + half * 0.7, y + h * 0.62, '#6c5c3c', false);
+  poet(x + half + half * 0.3, y + h * 0.3, '#2c6c6c', false); if ((o.big || 1.4) < 2) poet(x + half + half * 0.7, y + h * 0.62, '#6c5c3c', false); /* hidden behind Komachi in the close-ups */
   const kx = x + half + half * 0.5, ky = y + h * 0.36, ks = o.big || 1.4; poet(kx, ky, '#c83c5c', true, ks); // Ono no Komachi in rich colours
   if (o.tear) { const k = Math.min(1, o.tear); L(c, kx - 2, ky - 2, kx + 1, ky + 2, '#3c2c1c'); L(c, kx + 1, ky + 2, kx - 1, ky + 4 * k, '#3c2c1c'); P(c, kx + 2, ky, '#5c4c3c'); }
   L(c, x + half, y, x + half, y + h, '#5c3c1c', 2);
@@ -1526,7 +1628,7 @@ function park(c, t) { VG(c, 0, 0, W, 150, ['#7cacd8', '#b8d0e8', '#e0e8ec']); fo
   R(c, 60, 136, 60, 4, '#7c5c3c'); R(c, 64, 140, 3, 8, '#5c4030'); R(c, 112, 140, 3, 8, '#5c4030'); R(c, 60, 124, 60, 3, '#7c5c3c');
   person(c, KIDS[2], 150 + Math.sin(t * 1.3) * 20, 160, { f: walk(t), flip: Math.cos(t * 1.3) < 0, s: 0.8 });
 }
-function policeDesk(c, t) { roomBg(c, { wall: '#8c8478', wall2: '#7c746c', floor: '#5c5044', fy: 150, window: [30, 40] }); R(c, 140, 48, 60, 14, '#3c2c1c'); TX(c, '警察署', 150, 50, '#f8e8b0', 12, null); for (let i = 0; i < 3; i++) R(c, 240 + i * 14, 58, 10, 30, '#6c5c48'); R(c, 0, 118, W, 32, '#6c4c30'); R(c, 0, 116, W, 3, '#8c6c48'); R(c, 120, 112, 30, 4, '#e8e4dc'); }
+function policeDesk(c, t, o = {}) { /* o.behind: figures standing behind the counter (drawn before it, so the counter hides their legs) */ roomBg(c, { wall: '#8c8478', wall2: '#7c746c', floor: '#5c5044', fy: 150, window: [30, 40] }); R(c, 216, 36, 86, 34, '#2c1c10'); R(c, 219, 39, 80, 28, '#f0e8d0'); TX(c, '警察署', 223, 41, '#141418', 24, null); for (let i = 0; i < 3; i++) R(c, 150 + i * 14, 58, 10, 30, '#6c5c48'); if (o.behind) o.behind(); R(c, 0, 118, W, 32, '#6c4c30'); R(c, 0, 116, W, 3, '#8c6c48'); for (let x = 20; x < W; x += 60) R(c, x, 122, 2, 26, '#5c3c24'); R(c, 120, 112, 30, 4, '#e8e4dc'); }
 function court(c, t, o = {}) { // the preliminary court: judge's raised desk, a clerk, the accused on a stool
   roomBg(c, { wall: '#6c6458', wall2: '#5c5448', floor: '#4c4034', fy: 150, window: [250, 34] });
   R(c, 90, 96, 140, 30, '#4c3424'); R(c, 90, 94, 140, 3, '#6c4c34'); R(c, 100, 104, 120, 2, '#3c2418');
@@ -1620,7 +1722,7 @@ const QZ = {
   init(S) { S.t1 = at(S, 'C1', 0, 1e9); S.t2 = at(S, 'C2', 0, 1e9); S.dur = lastSe(S) + 1.0; },
   draw(c, t, S) {
     if (t < S.t1 - 0.3) { streetMachi(c, t, { time: 'night', gas: 90 }); person(c, FUKIYA_M, lerp(-10, 200, sg(t, 0, S.t1)), 156, { f: walk(t) }); plate(c, 40, 48, '大正の東京', '#c8d8f0'); return { z: 1.06, fx: lerp(80, 200, sg(t, 0, S.t1)), fy: 110 }; }
-    if (t < S.t2 - 0.3) { policeDesk(c, t); person(c, JUNSA, 200, 122, { flip: true, blink: blinkOf(t, 3) }); person(c, FUKIYA, 110, 160, { arm: 'reach' }); R(c, 130, 108, 14, 9, '#6c3c24'); R(c, 132, 110, 10, 2, '#8c5c3c'); for (let i = 0; i < 3; i++) if (t > S.t1 + 0.8 + i * 1.2) plate(c, 40, 44 + i * 24, ['変装しない', '指紋も残さない', 'お金は警察へ'][i], '#f8e8b0'); return { z: 1.05, fx: 150, fy: 110 }; }
+    if (t < S.t2 - 0.3) { policeDesk(c, t, { behind: () => person(c, JUNSA, 200, 134, { flip: true, blink: blinkOf(t, 3) }) }); person(c, FUKIYA, 110, 160, { arm: 'reach' }); R(c, 130, 108, 14, 9, '#6c3c24'); R(c, 132, 110, 10, 2, '#8c5c3c'); for (let i = 0; i < 3; i++) if (t > S.t1 + 0.8 + i * 1.2) plate(c, 40, 44 + i * 24, ['変装しない', '指紋も残さない', 'お金は警察へ'][i], '#f8e8b0'); return { z: 1.05, fx: 150, fy: 110 }; }
     R(c, 0, 0, W, H, '#0c0806'); byobu(c, 96, 50, 128, 120, { tear: sg(t, S.t2 + 1.5, S.t2 + 2), big: 2.2 }); glow(c, 160, 100, 120, 80, '#f8d888', 0.12); dim(c, 0.35);
     return { z: 1.1 + 0.6 * sg(t, S.t2, S.dur), fx: 208, fy: 95 };
   }
@@ -1688,7 +1790,7 @@ const QD = {
       if (t < at(S, 'L11', 4) - 0.3) { park(c, t); person(c, FUKIYA, 90, 142, { blink: blinkOf(t, 2) }); plate(c, 40, 48, 'のんびりと、公園で', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 104 }; }
       streetMachi(c, t, { time: 'dusk', house: false, gas: 260 }); person(c, FUKIYA, lerp(40, 220, sg(t, at(S, 'L11', 4), S.dur)), 156, { f: walk(t), blink: blinkOf(t, 2) }); plate(c, 40, 48, '帰り道、警察署へ', '#f8e8b0'); return { z: 1.05, fx: 160, fy: 110 };
     }
-    if (b === 'FK1' || b === 'L12') { policeDesk(c, t); person(c, JUNSA, 200, 122, { flip: true, blink: blinkOf(t, 3), arm: b === 'L12' ? 'reach' : null }); person(c, FUKIYA, 110, 160, { arm: b === 'FK1' ? 'reach' : null, blink: blinkOf(t, 2) }); R(c, b === 'FK1' ? 130 : 160, 108, 14, 9, '#6c3c24'); R(c, b === 'FK1' ? 132 : 162, 110, 10, 2, '#8c5c3c');
+    if (b === 'FK1' || b === 'L12') { policeDesk(c, t, { behind: () => person(c, JUNSA, 200, 134, { flip: true, blink: blinkOf(t, 3), arm: b === 'L12' ? 'reach' : null }) }); person(c, FUKIYA, 110, 160, { arm: b === 'FK1' ? 'reach' : null, blink: blinkOf(t, 2) }); R(c, b === 'FK1' ? 130 : 160, 108, 14, 9, '#6c3c24'); R(c, b === 'FK1' ? 132 : 162, 110, 10, 2, '#8c5c3c');
       if (b === 'L12') { plate(c, 40, 48, '落とし主は、現れない', '#f8e8b0'); if (t > at(S, 'L12', 3) - 0.3) plate(c, 40, 72, '一年後には、自分のもの', '#f8c858'); }
       return { z: 1.05, fx: 150, fy: 110 }; }
     return FCG(c, t);
@@ -1822,7 +1924,7 @@ const QL = {
 };
 
 /* ---- short-only scenes ---- */
-const SS1 = { name: '完全な殺人', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { policeDesk(c, t); person(c, JUNSA, 200, 122, { flip: true }); person(c, FUKIYA, 110, 160, { arm: 'reach', blink: blinkOf(t, 2) }); R(c, 130, 108, 14, 9, '#6c3c24'); return { z: 1.25 + 0.1 * sg(t, 0, S.dur), fx: 140, fy: 112 }; } };
+const SS1 = { name: '完全な殺人', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { policeDesk(c, t, { behind: () => person(c, JUNSA, 200, 134, { flip: true }) }); person(c, FUKIYA, 110, 160, { arm: 'reach', blink: blinkOf(t, 2) }); R(c, 130, 108, 14, 9, '#6c3c24'); return { z: 1.08 + 0.06 * sg(t, 0, S.dur), fx: 166, fy: 104 }; } };
 const SS2 = { name: '屏風', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { R(c, 0, 0, W, H, '#0c0806'); byobu(c, 60, 40, 200, 150, { big: 3, tear: 1 }); dim(c, 0.3); return { z: 1.1 + 0.2 * sg(t, 0, S.dur), fx: 210, fy: 80 }; } };
 
 /* slow camera drift so that no shot stands still */
@@ -1830,7 +1932,7 @@ const SS2 = { name: '屏風', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) 
 
 /* ================= ドット語り. branding: logo, intro scene, title, video frames ================= */
 const BR = { bg: '#0c2418', bg2: '#123222', bg3: '#1c4430', cream: '#f4ecd8', orange: '#f49a1c', dark: '#06140c', paper: '#ecdcb4', paper2: '#d4bc8c', ink: '#2c2018' };
-const SERIES = { bunko: { name: '文庫', narrator: 'narrator' }, kiroku: { name: '記録', narrator: 'lamp' }, toshi: { name: '都市伝説', narrator: 'uwasa' } }; // 都市伝説: 2026-11-18 Muse 指示8
+const SERIES = { bunko: { name: '文庫', narrator: 'narrator' }, kiroku: { name: '記録', narrator: 'lamp' }, toshi: { name: '都市伝説', narrator: 'uwasa' }, rekishi: { name: '歴史', narrator: 'biwa' } }; // 都市伝説: 2026-11-18 Muse 指示8 / 歴史: 2026-12-12 Muse 指示40
 /* subtitle under the title: 文庫 = 原作 author, 記録 = author field holds the year / place */
 const workSub = () => WORK.series === 'bunko' ? '原作　' + WORK.author : WORK.author;
 const workCredit = () => WORK.series === 'bunko' ? '原作　' + WORK.author + '「' + WORK.title + '」' : '参考　' + WORK.source;
@@ -1929,7 +2031,15 @@ function drawTitle(t, fade) {
 const FRAME = {};
 function wrapJa(str, n) { // wrap into lines of at most n characters, keeping punctuation off line starts
   const out = []; let cur = '';
-  for (let i = 0; i < str.length; i++) { cur += str[i]; if (cur.length >= n && !(i + 1 < str.length && KINSOKU.includes(str[i + 1]))) { out.push(cur); cur = ''; } }
+  // 2026-12-12: break after 、。 near the end of a line when there is one, and never inside a number or between a number and its unit (天正10年6／月2 was split)
+  const num = ch => /[0-9０-９]/.test(ch), unit = ch => /[年月日時分秒人万千百十歳km%]/.test(ch);
+  for (let i = 0; i < str.length; i++) {
+    cur += str[i]; if (cur.length < n || (i + 1 < str.length && KINSOKU.includes(str[i + 1]))) continue;
+    let cut = cur.length; const p = Math.max(cur.lastIndexOf('、'), cur.lastIndexOf('。'));
+    if (i + 1 < str.length && p >= n - 6 && p < cur.length - 1) cut = p + 1;
+    else while (cut > n - 4 && cut < cur.length + 1 && i + 1 < str.length && (num(cur[cut - 1]) && (num(str[i + 1 - (cur.length - cut)]) || unit(str[i + 1 - (cur.length - cut)])))) cut--;
+    out.push(cur.slice(0, cut)); cur = cur.slice(cut);
+  }
   if (cur) out.push(cur); return out;
 }
 function outlineText(f, s, x, y, col, size = 16, r = 2) { const o = textSpr(s, size, '#000000'); for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dx || dy) f.drawImage(o, Math.round(x) + dx, Math.round(y) + dy); f.drawImage(textSpr(s, size, col), Math.round(x), Math.round(y)); }
@@ -1978,6 +2088,10 @@ function composeFrame(mode, T) {
     // captions and year cards are drawn again at their usual place (top) so the shift never cuts them
     const S = T >= 0 && TL ? TL.scenes[sceneAt(T)] : null, wd = S ? S.sc.wideDY : null, dy = wd == null ? WIDE_DY : Math.round(typeof wd === 'function' ? wd(T - S.start, S) : wd); // wideDY may change within a scene: (t, S) => dy
     f.drawImage(cv, 0, dy, W, 180, 0, 0, 640, 360);
+    if (S && S.sc.cine) { // movie cut (cine.js): bars slide in, one line of film subtitle in the lower bar, no window / captions
+      const tl = T - S.start, b = Math.round(46 * eOut(cineK(S, tl))); if (tl < cineBlack(S)) R(f, 0, 0, 640, 360, '#000000'); R(f, 0, 0, 640, b, '#000000'); R(f, 0, 360 - b, 640, b, '#000000');
+      const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; return fc;
+    }
     window.__hiddenTxt = S && S.sc.noWin ? [] : (window.__txtScreen || []).filter(r => r[3] > 1 && r[1] < H - 1 && ((st && r[3] > dy + 137) || r[3] > dy + 180 || r[1] < dy - 1)); // scene text hidden by the dialog window or cut at the top (qc.js reports it)
     f.save(); f.scale(2, 2);
     for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], u[4]); else if (u[0] === 'big') bigCap(f, u[1], u[2], u[3], u[4], u[5]); else yearCard(f, u[3], u[4], u[1], u[2]); }
@@ -1999,14 +2113,30 @@ function composeFrame(mode, T) {
     if (rs.length) fit = true; // any scene text: show the whole width so the crop never cuts a caption (Muse 連絡20)
     if (rs.length && !fit) { const tlo = Math.max(0, Math.min(...rs.map(r => r[0]))), thi = Math.min(W, Math.max(...rs.map(r => r[2]))), lo = Math.min(tlo, fx - 24), hi = Math.max(thi, fx + 24); // keep the camera's subject in view too
       if (tlo < sx || thi > sx + 180) { if (hi - lo <= 180) sx = Math.round(clamp(tlo < sx ? lo : hi - 180, 0, W - 180)); else fit = true; window.__tallAdj = (window.__tallAdj || 0) + 1; } } }
+  if (Sc && Sc.sc.cine) { // movie cut: the whole width as a cinema frame in the middle, the line as a film subtitle below it
+    const tl = T - Sc.start, k = eOut(cineK(Sc, tl)), b = Math.round(10 * k); // thin bars: the vertical frame is narrow already R(f, 0, 132, 360, 360, '#000000');
+    if (tl >= cineBlack(Sc)) { f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); R(f, 0, 211, 360, b, '#000000'); R(f, 0, 413 - b, 360, b, '#000000'); }
+    R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
+    const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
+    const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+    if (SHORT && !TIKTOK) shortGuide(f, T); return fc;
+  }
   if (fit) { R(f, 0, 132, 360, 360, '#000000'); f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); } // whole width (text that must not be cut)
   else f.drawImage(cv, sx, 0, 180, 180, 0, 132, 360, 360);
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
-  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
+  const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
+  if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
+}
+// Muse 連絡44: the last 2.6 s of a YouTube Short point down-left, to the related-video link (the main video) under it
+function shortGuide(f, T) {
+  if (!TL || typeof SHORT_GUIDE !== 'undefined' && !SHORT_GUIDE) return; const u = T - (TL.total - 2.6); if (u <= 0) return;
+  const k = eOut(clamp(u / 0.3, 0, 1)), bob = Math.round(Math.sin(u * 8) * 3), s = '本編は、左下のリンクから';
+  R(f, 14, 546, Math.round(332 * k), 30, '#000000'); R(f, 16, 548, Math.round(328 * k), 26, '#b01010');
+  if (k >= 1) { TX(f, s, 180 - textSpr(s, 16, C.white).width / 2, 553, C.white, 16, null); PF(f, [22 + bob, 584 + bob, 44 + bob, 584 + bob, 22 + bob, 606 + bob], '#ffe070'); R(f, 26 + bob, 588 + bob, 4, 4, '#ffe070'); }
 }
 
 /* ================= audio: synthesized BGM / SFX, embedded voices ================= */
@@ -2277,9 +2407,11 @@ SS1.sfx = EV((S, ev) => { ev(0.1, 'sting'); ev(0.4, 'drop'); });
 SS2.sfx = EV((S, ev) => { ev(0.2, 'heart'); });
 [QZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, SS1, SS2].forEach(sc => sc.wideDY = 30);
 QL.ending = true;
+/* Muse 連絡45 rule 7: heartbeats and stings only at the cold open, the trap and the climax (main); the short keeps its own two */
+limitSE([QZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, SS1, SS2], { heart: [QZ, QI, QK, SS2], sting: [QZ, QI, QK, SS1] });
 
 /* ================= timeline, dialog UI, transitions, main loop ================= */
-const SPK = { narrator: { name: '記録の神', bg: ['#6c5430', '#b89c64'] }, lamp: { name: '灯の神', bg: ['#2c1c10', '#5c3c1c'] }, uwasa: { name: '噂の神', bg: ['#140c1c', '#3c2448'] }, spider: { name: '蜘蛛', bg: ['#584c88', '#6c60a4'] }, buddha: { name: 'お釈迦様', bg: ['#8c6420', '#b88c30'] }, kandata: { name: '犍陀多', bg: ['#5c1c1c', '#7c2c24'] } };
+const SPK = { narrator: { name: '記録の神', bg: ['#6c5430', '#b89c64'] }, lamp: { name: '灯の神', bg: ['#2c1c10', '#5c3c1c'] }, uwasa: { name: '噂の神', bg: ['#140c1c', '#3c2448'] }, biwa: { name: '琵琶の神', bg: ['#2c2418', '#6c5434'] }, spider: { name: '蜘蛛', bg: ['#584c88', '#6c60a4'] }, buddha: { name: 'お釈迦様', bg: ['#8c6420', '#b88c30'] }, kandata: { name: '犍陀多', bg: ['#5c1c1c', '#7c2c24'] } };
 if (typeof SPEAKERS_EXTRA !== 'undefined') Object.assign(SPK, SPEAKERS_EXTRA); // per-work cast: { gein: { name: 'エド・ゲイン', bg: ['#3c1c1c', '#5c2c2c'] } }
 let TL = null;
 
@@ -2362,7 +2494,7 @@ function scheduleAll(T0) {
   const ev = (t, f, ...a) => { if (isFinite(t)) sfx.push([Math.max(0, t), f, a]); }; // a cue before the start (e.g. a scene that opens mid-action) plays at 0
   TL.scenes.forEach((S, i) => {
     const s0 = S.start, L0 = S.lines[0], Ll = S.lines[S.lines.length - 1];
-    if (L0) { ev(s0 + L0.t0 - 0.25, 'open'); ev(s0 + Ll.se + 0.7, 'close'); }
+    if (L0 && !S.sc.cine) { ev(s0 + L0.t0 - 0.25, 'open'); ev(s0 + Ll.se + 0.7, 'close'); }
     for (const Ln of S.lines) {
       const src = ac.createBufferSource(); src.buffer = Ln.buf; src.connect(AU.voice); src.start(T0 + s0 + Ln.t0);
       AU.duck.gain.setTargetAtTime(0.6, T0 + s0 + Ln.t0 - 0.15, 0.08); /* Muse 連絡19: duck floor 0.32 -> 0.6 so the BGM stays audible */ AU.duck.gain.setTargetAtTime(1, T0 + s0 + Ln.se + 0.25, 0.35);
@@ -2373,6 +2505,7 @@ function scheduleAll(T0) {
   const tracks = TL.scenes.map((S, i) => {
     const nx = TL.scenes[i + 1];
     const tr = { style: S.sc.bgm, a: Math.max(0, S.start - 0.2), b: nx ? nx.start + nx.td * 0.7 : Infinity, fin: i ? 1 : 2, fout: 1.2 };
+    if (nx && nx.sc.cine) { tr.b = nx.start + 0.02; tr.fout = 0.35; } // a movie cut opens on a moment of silence
     if (S.sc.bgmTrack) S.sc.bgmTrack(S, tr);
     if (tr.mute) { tr.muteA = S.start + tr.mute[0]; tr.muteB = S.start + tr.mute[1]; } // silence the music inside the scene (seconds from the scene start)
     return tr;
@@ -2405,7 +2538,7 @@ function drawDialog(c, T) {
   const fb = cached('fbg' + Ln.spk, () => { const [cv, x] = mk(48, 48); VG(x, 0, 0, 48, 48, [sp.bg[1], sp.bg[0]]); return cv; });
   frameBox(c, 9, 175, 58, 58, null); c.drawImage(fb, 14, 180, 48, 48);
   c.save(); c.beginPath(); c.rect(14, 180, 48, 48); c.clip();
-  if (Ln.spk === 'buddha') halo(c, 38, 200, 17, T); else if (Ln.spk === 'narrator') { for (let i = 0; i < 7; i++) { const yy = 228 - fr(T * 0.3 + i / 7) * 50; P(c, 16 + i * 7 + Math.sin(T * 2 + i) * 2, yy, i & 1 ? C.gold0 : '#fcf4dc'); } } else if (Ln.spk === 'lamp') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.35 + i / 6), yy = 228 - u * 48; if (u < 0.9) P(c, 20 + i * 7 + Math.sin(T * 2.5 + i) * 2, yy, i & 1 ? '#f8c860' : '#f49a1c'); } } else if (Ln.spk === 'uwasa') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.25 + i / 6), yy = 228 - u * 48; if (u < 0.92) P(c, 18 + i * 8 + Math.sin(T * 1.7 + i * 2) * 3, yy, i & 1 ? '#b88cf8' : '#e8242c'); } } else if (Ln.spk === 'kandata') { for (let i = 0; i < 6; i++) { const yy = 228 - fr(T * 0.5 + i / 6) * 50; P(c, 18 + i * 8, yy, C.hell5); } } else { for (let i = 0; i < 5; i++) { if ((Math.floor(T * 3) + i) % 4) P(c, 18 + i * 9, 184 + (i * 13 % 36), C.white); } }
+  if (Ln.spk === 'buddha') halo(c, 38, 200, 17, T); else if (Ln.spk === 'narrator') { for (let i = 0; i < 7; i++) { const yy = 228 - fr(T * 0.3 + i / 7) * 50; P(c, 16 + i * 7 + Math.sin(T * 2 + i) * 2, yy, i & 1 ? C.gold0 : '#fcf4dc'); } } else if (Ln.spk === 'lamp') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.35 + i / 6), yy = 228 - u * 48; if (u < 0.9) P(c, 20 + i * 7 + Math.sin(T * 2.5 + i) * 2, yy, i & 1 ? '#f8c860' : '#f49a1c'); } } else if (Ln.spk === 'uwasa') { for (let i = 0; i < 6; i++) { const u = fr(T * 0.25 + i / 6), yy = 228 - u * 48; if (u < 0.92) P(c, 18 + i * 8 + Math.sin(T * 1.7 + i * 2) * 3, yy, i & 1 ? '#b88cf8' : '#e8242c'); } } else if (Ln.spk === 'biwa') { for (let i = 0; i < 5; i++) { const u = fr(T * 0.2 + i / 5), yy = 228 - u * 48; if (u < 0.9) P(c, 18 + i * 9 + Math.sin(T * 1.3 + i * 2) * 3, yy, i & 1 ? '#e8c860' : '#f4ecd8'); } } else if (Ln.spk === 'kandata') { for (let i = 0; i < 6; i++) { const yy = 228 - fr(T * 0.5 + i / 6) * 50; P(c, 18 + i * 8, yy, C.hell5); } } else { for (let i = 0; i < 5; i++) { if ((Math.floor(T * 3) + i) % 4) P(c, 18 + i * 9, 184 + (i * 13 % 36), C.white); } }
   let mouth = 0;
   if (lt > Ln.ss - 0.02 && lt < Ln.se - Ln.t0 + 0.08 && lt >= 0) { const v = Ln.env[Math.floor(lt * 60)] || 0; mouth = v > 0.5 ? 2 : v > 0.16 ? 1 : 0; }
   let ex = 'normal'; const si = segIndex(Ln, lt); for (const [sx, e] of (EXPR[Ln.id] || [])) if (si >= sx && lt >= 0) ex = e;
@@ -2502,7 +2635,8 @@ function render(T, noDialog) {
   } else ctx.drawImage(B, 0, 0);
   if (SHORT && !TIKTOK && typeof THUMB === 'function') coverFace(T); // the YouTube Short's cover frame (auto-picked by YouTube from the middle) shows the work's face card
   if (TIKTOK && typeof TIKTOK_CARD !== 'undefined' && TIKTOK_CARD) tiktokCard(ctx, T - (TL.total - 2.4)); // 2026-11-15: TikTok もループにする（札は出さない）。古い札が要るときだけ story.js で TIKTOK_CARD = true // TikTok teaser: 「▶ 続きは本編で」 at the end (the YouTube Short loops instead)
-  if (!noDialog) drawDialog(ctx, T);
+  if (S.sc.cine) { const b = Math.round(30 * eOut(cineK(S, tl))); if (tl < cineBlack(S)) R(ctx, 0, 0, W, H, '#000000'); R(ctx, 0, 0, W, b, '#000000'); R(ctx, 0, H - b, W, b, '#000000'); if (!noDialog) { const sub = cineSub(S, tl, subtitleState(T)); if (sub && b >= 30) cineText(ctx, sub, 160, H - 15, 12); } }
+  else if (!noDialog) drawDialog(ctx, T);
   if (S.sc.ending && tl > S.tEnd) { // おわり
     const u = tl - S.tEnd, s = u < 0.25 ? u / 0.25 * 1.2 : u < 0.45 ? lerp(1.2, 1, (u - 0.25) / 0.2) : 1, bob = Math.round(Math.sin(u * 2) * 1);
     const tx = textSpr('おわり', 32, C.uiB), w = tx.width + 30, h = 50;
