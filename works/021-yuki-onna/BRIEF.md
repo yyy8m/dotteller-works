@@ -1,0 +1,21 @@
+# BRIEF：雪女（021-yuki-onna）
+
+場面番号ごとの制作記録（Muse 連絡18）。台本は行IDと書き出し、テロップは場面の中に描いた文字、図解は年号カードなど、効果音・BGMは場面のBGMスタイルと効果音。自動生成：`node engine/tools/brief.js works/021-yuki-onna`
+
+| 場面 | 開始 | 台本 | テロップ | 画面構成 | 図解 | 効果音・BGM |
+|---|---|---|---|---|---|---|
+| 1 冬の晩 | 0:00 | C0「ある冬の晩。十人の子どもの母…」、C1「決して、だれにも話してはいけ…」、C2「その約束を破ったとき、何が起…」 | 少しも、年をとらない妻、だれにも、話してはならぬ | cold open — a winter night, a lamp; the wife sewing, who never grows old; the husband begins the story he was told never to tell (moves: the lamp, the needle, snow beyond the paper window) | — | BGM eerie／wind・breath・sting |
+| 2 ドット語り | 0:18 | L0「ドット語り文庫。今夜の物語は…」 | 文庫　#021、小泉八雲（田部隆次訳） | — | — | BGM （なし）／end・shine |
+| 3 二人の木こり | 0:25 | L1「むかし、武蔵の国のある村に、…」、L2「二人は毎日、村から二里ほど離…」、L3「渡しのところには、何度も橋が…」 | 年寄りの茂作、毎日かよう、遠い森、洪水で、流される | two woodcutters — old Mosaku, young Minokichi (18); the forest two ri away; the river and its ferry; the bridges washed away | — | BGM memory／hit・splash・crackle |
+| 4 吹雪 | 1:03 | L4「ある、たいそう寒い晩のこと。…」、L5「二人は、渡し守の小屋に逃げこ…」 | 船は、向こう岸に | the blizzard — the ferryman gone, the boat on the far bank; into the hut: no fire, no window, two mats; straw coats, lying down | — | BGM chase／wind・door・close |
+| 5 小屋の夜 | 1:36 | L6「年寄りの茂作は、すぐに眠りま…」 | ゴウ…、ヒュウ、ミシ… | the night in the hut — Mosaku asleep; Minokichi awake, the wind, the river roaring, the hut rocking like a boat; colder every hour; he falls asleep shivering | — | BGM eerie／wind・splash・creak・breath |
+| 6 白い女 | 2:01 | L7「顔に、雪がはげしく吹きつけて…」、L8「女は、眠っている茂作の上にか…」、L9「女は、すぐに巳之吉の方へ振り…」、YK1「私は、あの人のように、あなた…」、YK2「あなたは、美しい若者ね、巳之…」 | — | the white woman — snow on his face; the door forced open; a woman all in white in the snow-light; she breathes on Mosaku, the breath like bright white smoke; she turns, bends low over Minokichi, smiles | — | BGM dread／wind・door・sting・breath・heart・toll |
+| 7 氷 | 3:24 | L10「そう言うと、女は向きを変え、…」、L11「巳之吉は戸を閉め、木の棒を何…」、MI1「茂作さん。茂作さん。…」、L12「返事が、ありません。巳之吉は…」 | 夢だったのか | gone — she leaves by the door; nothing outside but snow; the door propped shut; a dream? "Mosaku-san"; no answer; his face is ice | — | BGM dread／wind・close・thud・heart・toll |
+| 8 明け方 | 4:15 | L13「明け方、吹雪はやみました。日…」、L14「茂作の死にも、ひどく心を痛め…」 | — | dawn — the storm over; the ferryman finds them; long in bed; he never speaks of the woman; back to the forest, his mother sells the wood | — | BGM requiem／step・hit |
+| 9 出会い | 4:55 | L15「次の年の冬の、ある晩のこと。…」、OY1「私は、雪と申します。この頃、…」、L16「巳之吉は、この知らない娘に、…」、MI2「養わなければならない母が、ひ…」、L17「そんな打ち明け話のあと、二人…」 | 見れば見るほど、美しい、目も口ほどに、ものを言う | the next winter — on the road home he overtakes a girl: tall, slender, lovely, a voice like a songbird; "My name is Yuki"; walking in silence; by the village they like each other | — | BGM thread／step・sparkle・shine |
+| 10 嫁 | 6:11 | L18「巳之吉は、しばらく家で休んで…」、L19「お雪の立ち居振る舞いが、あま…」、L20「お雪は、たいそう良い嫁でした…」 | しばらく、休んでいけ | the bride — his mother welcomes her; Edo is put off, then forgotten; she stays as his wife; the mother dies praising her; ten children, all very white | — | BGM memory／door・stamp・toll・sparkle |
+| 11 年をとらない | 7:04 | L21「村の人々は、お雪を、生まれつ…」 | 農家の女は、早く年をとる | never aging — the village women grow old fast; O-Yuki, mother of ten, looks as she did the day she came | — | BGM eerie／shine・wind |
+| 12 行燈 | 7:22 | L22「ある晩、子どもたちが寝たあと…」、MI3「お前が、そうして顔に明かりを…」、OY2「その人の話を、してちょうだい…」、L23「お雪は、仕事から目を上げずに…」、MI4「眠っているときでも、起きてい…」 | 渡し守の小屋の夜 | the lamp — the children asleep; O-Yuki sewing by the andon; "you look like a woman I saw when I was eighteen"; "tell me"; the hut, the white woman, Mosaku; "a dream, or a Yuki-onna?" | — | BGM thread／wind・toll |
+| 13 正体 | 8:42 | L24「お雪は、縫い物を投げ捨てて、…」、OY3「それは、私、私、私でした。そ…」、OY4「でも今は、子どもたちを、大事…」 | それは、私でした | the truth — she throws down her sewing, stands, bends over him and screams: "It was I — Yuki"; only the sleeping children spare him; "take care of them" | — | BGM dread／drop・heart・sting・wind |
+| 14 白い霞 | 9:31 | L25「叫んでいるうちに、お雪の声は…」、L26「もう二度と、お雪の姿を、見る…」 | もう、もどらない | the mist — her voice thins like the wind; a shining white mist rises to the ridge beam and shivers out through the smoke-hole; never seen again | — | BGM requiem／wind・sparkle・toll |
+| 15 雪女 | 9:52 | L27「約束を破った夫を、殺さなかっ…」 | 残していった、ひとこと | the end — she spared the husband who broke his word; what she left was "take care of the children"; a snowy morning, the father and ten children; next: "The Nose" | — | BGM ending／wind |
