@@ -1,0 +1,1 @@
+function THUMB(c, t) { thumbBigFace(c, { face: yukiFace({}), s: 3.6, rim: '#c8dcf8', rimA: 0.55, title: ['雪女'], hook: '話したら、殺します', bg: ['#040814', '#3c5c8c'] }, t); snowfall(c, t, 120, 3, 10, 20, '#f4f8ff'); }
