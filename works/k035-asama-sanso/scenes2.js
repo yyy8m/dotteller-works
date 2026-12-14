@@ -128,7 +128,7 @@ const AH = {
   draw(c, t, S) {
     const b = beat(S, t, ['L27', 'L28', 'L29']);
     const br = b === 'L29' ? (t > at(S, 'L29', 1) ? 2 : 1) : 0; siege(c, t, { time: 'dawn', broken: br, snow: false });
-    if (b === 'L27') { armored(c, 20, 166, { speaker: true }); for (let i = 0; i < 4; i++) riot(c, 130 + i * 18, 130, { s: 0.6, f: t > at(S, 'L27', 3) - 0.3 ? walk(t + i) : -1 }); plate(c, 40, 48, t > at(S, 'L27', 3) - 0.3 ? '10時、突入開始' : '9時55分、最後の通告', '#f8e8b0'); return { z: 1.05, fx: 160, fy: 104 }; }
+    if (b === 'L27') { PF(c, [96, 152, 96, 146, 250, 134, 300, 136, 300, 152], '#c8d0d8'); PL(c, [96, 146, 250, 134, 300, 136], '#e8eef4', 2); for (let i = 0; i < 6; i++) R(c, 110 + i * 30, 148 - i * 2, 8, 1, '#a8b0bc'); armored(c, 20, 166, { speaker: true }); for (let i = 0; i < 4; i++) riot(c, 130 + i * 26, 145 - i * 2.4, { s: 0.6, f: t > at(S, 'L27', 3) - 0.3 ? walk(t + i) : -1 }); plate(c, 40, 48, t > at(S, 'L27', 3) - 0.3 ? '10時、突入開始' : '9時55分、最後の通告', '#f8e8b0'); return { z: 1.05, fx: 160, fy: 104 }; }
     const sw = Math.sin((t - at(S, 'L28', 0)) * 1.5) * (b === 'L28' ? 0.5 : 1.0); const [bx, by] = crane(c, -10, 168, sw);
     if (b === 'L29') { if (Math.abs(sw) > 0.9) for (let i = 0; i < 8; i++) R(c, 190 + Math.cos(i * 2) * 20, 70 + Math.sin(i * 3) * 14, 3, 3, '#5c4428'); waterJet(c, 120, 150, 168, 124, t); plate(c, 40, 48, '壁と屋根を、打ち砕く', '#f8e8b0'); }
     else plate(c, 40, 48, 'クレーンと、鉄の球', '#f8e8b0');
