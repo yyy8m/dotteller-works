@@ -1712,7 +1712,7 @@ function brush(c, x, y, t) { const w = Math.sin(t * 6) * 2; L(c, x, y, x + 14 + 
 // the armored hand (only its dark shape), reaching from the right
 function ironHand(c, x, y, k = 1) { c.save(); c.globalAlpha = k; L(c, W + 10, y + 30, x + 12, y + 4, '#141820', 10); L(c, W + 10, y + 30, x + 12, y + 4, '#2c3448', 6); E(c, x + 6, y, 9, 7, '#1c2030'); for (let i = 0; i < 4; i++) L(c, x + 2, y - 4 + i * 3, x - 8, y - 6 + i * 4, '#2c3448', 3); c.restore(); }
 // the floorboards with a dark smear (the morning: blood, never a wound)
-function bloodFloor(c, t, k = 1) { R(c, 0, 0, W, H, '#140e0a'); for (let i = 0; i < 12; i++) R(c, 0, 60 + i * 12, W, 1, '#24180e'); glow(c, 150, 120, 90, 60, '#f8c060', 0.35); c.save(); c.globalAlpha = k; E(c, 168, 132, 22, 6, '#4c0c0c'); E(c, 160, 130, 12, 4, '#6c1010'); E(c, 186, 136, 5, 2, '#4c0c0c'); c.restore(); }
+function bloodFloor(c, t, k = 1) { R(c, 0, 0, W, H, '#140e0a'); for (let i = 0; i < 12; i++) R(c, 0, 60 + i * 12, W, 1, '#24180e'); glow(c, 150, 120, 90, 60, '#f8c060', 0.35); c.save(); c.globalAlpha = k; E(c, 168, 132, 22, 6, '#24100c'); E(c, 160, 130, 12, 4, '#2e120e'); E(c, 186, 136, 5, 2, '#24100c'); c.restore(); }
 
 /* ---- portraits (48x48) ---- */
 // one face builder (from the Heian works); adds: hair 'kabuto' (a dark helmet shading the eyes), o.ghost (pale blue), o.closed (always-closed eyes: the blind player)
@@ -1754,7 +1754,7 @@ function heianFace(key, o = {}) {
       PF(c, [18, 3, 12, -4, 15, 3], '#c8a048'); PF(c, [30, 3, 36, -4, 33, 3], '#c8a048'); R(c, 22, 2, 4, 3, '#c8a048');
       for (const x0 of [16, 27]) { R(c, x0 + 1, ey, 3, 1, '#a8c8f8'); }
     }
-    if (o.sutra) { c.save(); c.beginPath(); c.ellipse(23.5, 21.5, fw - 0.5, 13.5, 0, 0, TAU); c.rect(19, 31, 10, 7); c.clip(); for (let r = 0; r < 9; r++) for (let k = 0; k < 7; k++) { const xx = 13 + k * 3.4 + (r % 2) * 1.5, yy = 9 + r * 3.2; if (Math.abs(yy - (by + 4)) < 1.5 && (Math.abs(xx - 18.5) < 3 || Math.abs(xx - 29.5) < 3)) continue; R(c, Math.round(xx), Math.round(yy), 2, 1, '#1c1418'); } c.restore(); c.save(); c.beginPath(); c.rect(2, 37, 44, 11); c.clip(); for (let r = 0; r < 3; r++) for (let k = 0; k < 12; k++) R(c, 4 + k * 3.5 + (r % 2), 39 + r * 3, 2, 1, '#1c1418'); c.restore(); E(c, 11.5, 22, 2, 3, '#f4dcbc'); E(c, 36.5, 22, 2, 3, '#f4dcbc'); }
+    if (o.sutra) { c.save(); c.beginPath(); c.ellipse(23.5, 21.5, fw - 0.5, 13.5, 0, 0, TAU); c.rect(19, 31, 10, 7); c.clip(); for (let r = 0; r < 9; r++) for (let k = 0; k < 7; k++) { const xx = 13 + k * 3.4 + (r % 2) * 1.5, yy = 9 + r * 3.2; if (Math.abs(yy - (by + 4)) < 3.0 && (Math.abs(xx - 18.5) < 4.5 || Math.abs(xx - 29.5) < 4.5)) continue; if (Math.abs(yy - 30) < 2.4 && Math.abs(xx - 24) < 5.5) continue; R(c, Math.round(xx), Math.round(yy), 2, 1, '#1c1418'); } c.restore(); c.save(); c.beginPath(); c.rect(2, 37, 44, 11); c.clip(); for (let r = 0; r < 3; r++) for (let k = 0; k < 12; k++) R(c, 4 + k * 3.5 + (r % 2), 39 + r * 3, 2, 1, '#1c1418'); c.restore(); for (const x0 of [16, 27]) { if (o.closed) { R(c, x0 - 1, ey - 1, 7, 3, '#e8c8a4'); R(c, x0, ey, 5, 1, '#1c1418'); R(c, x0 + 1, ey + 1, 3, 1, '#1c1418'); } else R(c, x0, ey + 1, 5, 2, '#1c1418'); } R(c, 21, 30, 6, 2, o.lip || '#8c5c4c'); E(c, 11.5, 22, 2, 3, '#f4dcbc'); E(c, 36.5, 22, 2, 3, '#f4dcbc'); }
     if (o.ghost) { c.globalCompositeOperation = 'source-atop'; c.globalAlpha = 0.3; R(c, 0, 0, 48, 48, '#5c8cd8'); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
   });
 }
@@ -1885,7 +1885,7 @@ const GF = withCuts({
       plate(c, 40, 48, '逆らえない', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 130 };
     }
     if (b === 'L13' || b === 'SA4') { bigGate(c, t, { open: b === 'SA4' ? sg(t, at(S, 'SA4', 0), at(S, 'SA4', 0) + 1.6) : 0 }); robeSil(c, BUSHI, 140, 148, { rim: '#5c7cc8' }); robe(c, HOICHI, 168, 150, { blink: 2 }); if (b === 'L13' && aft(S, t, 'L13', 2)) plate(c, 40, 48, 'こんな門が、あっただろうか', '#f8e8b0'); return { z: 1.03 + 0.05 * sg(t, at(S, 'L13', 0), S.dur), fx: 160, fy: 110, ...shake(t, b === 'SA4' ? 0.6 : 0) }; }
-    if (!aft(S, t, 'L14', 5)) { bigGate(c, t, { open: 1 }); const k = sg(t, at(S, 'L14', 0), at(S, 'L14', 5)); c.save(); c.globalAlpha = k; for (let i = 0; i < 4; i++) { const u = fr(t * 0.4 + i / 4); c.globalAlpha = 0.6 * Math.sin(u * Math.PI) * k; TX(c, ['さらさら', 'ひそひそ', 'すっ', 'ざわ…'][i], 50 + i * 60, 130 - u * 20, '#f4e8c8', 12, null); } c.restore(); plate(c, 40, 48, '足音、ふすまの音、女たちの声', '#f8e8b0'); return { z: 1.05 + 0.2 * k, fx: 160, fy: 100 }; }
+    if (!aft(S, t, 'L14', 5)) { bigGate(c, t, { open: 1 }); const k = sg(t, at(S, 'L14', 0), at(S, 'L14', 5)); c.save(); c.globalAlpha = k; for (let i = 0; i < 4; i++) { const u = fr(t * 0.4 + i / 4); c.globalAlpha = Math.min(1, 1.3 * Math.sin(u * Math.PI)) * k; TX(c, ['さらさら', 'ひそひそ', 'すっ', 'ざわ…'][i], 50 + i * 60, 130 - u * 20, '#fff4d8', 12, '#000000'); } c.restore(); plate(c, 40, 48, '足音、ふすまの音、女たちの声', '#f8e8b0'); return { z: 1.05 + 0.2 * k, fx: 160, fy: 100 }; }
     mansion(c, t, {}); robe(c, HOICHI, 160, 150, { pose: 'sit', blink: 2 }); biwa(c, 168, 130, 0.8);
     plate(c, 40, 48, aft(S, t, 'L14', 10) ? '宮中の言葉' : '大広間の真ん中', '#f8e8b0'); return { z: 1.03 + 0.05 * sg(t, at(S, 'L14', 5), S.dur), fx: 160, fy: 130 };
   }
@@ -1899,7 +1899,7 @@ const GG = withCuts({
     const b = beat(S, t, ['RO1', 'L15', 'L16', 'L17']);
     if (b === 'L15') { const k = sg(t, at(S, 'L15', 3), at(S, 'L15', 4)); mansion(c, t, {}); c.save(); c.globalAlpha = 0.75 * k; sea(c, t, { battle: true, rough: true }); c.restore(); hoichiPlay(c, 160, 150, t, { play: true, fast: true }); const lbl = aft(S, t, 'L15', 7) ? '海に落ちる人の音' : aft(S, t, 'L15', 6) ? '兜に当たる刃' : aft(S, t, 'L15', 5) ? '飛び交う矢' : aft(S, t, 'L15', 4) ? '櫓をこぐ音' : '声を張りあげ'; plate(c, 40, 48, lbl, '#f8e8b0'); return { z: 1.04 + 0.06 * pk(S, t, 'L15'), fx: 160, fy: 120, ...shake(t, aft(S, t, 'L15', 5) ? 0.4 : 0) }; }
     mansion(c, t, { people: b !== 'L17' }); hoichiPlay(c, 160, 150, t, { play: b !== 'RO1' });
-    if (b === 'L16') { for (let i = 0; i < 3; i++) { const u = fr(t * 0.5 + i / 3); c.save(); c.globalAlpha = 0.7 * Math.sin(u * Math.PI); TX(c, ['見事な…', 'これほどの…', '…まことに'][i], 60 + i * 80, 110 - u * 16, '#f4e8c8', 12, null); c.restore(); } plate(c, 40, 48, '国じゅうに、並ぶ者なし', '#f8e8b0'); }
+    if (b === 'L16') { for (let i = 0; i < 3; i++) { const u = fr(t * 0.5 + i / 3); c.save(); c.globalAlpha = Math.min(1, 1.3 * Math.sin(u * Math.PI)); TX(c, ['見事な…', 'これほどの…', '…まことに'][i], 60 + i * 80, 110 - u * 16, '#fff4d8', 12, '#000000'); c.restore(); } plate(c, 40, 48, '国じゅうに、並ぶ者なし', '#f8e8b0'); }
     if (b === 'L17') { const row = [[KUGE, 58, 140], [NYOBO, 96, 146], [KUGE2, 222, 146], [NYOBO, 262, 140], [ROJO, 120, 132]]; const wk = aft(S, t, 'L17', 4); row.forEach(([st, x, y], i) => robe(c, st, x, y, { pose: wk ? 'bow' : 'kneel', flip: x > 160, expr: wk ? 'cry' : 'sad' })); if (!aft(S, t, 'L17', 3)) { c.save(); c.globalAlpha = 0.5; sea(c, t, { rough: true }); robeSil(c, NII, 160, 120, { rim: '#c8dcf8', s: 0.8 }); c.restore(); plate(c, 40, 48, '二位の尼と、幼い帝', '#f8c8c8'); } else if (wk) plate(c, 40, 48, '長い、長い泣き声', '#c8dcf8'); }
     return { z: 1.03 + 0.04 * Math.sin(t * 0.3), fx: 160, fy: 130 };
   }
@@ -2003,7 +2003,7 @@ const GN = withCuts({
     if (b === 'SA8') { // the ghost's eyes: the body written with the sutra cannot be seen
       R(c, 0, 0, W, H, '#020408'); glow(c, 160, 100, 120, 80, '#5c7cc8', 0.12); biwa(c, 210, 150, 1.4, { ang: -1.2 });
       if (aft(S, t, 'SA8', 3)) { const a = sg(t, at(S, 'SA8', 3), at(S, 'SA8', 4) + 0.6); c.save(); c.globalAlpha = a; for (const s of [-1, 1]) { E(c, 150 + s * 22, 98, 6, 9, '#e8c8a4'); E(c, 150 + s * 22, 98, 3, 5, '#c8a484'); glow(c, 150 + s * 22, 98, 20, 20, '#f8e070', 0.25); } c.restore(); }
-      if (aft(S, t, 'SA8', 4)) plate(c, 40, 48, '耳が、二つあるばかり', '#c8dcf8');
+      if (aft(S, t, 'SA8', 4)) plate(c, 40, 48, '耳が、ふたつあるばかり', '#c8dcf8');
       return { z: 1.04 + 0.06 * pk(S, t, 'SA8'), fx: 160, fy: 110 };
     }
     if (b === 'SA9') { if (aft(S, t, 'SA9', 2)) { R(c, 0, 0, W, H, '#020408'); for (const s of [-1, 1]) { E(c, 150 + s * 22, 98, 6, 9, '#e8c8a4'); E(c, 150 + s * 22, 98, 3, 5, '#c8a484'); } const k = sg(t, at(S, 'SA9', 2), at(S, 'SA9', 4) + 0.8); ironHand(c, lerp(300, 196, k), 92, k); return { z: 1.06 + 0.08 * k, fx: 160, fy: 100 }; } BCG(c, t); return { z: 1.03, fx: 160, fy: 100 }; }
@@ -2022,7 +2022,7 @@ const GO = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L33', 'L34', 'JU6', 'L35', 'JU7', 'JU8']);
     if (b === 'L33') { if (aft(S, t, 'L33', 5)) { bloodFloor(c, t, sg(t, at(S, 'L33', 6), at(S, 'L33', 7) + 0.3)); chochin(c, 150, 30, t, 0); if (aft(S, t, 'L33', 7)) plate(c, 40, 48, '血', '#f8a8a8'); return { z: 1.06 + 0.06 * sg(t, at(S, 'L33', 5), S.dur), fx: 160, fy: 120 }; } temple(c, t, { night: true }); VG(c, 0, 0, W, 30, ['#3c4460', '#5c5c7c']); const k = sg(t, at(S, 'L33', 1), at(S, 'L33', 3)); robe(c, JUSHOKU, lerp(300, 170, k), 150, { f: walk(t) }); chochin(c, lerp(300, 170, k) + 10, 104, t, 0); plate(c, 40, 48, '日の出前', '#f8e8b0'); return { z: 1.03, fx: 180, fy: 110 }; }
-    if (b === 'L34') { engawa(c, t, { dark: 0.3 }); glow(c, 150, 150, 80, 50, '#f8c060', 0.2); robe(c, HOICHI_N, 150, 148, { pose: 'sit', blink: 2 }); E(c, 172, 152, 12, 3, '#4c0c0c'); robe(c, JUSHOKU, 230, 150, { arm: 'reach', flip: true, expr: 'shock' }); chochin(c, 244, 94, t, 0); plate(c, 40, 48, '座禅の姿のまま', '#f8e8b0'); return { z: 1.06, fx: 170, fy: 140 }; }
+    if (b === 'L34') { engawa(c, t, { dark: 0.3 }); glow(c, 150, 150, 80, 50, '#f8c060', 0.2); robe(c, HOICHI_N, 150, 148, { pose: 'sit', blink: 2 }); E(c, 172, 152, 12, 3, '#2a120c'); robe(c, JUSHOKU, 230, 150, { arm: 'reach', flip: true, expr: 'shock' }); chochin(c, 244, 94, t, 0); plate(c, 40, 48, '座禅の姿のまま', '#f8e8b0'); return { z: 1.06, fx: 170, fy: 140 }; }
     if (b === 'L35') { room(c, t, { lamp: true }); robe(c, HOICHI_N, 130, 140, { pose: 'sit', blink: 2, expr: 'cry' }); robe(c, JUSHOKU, 190, 140, { pose: 'kneel', flip: true, expr: 'sad' }); plate(c, 40, 48, '涙ながらに', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'L35'), fx: 160, fy: 120 }; }
     if (b === 'JU7' && aft(S, t, 'JU7', 2) && !aft(S, t, 'JU7', 7)) { R(c, 0, 0, W, H, '#140c08'); sutraAt(c, t, 160, 196, 1.2, { ears: 'bare' }); plate(c, 40, 48, aft(S, t, 'JU7', 5) ? '耳は、寺男に任せた' : '耳だけが、残っていた', '#f8e8b0'); return { z: 1.05 + 0.04 * sg(t, at(S, 'JU7', 2), at(S, 'JU7', 7)), fx: 160, fy: 100 }; }
     JC(c, t); return { z: 1.03, fx: 160, fy: 100 };

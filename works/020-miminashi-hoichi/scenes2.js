@@ -112,7 +112,7 @@ const GF = withCuts({
       plate(c, 40, 48, '逆らえない', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 130 };
     }
     if (b === 'L13' || b === 'SA4') { bigGate(c, t, { open: b === 'SA4' ? sg(t, at(S, 'SA4', 0), at(S, 'SA4', 0) + 1.6) : 0 }); robeSil(c, BUSHI, 140, 148, { rim: '#5c7cc8' }); robe(c, HOICHI, 168, 150, { blink: 2 }); if (b === 'L13' && aft(S, t, 'L13', 2)) plate(c, 40, 48, 'こんな門が、あっただろうか', '#f8e8b0'); return { z: 1.03 + 0.05 * sg(t, at(S, 'L13', 0), S.dur), fx: 160, fy: 110, ...shake(t, b === 'SA4' ? 0.6 : 0) }; }
-    if (!aft(S, t, 'L14', 5)) { bigGate(c, t, { open: 1 }); const k = sg(t, at(S, 'L14', 0), at(S, 'L14', 5)); c.save(); c.globalAlpha = k; for (let i = 0; i < 4; i++) { const u = fr(t * 0.4 + i / 4); c.globalAlpha = 0.6 * Math.sin(u * Math.PI) * k; TX(c, ['さらさら', 'ひそひそ', 'すっ', 'ざわ…'][i], 50 + i * 60, 130 - u * 20, '#f4e8c8', 12, null); } c.restore(); plate(c, 40, 48, '足音、ふすまの音、女たちの声', '#f8e8b0'); return { z: 1.05 + 0.2 * k, fx: 160, fy: 100 }; }
+    if (!aft(S, t, 'L14', 5)) { bigGate(c, t, { open: 1 }); const k = sg(t, at(S, 'L14', 0), at(S, 'L14', 5)); c.save(); c.globalAlpha = k; for (let i = 0; i < 4; i++) { const u = fr(t * 0.4 + i / 4); c.globalAlpha = Math.min(1, 1.3 * Math.sin(u * Math.PI)) * k; TX(c, ['さらさら', 'ひそひそ', 'すっ', 'ざわ…'][i], 50 + i * 60, 130 - u * 20, '#fff4d8', 12, '#000000'); } c.restore(); plate(c, 40, 48, '足音、ふすまの音、女たちの声', '#f8e8b0'); return { z: 1.05 + 0.2 * k, fx: 160, fy: 100 }; }
     mansion(c, t, {}); robe(c, HOICHI, 160, 150, { pose: 'sit', blink: 2 }); biwa(c, 168, 130, 0.8);
     plate(c, 40, 48, aft(S, t, 'L14', 10) ? '宮中の言葉' : '大広間の真ん中', '#f8e8b0'); return { z: 1.03 + 0.05 * sg(t, at(S, 'L14', 5), S.dur), fx: 160, fy: 130 };
   }
@@ -126,7 +126,7 @@ const GG = withCuts({
     const b = beat(S, t, ['RO1', 'L15', 'L16', 'L17']);
     if (b === 'L15') { const k = sg(t, at(S, 'L15', 3), at(S, 'L15', 4)); mansion(c, t, {}); c.save(); c.globalAlpha = 0.75 * k; sea(c, t, { battle: true, rough: true }); c.restore(); hoichiPlay(c, 160, 150, t, { play: true, fast: true }); const lbl = aft(S, t, 'L15', 7) ? '海に落ちる人の音' : aft(S, t, 'L15', 6) ? '兜に当たる刃' : aft(S, t, 'L15', 5) ? '飛び交う矢' : aft(S, t, 'L15', 4) ? '櫓をこぐ音' : '声を張りあげ'; plate(c, 40, 48, lbl, '#f8e8b0'); return { z: 1.04 + 0.06 * pk(S, t, 'L15'), fx: 160, fy: 120, ...shake(t, aft(S, t, 'L15', 5) ? 0.4 : 0) }; }
     mansion(c, t, { people: b !== 'L17' }); hoichiPlay(c, 160, 150, t, { play: b !== 'RO1' });
-    if (b === 'L16') { for (let i = 0; i < 3; i++) { const u = fr(t * 0.5 + i / 3); c.save(); c.globalAlpha = 0.7 * Math.sin(u * Math.PI); TX(c, ['見事な…', 'これほどの…', '…まことに'][i], 60 + i * 80, 110 - u * 16, '#f4e8c8', 12, null); c.restore(); } plate(c, 40, 48, '国じゅうに、並ぶ者なし', '#f8e8b0'); }
+    if (b === 'L16') { for (let i = 0; i < 3; i++) { const u = fr(t * 0.5 + i / 3); c.save(); c.globalAlpha = Math.min(1, 1.3 * Math.sin(u * Math.PI)); TX(c, ['見事な…', 'これほどの…', '…まことに'][i], 60 + i * 80, 110 - u * 16, '#fff4d8', 12, '#000000'); c.restore(); } plate(c, 40, 48, '国じゅうに、並ぶ者なし', '#f8e8b0'); }
     if (b === 'L17') { const row = [[KUGE, 58, 140], [NYOBO, 96, 146], [KUGE2, 222, 146], [NYOBO, 262, 140], [ROJO, 120, 132]]; const wk = aft(S, t, 'L17', 4); row.forEach(([st, x, y], i) => robe(c, st, x, y, { pose: wk ? 'bow' : 'kneel', flip: x > 160, expr: wk ? 'cry' : 'sad' })); if (!aft(S, t, 'L17', 3)) { c.save(); c.globalAlpha = 0.5; sea(c, t, { rough: true }); robeSil(c, NII, 160, 120, { rim: '#c8dcf8', s: 0.8 }); c.restore(); plate(c, 40, 48, '二位の尼と、幼い帝', '#f8c8c8'); } else if (wk) plate(c, 40, 48, '長い、長い泣き声', '#c8dcf8'); }
     return { z: 1.03 + 0.04 * Math.sin(t * 0.3), fx: 160, fy: 130 };
   }
@@ -230,7 +230,7 @@ const GN = withCuts({
     if (b === 'SA8') { // the ghost's eyes: the body written with the sutra cannot be seen
       R(c, 0, 0, W, H, '#020408'); glow(c, 160, 100, 120, 80, '#5c7cc8', 0.12); biwa(c, 210, 150, 1.4, { ang: -1.2 });
       if (aft(S, t, 'SA8', 3)) { const a = sg(t, at(S, 'SA8', 3), at(S, 'SA8', 4) + 0.6); c.save(); c.globalAlpha = a; for (const s of [-1, 1]) { E(c, 150 + s * 22, 98, 6, 9, '#e8c8a4'); E(c, 150 + s * 22, 98, 3, 5, '#c8a484'); glow(c, 150 + s * 22, 98, 20, 20, '#f8e070', 0.25); } c.restore(); }
-      if (aft(S, t, 'SA8', 4)) plate(c, 40, 48, '耳が、二つあるばかり', '#c8dcf8');
+      if (aft(S, t, 'SA8', 4)) plate(c, 40, 48, '耳が、ふたつあるばかり', '#c8dcf8');
       return { z: 1.04 + 0.06 * pk(S, t, 'SA8'), fx: 160, fy: 110 };
     }
     if (b === 'SA9') { if (aft(S, t, 'SA9', 2)) { R(c, 0, 0, W, H, '#020408'); for (const s of [-1, 1]) { E(c, 150 + s * 22, 98, 6, 9, '#e8c8a4'); E(c, 150 + s * 22, 98, 3, 5, '#c8a484'); } const k = sg(t, at(S, 'SA9', 2), at(S, 'SA9', 4) + 0.8); ironHand(c, lerp(300, 196, k), 92, k); return { z: 1.06 + 0.08 * k, fx: 160, fy: 100 }; } BCG(c, t); return { z: 1.03, fx: 160, fy: 100 }; }
@@ -249,7 +249,7 @@ const GO = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L33', 'L34', 'JU6', 'L35', 'JU7', 'JU8']);
     if (b === 'L33') { if (aft(S, t, 'L33', 5)) { bloodFloor(c, t, sg(t, at(S, 'L33', 6), at(S, 'L33', 7) + 0.3)); chochin(c, 150, 30, t, 0); if (aft(S, t, 'L33', 7)) plate(c, 40, 48, '血', '#f8a8a8'); return { z: 1.06 + 0.06 * sg(t, at(S, 'L33', 5), S.dur), fx: 160, fy: 120 }; } temple(c, t, { night: true }); VG(c, 0, 0, W, 30, ['#3c4460', '#5c5c7c']); const k = sg(t, at(S, 'L33', 1), at(S, 'L33', 3)); robe(c, JUSHOKU, lerp(300, 170, k), 150, { f: walk(t) }); chochin(c, lerp(300, 170, k) + 10, 104, t, 0); plate(c, 40, 48, '日の出前', '#f8e8b0'); return { z: 1.03, fx: 180, fy: 110 }; }
-    if (b === 'L34') { engawa(c, t, { dark: 0.3 }); glow(c, 150, 150, 80, 50, '#f8c060', 0.2); robe(c, HOICHI_N, 150, 148, { pose: 'sit', blink: 2 }); E(c, 172, 152, 12, 3, '#4c0c0c'); robe(c, JUSHOKU, 230, 150, { arm: 'reach', flip: true, expr: 'shock' }); chochin(c, 244, 94, t, 0); plate(c, 40, 48, '座禅の姿のまま', '#f8e8b0'); return { z: 1.06, fx: 170, fy: 140 }; }
+    if (b === 'L34') { engawa(c, t, { dark: 0.3 }); glow(c, 150, 150, 80, 50, '#f8c060', 0.2); robe(c, HOICHI_N, 150, 148, { pose: 'sit', blink: 2 }); E(c, 172, 152, 12, 3, '#2a120c'); robe(c, JUSHOKU, 230, 150, { arm: 'reach', flip: true, expr: 'shock' }); chochin(c, 244, 94, t, 0); plate(c, 40, 48, '座禅の姿のまま', '#f8e8b0'); return { z: 1.06, fx: 170, fy: 140 }; }
     if (b === 'L35') { room(c, t, { lamp: true }); robe(c, HOICHI_N, 130, 140, { pose: 'sit', blink: 2, expr: 'cry' }); robe(c, JUSHOKU, 190, 140, { pose: 'kneel', flip: true, expr: 'sad' }); plate(c, 40, 48, '涙ながらに', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'L35'), fx: 160, fy: 120 }; }
     if (b === 'JU7' && aft(S, t, 'JU7', 2) && !aft(S, t, 'JU7', 7)) { R(c, 0, 0, W, H, '#140c08'); sutraAt(c, t, 160, 196, 1.2, { ears: 'bare' }); plate(c, 40, 48, aft(S, t, 'JU7', 5) ? '耳は、寺男に任せた' : '耳だけが、残っていた', '#f8e8b0'); return { z: 1.05 + 0.04 * sg(t, at(S, 'JU7', 2), at(S, 'JU7', 7)), fx: 160, fy: 100 }; }
     JC(c, t); return { z: 1.03, fx: 160, fy: 100 };

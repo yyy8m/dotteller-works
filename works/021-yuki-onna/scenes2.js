@@ -30,7 +30,7 @@ const YA = {
   draw(c, t, S) {
     const b = beat(S, t, ['L1', 'L2', 'L3']);
     if (b === 'L1') { winter(c, t, { forest: true, snow: 0.2 }); robe(c, MOSAKU, 130, 146, { arm: aft(S, t, 'L1', 4) ? 'staff' : null }); robe(c, MINO, 190, 146, { arm: 'up', f: Math.floor(t * 2) % 2 }); const sw = fr(t * 0.9); if (sw < 0.15) for (let i = 0; i < 4; i++) R(c, 208 + i * 3, 104 + i * 2, 2, 2, '#c8a878'); plate(c, 40, 48, aft(S, t, 'L1', 5) ? '巳之吉　十八歳' : aft(S, t, 'L1', 4) ? '年寄りの茂作' : '武蔵の国', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'L1'), fx: 160, fy: 110 }; }
-    if (b === 'L2') { river(c, t, {}); boat(c, 140, 104, t); robe(c, WATA, 120, 100, { arm: 'staff', s: 0.8 }); robe(c, MOSAKU, 150, 100, { s: 0.8 }); robe(c, MINO, 168, 100, { s: 0.8 }); plate(c, 40, 48, aft(S, t, 'L2', 5) ? '大きな河と、渡し船' : '村から二里の森', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'L2'), fx: 150, fy: 100 }; }
+    if (b === 'L2') { river(c, t, {}); boat(c, 140, 104, t); robe(c, WATA, 120, 100, { arm: 'staff', s: 0.8 }); robe(c, MOSAKU, 150, 100, { s: 0.8 }); robe(c, MINO, 168, 100, { s: 0.8 }); plate(c, 40, 48, aft(S, t, 'L2', 5) ? '大きな河と、渡し船' : '毎日かよう、遠い森', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'L2'), fx: 150, fy: 100 }; }
     river(c, t, { flood: aft(S, t, 'L3', 3) }); const k = aft(S, t, 'L3', 3) ? sg(t, at(S, 'L3', 3), at(S, 'L3', 5)) : 0; c.save(); c.translate(k * 160, k * 10); c.rotate(k * 0.2); R(c, 40, 88, 220, 4, '#6c4c2c'); for (let i = 0; i < 7; i++) R(c, 50 + i * 32, 92, 3, 14, '#5c3c24'); c.restore();
     plate(c, 40, 48, k > 0 ? '洪水で、流される' : '何度も、橋を架けた', '#f8e8b0'); return { z: 1.03 + 0.03 * pk(S, t, 'L3'), fx: 160, fy: 100 };
   }
@@ -89,7 +89,7 @@ const YE = withCuts({
     if (b === 'L10') { if (!aft(S, t, 'L10', 6)) { hut(c, t, { open: 1, snow: 1 }); lying(c, 100, 128, MOSAKU, { ice: true }); lying(c, 220, 128, MINO); const k = sg(t, at(S, 'L10', 1), at(S, 'L10', 2) + 0.8); c.save(); c.globalAlpha = 1 - k; robe(c, YUKI, lerp(150, 224, k), 132, { f: walk(t) }); c.restore(); return { z: 1.04, fx: 170, fy: 120 }; } winter(c, t, { night: true, snow: 1 }); R(c, 0, 0, 40, H, '#1c1814'); R(c, 280, 0, 40, H, '#1c1814'); plate(c, 40, 48, '姿は、どこにもない', '#e8f0ff'); return { z: 1.04 + 0.05 * pk(S, t, 'L10'), fx: 160, fy: 110 }; }
     if (b === 'L11') { hut(c, t, { open: 0 }); for (let i = 0; i < 3; i++) L(c, 186 + i * 6, 130, 206 + i * 12, 46, '#6c4c2c', 3); lying(c, 100, 128, MOSAKU, { ice: true }); robe(c, MINO, 176, 132, { arm: 'reach' }); plate(c, 40, 48, aft(S, t, 'L11', 5) ? '夢だったのか' : '戸を、押さえる', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'L11'), fx: 160, fy: 120 }; }
     hut(c, t, {}); dim(c, 0.3); lying(c, 100, 128, MOSAKU, { ice: aft(S, t, 'L12', 5) }); kneel(c, MINO, 136, 132, { arm: 'reach' });
-    if (aft(S, t, 'L12', 5)) { glow(c, 74, 126, 26, 16, '#c8dcf8', 0.4); plate(c, 40, 48, '氷', '#c8dcf8'); }
+    if (aft(S, t, 'L12', 5)) { glow(c, 74, 126, 26, 16, '#c8dcf8', 0.4); plate(c, 40, 48, '茂作の顔は、氷', '#c8dcf8'); }
     return { z: 1.06 + 0.1 * pk(S, t, 'L12'), fx: 100, fy: 130 };
   }
 }, [['MI1', MCW]]);
@@ -170,12 +170,12 @@ const YK = withCuts({
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const k = sg(t, at(S, 'L24', 1), at(S, 'L24', 4)); farmhouse(c, t, { night: true, lamp: 196, kids: true });
-    sit(c, MINO, 150, 132, { expr: aft(S, t, 'L24', 4) ? 'shock' : 'normal' }); robe(c, OYUKI, lerp(220, 176, k), 132, { pose: aft(S, t, 'L24', 4) ? 'bow' : k > 0.3 ? 'stand' : 'kneel', flip: true }); if (k > 0) { L(c, 236, 132 - 6 * (1 - k), 246, 134, '#c8c0b0'); }
+    sit(c, MINO, 150, 132, { expr: aft(S, t, 'L24', 4) ? 'shock' : 'normal' }); { const ox = lerp(220, 172, k), lean = aft(S, t, 'L24', 4) ? -0.28 * sg(t, at(S, 'L24', 4), at(S, 'L24', 4) + 0.6) : 0; c.save(); c.translate(ox, 132); c.rotate(lean); c.translate(-ox, -132); robe(c, OYUKI, ox, 132, { pose: aft(S, t, 'L24', 4) ? 'bow' : k > 0.3 ? 'stand' : 'kneel', flip: true }); c.restore(); } if (k > 0) { L(c, 236, 132 - 6 * (1 - k), 246, 134, '#c8c0b0'); }
     if (aft(S, t, 'L24', 5)) { dim(c, 0.3 * sg(t, at(S, 'L24', 5), S.dur)); glow(c, 176, 110, 40, 50, '#e8f0ff', 0.3); }
     return { z: 1.05 + 0.1 * k, fx: 170, fy: 120, ...shake(t, aft(S, t, 'L24', 6) ? 0.5 : 0) };
   }
-}, [['OY3', (c, t, S) => { turnFace(c, t, sg(t, at(S, 'OY3', 1), at(S, 'OY3', 4)), 'yukionna'); if (aft(S, t, 'OY3', 4)) plate(c, 40, 48, 'それは、雪でした', '#e8f0ff'); const s = shake(t, aft(S, t, 'OY3', 8) ? 0.6 : 0.2); return { z: 1.03 + 0.04 * pk(S, t, 'OY3'), fx: 160 + s.x, fy: 100 + s.y }; }],
-    ['OY4', (c, t, S) => { YC(c, t); if (aft(S, t, 'OY4', 1)) plate(c, 40, 48, '子どもたちを、大事に', '#e8f0ff'); return { z: 1.03, fx: 160, fy: 100 }; }]]);
+}, [['OY3', (c, t, S) => { turnFace(c, t, sg(t, at(S, 'OY3', 1), at(S, 'OY3', 4)), 'yukionna'); if (aft(S, t, 'OY3', 4)) plate(c, 40, 30, 'それは、私でした', '#e8f0ff'); const s = shake(t, aft(S, t, 'OY3', 8) ? 0.6 : 0.2); return { z: 1.03 + 0.04 * pk(S, t, 'OY3'), fx: 160 + s.x, fy: 100 + s.y }; }],
+    ['OY4', (c, t, S) => { YC(c, t); if (aft(S, t, 'OY4', 1)) plate(c, 40, 30, '子どもたちを、大事に', '#e8f0ff'); return { z: 1.03, fx: 160, fy: 100 }; }]]);
 
 /* ---- YL: the mist — her voice thins like the wind; a shining white mist rises to the ridge beam and shivers out through the smoke-hole; never seen again ---- */
 const YL = {
@@ -185,7 +185,7 @@ const YL = {
     const b = beat(S, t, ['L25', 'L26']);
     farmhouse(c, t, { night: true, lamp: 196, kids: true, smoke: true }); sit(c, MINO, 150, 132, { expr: b === 'L26' ? 'sad' : 'shock' });
     if (b === 'L25') { const a = 1 - sg(t, at(S, 'L25', 1), at(S, 'L25', 4)); if (a > 0) { c.save(); c.globalAlpha = a; robe(c, YUKI, 190, 132, {}); c.restore(); } const m = sg(t, at(S, 'L25', 4), at(S, 'L25', 8)); if (m > 0) { const y = lerp(100, 4, m), x = lerp(190, 160, m); mist(c, x, y, t, Math.min(1, m * 3) * (1 - sg(t, at(S, 'L25', 8), S.dur)), 26 - m * 12); } plate(c, 40, 48, aft(S, t, 'L25', 7) ? '煙出しの穴から' : aft(S, t, 'L25', 4) ? '輝く白い霞' : '風の叫びのように', '#e8f0ff'); return { z: 1.04 + 0.06 * m, fx: 170, fy: lerp(120, 70, m) }; }
-    snowfall(c, t, 20, 9, 10, 10, '#f4f8ff'); plate(c, 40, 48, 'もう、二度と', '#e8f0ff'); return { z: 1.06 + 0.04 * pk(S, t, 'L26'), fx: 150, fy: 110 };
+    snowfall(c, t, 20, 9, 10, 10, '#f4f8ff'); plate(c, 40, 48, 'もう、もどらない', '#e8f0ff'); return { z: 1.06 + 0.04 * pk(S, t, 'L26'), fx: 150, fy: 110 };
   }
 };
 
@@ -195,7 +195,7 @@ const YM = {
   init(S) { S.dur = lastSe(S) + 2.0; },
   draw(c, t, S) {
     winter(c, t, { village: true, snow: 0.35 }); robe(c, MINO, 150, 146, {}); for (let i = 0; i < 10; i++) robe(c, KID(i), 70 + i * 20 + (i > 3 ? 30 : 0), 150 + (i % 2) * 3, { s: 0.6, f: Math.floor(t * 2 + i) % 4 });
-    if (aft(S, t, 'L27', 8)) plate(c, 40, 48, '次回　鼻（芥川龍之介）', '#f8e8b0'); else if (aft(S, t, 'L27', 3)) plate(c, 40, 48, '子どもたちを、大事に', '#e8f0ff');
+    if (aft(S, t, 'L27', 8)) plate(c, 40, 48, '次回　鼻（芥川龍之介）', '#f8e8b0'); else if (aft(S, t, 'L27', 3)) plate(c, 40, 48, '残していった、ひとこと', '#e8f0ff');
     return { z: 1.03 + 0.03 * pk(S, t, 'L27'), fx: 160, fy: 110 };
   }
 };

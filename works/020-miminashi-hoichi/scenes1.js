@@ -136,7 +136,7 @@ function brush(c, x, y, t) { const w = Math.sin(t * 6) * 2; L(c, x, y, x + 14 + 
 // the armored hand (only its dark shape), reaching from the right
 function ironHand(c, x, y, k = 1) { c.save(); c.globalAlpha = k; L(c, W + 10, y + 30, x + 12, y + 4, '#141820', 10); L(c, W + 10, y + 30, x + 12, y + 4, '#2c3448', 6); E(c, x + 6, y, 9, 7, '#1c2030'); for (let i = 0; i < 4; i++) L(c, x + 2, y - 4 + i * 3, x - 8, y - 6 + i * 4, '#2c3448', 3); c.restore(); }
 // the floorboards with a dark smear (the morning: blood, never a wound)
-function bloodFloor(c, t, k = 1) { R(c, 0, 0, W, H, '#140e0a'); for (let i = 0; i < 12; i++) R(c, 0, 60 + i * 12, W, 1, '#24180e'); glow(c, 150, 120, 90, 60, '#f8c060', 0.35); c.save(); c.globalAlpha = k; E(c, 168, 132, 22, 6, '#4c0c0c'); E(c, 160, 130, 12, 4, '#6c1010'); E(c, 186, 136, 5, 2, '#4c0c0c'); c.restore(); }
+function bloodFloor(c, t, k = 1) { R(c, 0, 0, W, H, '#140e0a'); for (let i = 0; i < 12; i++) R(c, 0, 60 + i * 12, W, 1, '#24180e'); glow(c, 150, 120, 90, 60, '#f8c060', 0.35); c.save(); c.globalAlpha = k; E(c, 168, 132, 22, 6, '#24100c'); E(c, 160, 130, 12, 4, '#2e120e'); E(c, 186, 136, 5, 2, '#24100c'); c.restore(); }
 
 /* ---- portraits (48x48) ---- */
 // one face builder (from the Heian works); adds: hair 'kabuto' (a dark helmet shading the eyes), o.ghost (pale blue), o.closed (always-closed eyes: the blind player)
@@ -178,7 +178,7 @@ function heianFace(key, o = {}) {
       PF(c, [18, 3, 12, -4, 15, 3], '#c8a048'); PF(c, [30, 3, 36, -4, 33, 3], '#c8a048'); R(c, 22, 2, 4, 3, '#c8a048');
       for (const x0 of [16, 27]) { R(c, x0 + 1, ey, 3, 1, '#a8c8f8'); }
     }
-    if (o.sutra) { c.save(); c.beginPath(); c.ellipse(23.5, 21.5, fw - 0.5, 13.5, 0, 0, TAU); c.rect(19, 31, 10, 7); c.clip(); for (let r = 0; r < 9; r++) for (let k = 0; k < 7; k++) { const xx = 13 + k * 3.4 + (r % 2) * 1.5, yy = 9 + r * 3.2; if (Math.abs(yy - (by + 4)) < 1.5 && (Math.abs(xx - 18.5) < 3 || Math.abs(xx - 29.5) < 3)) continue; R(c, Math.round(xx), Math.round(yy), 2, 1, '#1c1418'); } c.restore(); c.save(); c.beginPath(); c.rect(2, 37, 44, 11); c.clip(); for (let r = 0; r < 3; r++) for (let k = 0; k < 12; k++) R(c, 4 + k * 3.5 + (r % 2), 39 + r * 3, 2, 1, '#1c1418'); c.restore(); E(c, 11.5, 22, 2, 3, '#f4dcbc'); E(c, 36.5, 22, 2, 3, '#f4dcbc'); }
+    if (o.sutra) { c.save(); c.beginPath(); c.ellipse(23.5, 21.5, fw - 0.5, 13.5, 0, 0, TAU); c.rect(19, 31, 10, 7); c.clip(); for (let r = 0; r < 9; r++) for (let k = 0; k < 7; k++) { const xx = 13 + k * 3.4 + (r % 2) * 1.5, yy = 9 + r * 3.2; if (Math.abs(yy - (by + 4)) < 3.0 && (Math.abs(xx - 18.5) < 4.5 || Math.abs(xx - 29.5) < 4.5)) continue; if (Math.abs(yy - 30) < 2.4 && Math.abs(xx - 24) < 5.5) continue; R(c, Math.round(xx), Math.round(yy), 2, 1, '#1c1418'); } c.restore(); c.save(); c.beginPath(); c.rect(2, 37, 44, 11); c.clip(); for (let r = 0; r < 3; r++) for (let k = 0; k < 12; k++) R(c, 4 + k * 3.5 + (r % 2), 39 + r * 3, 2, 1, '#1c1418'); c.restore(); for (const x0 of [16, 27]) { if (o.closed) { R(c, x0 - 1, ey - 1, 7, 3, '#e8c8a4'); R(c, x0, ey, 5, 1, '#1c1418'); R(c, x0 + 1, ey + 1, 3, 1, '#1c1418'); } else R(c, x0, ey + 1, 5, 2, '#1c1418'); } R(c, 21, 30, 6, 2, o.lip || '#8c5c4c'); E(c, 11.5, 22, 2, 3, '#f4dcbc'); E(c, 36.5, 22, 2, 3, '#f4dcbc'); }
     if (o.ghost) { c.globalCompositeOperation = 'source-atop'; c.globalAlpha = 0.3; R(c, 0, 0, 48, 48, '#5c8cd8'); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
   });
 }
