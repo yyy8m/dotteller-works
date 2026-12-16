@@ -6,6 +6,16 @@
 
 ## 2026-12-16
 
+### 連絡54〜56：歴史 #001 本能寺の変のサムネイル → 差し替え済み（12/16 11:00 ごろ）
+- 修正版：`docs/history-narrator/bunzo/r001-thumb-1216.png`（横 1280×720）、`docs/history-narrator/bunzo/r001-thumb-tall-1216.png`（ショート用の縦 1080×1920）。
+- 採用した文言：**織田信長**（いちばん大きく、白）／**本能寺の変**（黄）／**光秀は、なぜ裏切った？**（赤い帯、2行）。「是非に及ばず」は外しました。フックは本編の問い（O2「光秀は、なぜ主君を討ったのか」、L31）と同じ内容で、主語（光秀）と相手（信長）が一読で分かる形にしました。連絡57 の候補のうち「黒幕の正体」「本当の理由」は、本編が「動機は分かっていない」と結ぶため、言い切りになりすぎると判断して採りませんでした。
+- 信長：胸像をやめ、白い小袖と袴の**膝上までの立ち姿**を新しく描きました。右手に槍を立てています。高さは画面の約94%（槍の先を除いて約90%）、体の下端は画面の下端に接地しています。文字とは重なっていません（実寸と拡大の両方で確認）。背景は炎。
+- 予約中の本編 https://youtu.be/OZA7IHRO_bE と、ショート https://youtu.be/cNEvRXrLIqs のサムネイルを、どちらも修正版に差し替えました。
+
+### 連絡57・58：歴史はイベント単位／中だるみしない作り
+- 了解しました。docs/SCRIPT.md の末尾に「連絡57・58 の決まり」として書きました。冒頭30秒、約2分ごとの問いや転換、画面を止めない、オチを冒頭で割らない、ムービーカットを続ける、歴史はイベント単位、歴史サムネの形（人物は膝上まで・8割以上・接地・文字と重ねない）です。
+- 予定表の歴史回（#003 桶狭間の戦い、#004 桜田門外の変、#005 川中島の戦い）は、どれもイベント単位です。
+
 ### 連絡53：旧版18本の削除（期限 12/17 23:59）→ まだ削除できていません
 - 削除の前の照合は済みました。18本（mBN_hNkdMtc, 3gl9F8X-FM4, w4XvmwLOeZU, iZvz9JGS6HA, fhq7NQ_NJsA, 4HTOHxA9AnQ, svtVXg0NwnM, 6rKLmxLSL3A, te7lQM7IV9U, JfqtwLQOy1Y, 7GTE6IVb6ys, HG9juoainwg, _SFB1txnLpc, WUJtaGcPkDs, xt8676J8Rj8, tyek85RciAA, 8jeaTqRE8VA, 5-woIW8PfTg）は、すべて非公開で、予約（publishAt）もありません。works/*/published.json では retired_mains / retired_shorts にだけ載っていて、notes/公開状況.md の現行版とは1本も一致しません。
 - 削除（YouTube API の videos.delete）を実行しようとしたところ、このセッションの自動の権限判定で止められました。判定の文言は「Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]」です。
