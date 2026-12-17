@@ -1,23 +1,29 @@
 /* 連絡54〜57（2026-12-16）: 信長を膝上まで・画面の高さの8割以上・下端に接地。文言は「本能寺の変＋織田信長＋強烈フック」、「是非に及ばず」は使わない */
-function nobuKnee() { return SPR('nobuKnee', 58, 86, c => {
-  const ol = '#140c0c', wh = '#ece8dc', wh2 = '#cfcabd', hk = '#bcb6a8', hk2 = '#9c968a';
+// 連絡62（2026-12-17）: 手・腕・体の比率を自然に。頭を少し小さく（0.8倍）、肩幅と袖を広く、手を大きく
+function nobuKnee() { return SPR('nobuKnee2', 64, 96, c => {
+  const ol = '#140c0c', wh = '#ece8dc', wh2 = '#cfcabd', hk = '#bcb6a8', hk2 = '#9c968a', sk = '#f0c8a0';
   // spear (held upright in the right hand)
-  R(c, 50, 10, 3, 76, ol); R(c, 51, 10, 1, 76, '#6c4828'); PF(c, [51.5, 0, 54, 6, 53, 11, 50, 11, 49, 6], ol); PF(c, [51.5, 1, 53, 6, 52.4, 10, 50.6, 10, 50, 6], '#e0e4ec'); R(c, 49, 11, 5, 2, '#3c2c1c');
-  // body: kosode, sash, hakama to the knees
-  PF(c, [5, 44, 51, 44, 55, 66, 1, 66], ol); PF(c, [6, 45, 50, 45, 54, 65, 2, 65], wh); PF(c, [36, 45, 50, 45, 54, 65, 40, 65], wh2);
-  PL(c, [22, 44, 29, 58, 36, 44], '#b83c2c', 2); PL(c, [21, 44, 29, 60, 37, 44], '#8c8478', 1);
-  R(c, 1, 64, 54, 5, ol); R(c, 2, 65, 52, 3, '#3c3c48');
-  PF(c, [2, 68, 54, 68, 55, 86, 1, 86], ol); PF(c, [3, 69, 53, 69, 54, 86, 2, 86], hk); PF(c, [36, 69, 53, 69, 54, 86, 38, 86], hk2);
-  for (const x of [12, 20, 36, 44]) L(c, x, 70, x + (x < 28 ? -1 : 1), 86, hk2, 1); L(c, 28, 74, 28, 86, ol, 1);
-  // arms: left hangs, right grips the spear
-  PF(c, [5, 46, 0, 62, 4, 66, 10, 50], ol); PF(c, [6, 47, 1, 62, 4, 64, 9, 50], wh2); E(c, 3, 66, 3, 2.5, ol); E(c, 3, 66, 2, 1.8, '#f0c8a0');
-  PF(c, [50, 45, 56, 52, 54, 58, 46, 52], ol); PF(c, [50, 46, 55, 52, 53, 57, 47, 52], wh2); E(c, 51.5, 56, 3, 3, ol); E(c, 51.5, 56, 2.2, 2.2, '#f0c8a0');
-  // the head (portrait sprite, its own shoulders hidden under the kosode)
-  c.save(); c.beginPath(); c.rect(0, 0, 58, 47); c.clip(); c.drawImage(nobuFace({ grim: true, fire: true }), 4, 0); c.restore();
+  R(c, 55, 12, 3, 84, ol); R(c, 56, 12, 1, 84, '#6c4828'); PF(c, [56.5, 0, 59, 7, 58, 13, 55, 13, 54, 7], ol); PF(c, [56.5, 1, 58, 7, 57.4, 12, 55.6, 12, 55, 7], '#e0e4ec'); R(c, 54, 13, 5, 2, '#3c2c1c');
+  // hakama to the knees
+  PF(c, [7, 62, 57, 62, 59, 96, 5, 96], ol); PF(c, [8, 63, 56, 63, 58, 96, 6, 96], hk); PF(c, [38, 63, 56, 63, 58, 96, 41, 96], hk2);
+  for (const x of [15, 23, 41, 49]) L(c, x, 64, x + (x < 32 ? -1 : 1), 96, hk2, 1); L(c, 32, 68, 32, 96, ol, 1);
+  // kosode: broad shoulders, sloping a little to the sash
+  PF(c, [12, 35, 52, 35, 56, 62, 8, 62], ol); PF(c, [13, 36, 51, 36, 55, 61, 9, 61], wh); PF(c, [38, 36, 51, 36, 55, 61, 42, 61], wh2);
+  PL(c, [25, 35, 32, 49, 39, 35], '#b83c2c', 2); PL(c, [24, 35, 32, 51, 40, 35], '#8c8478', 1);
+  R(c, 8, 58, 48, 5, ol); R(c, 9, 59, 46, 3, '#3c3c48');
+  // left arm: a wide hanging sleeve, the hand resting at the hakama
+  PF(c, [13, 36, 4, 50, 2, 66, 14, 68, 18, 48], ol); PF(c, [13, 38, 5, 51, 3, 65, 13, 66, 17, 48], wh2); L(c, 9, 52, 7, 64, hk2, 1);
+  E(c, 9, 70, 4.6, 4.2, ol); E(c, 9, 70, 3.6, 3.2, sk); L(c, 7, 72, 11, 72, '#d0a480', 1);
+  // right arm: sleeve out to the spear, the fist closed around the shaft
+  PF(c, [51, 36, 61, 46, 62, 56, 52, 58, 46, 46], ol); PF(c, [51, 38, 60, 47, 60.5, 55, 52.5, 56.5, 47.5, 46], wh2);
+  R(c, 52, 52, 9, 10, ol); R(c, 53, 53, 7, 8, sk); L(c, 53, 56, 59, 56, '#d0a480', 1); L(c, 53, 59, 59, 59, '#d0a480', 1); R(c, 55, 52, 3, 1, '#6c4828');
+  // the head (portrait sprite at 0.8x, its own shoulders hidden under the kosode)
+  const fc = nobuFace({ grim: true, fire: true }), k = 0.8, dw = fc.width * k, dh = fc.height * k;
+  c.save(); c.beginPath(); c.rect(0, 0, 64, 37); c.clip(); c.imageSmoothingEnabled = false; c.drawImage(fc, 32 - dw / 2 + 0.5, 0, dw, dh); c.restore();
 }); }
 function nobuFire(c, w, h, base, n, t) { for (let i = 0; i < n; i++) { const x = hash(i * 3) * w, fh = 10 + hash(i * 5) * 34; c.save(); c.globalAlpha = 0.5; PF(c, [x - 8, base, x, base - fh, x + 8, base], i % 2 ? '#f86818' : '#c83010'); c.restore(); } }
 function THUMB(c, t) {
-  const f = nobuKnee(), s = 2.08, fw = f.width * s, fh = f.height * s, fx = 254, fy = TH - fh / 2;
+  const f = nobuKnee(), s = 1.86, fw = f.width * s, fh = f.height * s, fx = 254, fy = TH - fh / 2;
   window.__thumbOpt = { face: nobuFace({ grim: true, fire: true }), rim: '#f86830', rimA: 0.5, title: ['織田信長', '本能寺の変'], hook: '光秀は、なぜ裏切った？', bg: ['#0c0402', '#5c1808'] };
   let g = c.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, '#0c0402'); g.addColorStop(1, '#5c1808'); c.fillStyle = g; c.fillRect(0, 0, TW, TH);
   nobuFire(c, TW, TH, TH, 22, t);
@@ -31,7 +37,7 @@ function THUMB(c, t) {
 }
 function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the knee-up figure standing on the bottom edge
   window.__thumbOpt = null; drawThumb(t);
-  const [tc, c] = mk(TTW, TTH), f = nobuKnee(), s = 1.75, fh = f.height * s;
+  const [tc, c] = mk(TTW, TTH), f = nobuKnee(), s = 1.48, fh = f.height * s;
   let g = c.createLinearGradient(0, 0, 0, TTH); g.addColorStop(0, '#0c0402'); g.addColorStop(1, '#5c1808'); c.fillStyle = g; c.fillRect(0, 0, TTW, TTH);
   nobuFire(c, TTW, TTH, TTH, 14, t);
   g = c.createRadialGradient(90, 230, 20, 90, 230, 110); g.addColorStop(0, '#f86830'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.5; c.fillStyle = g; c.fillRect(0, 0, TTW, TTH); c.restore();
