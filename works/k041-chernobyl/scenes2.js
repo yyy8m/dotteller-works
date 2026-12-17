@@ -1,6 +1,6 @@
 /* ================= 記録 #041 チェルノブイリ原子力発電所事故: scenes =================
-const EVW = ev0 => (t, ...a) => { if (t < 1e8) ev0(t, ...a); };
    No injured or dead people are shown: the explosion is the building and a diagram; the sick are patients under sheets in a ward. */
+const EVW = ev0 => (t, ...a) => { if (t < 1e8) ev0(t, ...a); };
 const CU = (c, t, k, o = {}) => closeUp(c, t, FACE[k]({ blink: blinkOf(t, 3 + k.length) }), Object.assign({ bg: k === 'akimov' ? BG_CTRL : BG_DARK, spk: k }, o));
 const PWR = [[0, 60], [8, 60], [16, 30], [40, 30], [60, 30], [62, 4], [66, 3], [70, 8], [80, 14], [84, 18], [86, 30], [88, 60], [89, 95], [90, 99]];
 
