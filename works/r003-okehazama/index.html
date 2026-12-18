@@ -1683,17 +1683,17 @@ function letter(c, x, y, lines, o = {}) { const w = 20 * lines.length + 20, h = 
 
 /* ---- 桶狭間: the map of the Owari–Mikawa border ---- */
 const ODA = '#2c5ca8', IMA = '#a8402c';
-const OW = { 清洲: [62, 46], 熱田: [94, 88], 笠寺: [108, 100], 鳴海: [138, 92], 善照寺: [150, 78], 中嶋: [158, 100], 丸根: [176, 124], 鷲津: [156, 128], 大高: [132, 142], 桶狭間山: [204, 112], 沓掛: [232, 76], 岡崎: [286, 116] };
+const OW = { 清洲: [62, 46], 熱田: [94, 88], 笠寺: [108, 100], 鳴海: [138, 92], 善照寺: [150, 78], 中嶋: [158, 100], 丸根: [176, 124], 鷲津: [156, 128], 大高: [130, 132], 桶狭間山: [204, 112], 沓掛: [232, 76], 岡崎: [286, 116] };
 const OW_LEFT = ['丹下', '鳴海', '大高', '鷲津', '笠寺'];
 const FORTS = ['丹下', '善照寺', '中嶋', '丸根', '鷲津'];
 const TANGE = [132, 74];
 // o.hl: names to label; o.cols: {name: colour}; o.forts: 0..1 (the five Oda forts appear); o.lost: names of the four lost castles (red); o.arrows: [[pts, k, col]]; o.smoke: names; o.night; o.rain; o.units: [[x, y, col, a]]
 function owariMap(c, t, o = {}) {
   bgF(c, '#2c2418'); R(c, 8, 30, 304, 120, '#d8c8a0'); R(c, 8, 30, 304, 3, '#b8a880');
-  PF(c, [8, 96, 40, 92, 70, 100, 92, 112, 116, 120, 128, 150, 8, 150], '#7ca0b8'); for (let i = 0; i < 6; i++) R(c, 16 + ((i * 29 + t * 5) % 90), 112 + i * 6, 14, 1, '#9cc0d4'); tag(c, 24, 128, '伊勢湾', '#1c3c5c', '#7ca0b8');
+  PF(c, [8, 96, 40, 92, 70, 100, 92, 112, 116, 120, 128, 150, 8, 150], '#7ca0b8'); for (let i = 0; i < 6; i++) R(c, 16 + ((i * 29 + t * 5) % 90), 112 + i * 6, 14, 1, '#9cc0d4'); if (!o.bare) tag(c, 24, 124, '伊勢湾', '#1c3c5c', '#7ca0b8');
   for (const [x, y] of [[186, 120], [214, 104], [196, 92], [250, 100], [262, 130], [222, 132]]) { PF(c, [x - 12, y + 6, x, y - 8, x + 12, y + 6], '#b8a87c'); PF(c, [x, y - 8, x + 12, y + 6, x + 4, y + 6], '#a8986c'); }
   PL(c, [62, 46, 94, 88, 138, 92, 186, 96, 232, 76, 304, 88], '#a8845c', 2); // the road east
-  tag(c, 258, 92, '駿府へ→', '#2c2018', '#d8c8a0'); tag(c, 12, 74, '尾張', '#5c3c1c', '#d8c8a0'); tag(c, 262, 136, '三河', '#5c3c1c', '#d8c8a0');
+  if (!o.bare) { tag(c, 262, 94, '駿府へ→', '#2c2018', '#d8c8a0'); tag(c, 18, 56, '尾張', '#5c3c1c', '#d8c8a0'); tag(c, 276, 118, '三河', '#5c3c1c', '#d8c8a0'); }
   if (o.forts) { const k = o.forts; [TANGE, OW.善照寺, OW.中嶋, OW.丸根, OW.鷲津].forEach(([x, y], i) => { const e = eOut(sg(k, i * 0.15, i * 0.15 + 0.3)); if (e <= 0) return; R(c, x - 4 * e, y - 4 * e, 8 * e, 8 * e, '#1c1c14'); R(c, x - 3 * e, y - 3 * e, 6 * e, 6 * e, (o.fallen || []).includes(FORTS[i]) ? IMA : ODA); }); if (o.cut) { c.save(); c.globalAlpha = 0.8; for (const [a, b] of [[OW.鳴海, OW.沓掛], [OW.大高, OW.鳴海]]) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; L(c, mx - 5, my - 5, mx + 5, my + 5, ODA, 2); L(c, mx + 5, my - 5, mx - 5, my + 5, ODA, 2); } c.restore(); } }
   for (const [x, y, col, a] of (o.units || [])) { c.save(); c.globalAlpha = a == null ? 1 : a; R(c, x - 7, y - 5, 14, 10, '#1c1c14'); R(c, x - 6, y - 4, 12, 8, col); for (let k = 0; k < 3; k++) R(c, x - 5 + k * 4, y - 9 - (k % 2), 1, 5, '#2c2018'); c.restore(); }
   for (const [pts, k, col] of (o.arrows || [])) arrowPath(c, pts, k, col || IMA);
@@ -1752,9 +1752,9 @@ const MoC = (c, t, o = {}) => closeUp(c, t, motoFace({ blink: blinkOf(t, 4), gri
 const KC = (c, t) => closeUp(c, t, karouFace({ blink: blinkOf(t, 6) }), { bg: ['#14100a', '#3c3424'], spk: 'karou' });
 const capR = (c, txt, y = 34, col = '#f8e8b0') => plate(c, 196, y, txt, col);
 // a time card at the top right: big time + a small note under it
-function yearFlash(c, t, t0, big, x, y, sub) { if (t < t0) return; const e = eOut(sg(t, t0, t0 + 0.35)); y = Math.max(y, 44); x = Math.min(x, 226); c.save(); c.globalAlpha = e; R(c, x, y, 86, sub ? 40 : 24, '#141008'); R(c, x + 2, y + 2, 82, sub ? 36 : 20, '#2c2418'); TX(c, big, x + 8, y + 4, '#f8e070', 16, null); if (sub) TX(c, sub, x + 8, y + 24, '#f4ecd8', 12, null); c.restore(); }
+function yearFlash(c, t, t0, big, x, y, sub) { if (t < t0) return; const e = eOut(sg(t, t0, t0 + 0.35)); y = Math.max(y, 44); x = Math.min(x, 226); c.save(); c.globalAlpha = e; R(c, x, y, 86, sub ? 46 : 24, '#141008'); R(c, x + 2, y + 2, 82, sub ? 42 : 20, '#2c2418'); TX(c, big, x + 8, y + 4, '#f8e070', 16, null); if (sub) TX(c, sub, x + 8, y + 24, '#f4ecd8', 12, null); c.restore(); }
 // a bar pair: Oda vs Imagawa troops
-function forceBars(c, t, a, b, o = {}) { bgF(c, '#1c140c'); R(c, 40, 52, 240, 96, '#2c2418'); L(c, 60, 136, 270, 136, '#a89870', 1); [['織田', a, ODA], ['今川', b, IMA]].forEach(([n, v, col], i) => { const x = 96 + i * 100, h = Math.max(2, v / 25000 * 64); R(c, x, 136 - h, 44, h, col); R(c, x, 136 - h, 44, 2, '#f4ecd8'); tag(c, x + 10, 138, n, '#f4ecd8', '#2c2018'); const s = (o.lbl || [])[i]; if (s) { const sp = textSpr(s, 12, '#f8e8b0'); R(c, x + 22 - sp.width / 2 - 2, 136 - h - 16, sp.width + 4, 14, '#000'); TX(c, s, x + 22 - sp.width / 2, 136 - h - 15, '#f8e8b0', 12, null); } }); }
+function forceBars(c, t, a, b, o = {}) { bgF(c, '#1c140c'); R(c, 40, 52, 240, 96, '#2c2418'); L(c, 60, 124, 270, 124, '#a89870', 1); [['織田', a, ODA], ['今川', b, IMA]].forEach(([n, v, col], i) => { const x = 96 + i * 100, h = Math.max(2, v / 25000 * 52); R(c, x, 124 - h, 44, h, col); R(c, x, 124 - h, 44, 2, '#f4ecd8'); tag(c, x + 10, 127, n, '#f4ecd8', '#2c2018'); const s = (o.lbl || [])[i]; if (s) { const sp = textSpr(s, 12, '#f8e8b0'); R(c, x + 22 - sp.width / 2 - 2, 124 - h - 16, sp.width + 4, 14, '#000'); TX(c, s, x + 22 - sp.width / 2, 124 - h - 15, '#f8e8b0', 12, null); } }); }
 const ARW = { suruga: [[304, 88], [262, 80], [232, 76]], kutsu: [[232, 76], [214, 96], [204, 112]], moto: [[232, 76], [190, 104], [150, 132]], kiyosu: [[62, 46], [94, 88]], zen: [[94, 88], [130, 86], [150, 78]], naka: [[150, 78], [158, 100]], front: [[158, 100], [180, 108], [196, 112]], around: [[150, 78], [178, 70], [212, 84], [214, 104]], kyo: [[204, 112], [120, 60], [20, 40]] };
 
 /* ---- OZ: the opening (連絡44 template): the result → the question → three promises ---- */
@@ -2033,8 +2033,8 @@ OP.ending = true;
 
 /* ---- short / TikTok ---- */
 const SS1 = { name: '桶狭間', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { honjin(c, t, { rain: true }); if (after(S, t, 'S1', 1)) stamp(c, t, at(S, 'S1', 1) - 0.1, 200, 56, '桶狭間の戦い', 112, '#c81818'); if (after(S, t, 'S1', 3)) plate(c, 40, 92, '今川義元、討たれる', '#f8c8a8'); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 160, fy: 100 }; } };
-const SST = { name: '兵の数', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { forceBars(c, t, 2500, 25000, { lbl: ['2千ほど', '2万5千'] }); plate(c, 60, 44, '討ったのは、織田信長', '#c8d8f8'); return { z: 1.04, fx: 160, fy: 96 }; } };
-const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 2.4; }, draw(c, t, S) { owariMap(c, t, { hl: ['桶狭間山'], arrows: [[ARW.around, 1, 'rgba(248,224,112,0.5)']], rain: true }); if (after(S, t, 'S2', 1)) stamp(c, t, at(S, 'S2', 1), 220, 56, '奇襲？', 80, '#8c5c1c'); if (after(S, t, 'S2', 2)) { bgF(c, '#1c140c'); letter(c, 120, 36, ['信長公記', '太田牛一'], { h: 108, paper: '#e8dcb8' }); for (let i = 0; i < 6; i++) TX(c, '？', i % 2 ? 12 + hash(i * 7) * 20 : 288 + hash(i * 7) * 16, 140 - fr(t * 0.12 + hash(i)) * 90, '#a89870', 16, null); plate(c, 180, 92, '別の姿？', '#f8c8a8'); } return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
+const SST = { name: '兵の数', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { forceBars(c, t, 2500, 25000, { lbl: ['2千ほど', '2万5千'] }); plate(c, 40, 44, '討ったのは、信長', '#c8d8f8'); return { z: 1.04, fx: 160, fy: 96 }; } };
+const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 2.4; }, draw(c, t, S) { owariMap(c, t, { hl: ['桶狭間山'], arrows: [[ARW.around, 1, 'rgba(248,224,112,0.5)']], bare: true }); if (after(S, t, 'S2', 1)) stamp(c, t, at(S, 'S2', 1), 220, 56, '奇襲？', 80, '#8c5c1c'); if (after(S, t, 'S2', 2)) { bgF(c, '#1c140c'); letter(c, 120, 36, ['信長公記', '太田牛一'], { h: 108, paper: '#e8dcb8' }); for (let i = 0; i < 6; i++) TX(c, '？', i % 2 ? 12 + hash(i * 7) * 20 : 288 + hash(i * 7) * 16, 140 - fr(t * 0.12 + hash(i)) * 90, '#a89870', 16, null); plate(c, 180, 92, '別の姿？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } return { z: 1.35, fx: 200, fy: 100 }; } };
 
 /* ================= 歴史 #003 桶狭間の戦い: movie cuts (engine/src/cine.js, Muse 連絡44) =================
    ① CA 0:00 the decisive moment shown first: Oda soldiers running through the rain under blue banners (no words)

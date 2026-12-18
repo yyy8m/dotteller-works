@@ -107,17 +107,17 @@ function letter(c, x, y, lines, o = {}) { const w = 20 * lines.length + 20, h = 
 
 /* ---- 桶狭間: the map of the Owari–Mikawa border ---- */
 const ODA = '#2c5ca8', IMA = '#a8402c';
-const OW = { 清洲: [62, 46], 熱田: [94, 88], 笠寺: [108, 100], 鳴海: [138, 92], 善照寺: [150, 78], 中嶋: [158, 100], 丸根: [176, 124], 鷲津: [156, 128], 大高: [132, 142], 桶狭間山: [204, 112], 沓掛: [232, 76], 岡崎: [286, 116] };
+const OW = { 清洲: [62, 46], 熱田: [94, 88], 笠寺: [108, 100], 鳴海: [138, 92], 善照寺: [150, 78], 中嶋: [158, 100], 丸根: [176, 124], 鷲津: [156, 128], 大高: [130, 132], 桶狭間山: [204, 112], 沓掛: [232, 76], 岡崎: [286, 116] };
 const OW_LEFT = ['丹下', '鳴海', '大高', '鷲津', '笠寺'];
 const FORTS = ['丹下', '善照寺', '中嶋', '丸根', '鷲津'];
 const TANGE = [132, 74];
 // o.hl: names to label; o.cols: {name: colour}; o.forts: 0..1 (the five Oda forts appear); o.lost: names of the four lost castles (red); o.arrows: [[pts, k, col]]; o.smoke: names; o.night; o.rain; o.units: [[x, y, col, a]]
 function owariMap(c, t, o = {}) {
   bgF(c, '#2c2418'); R(c, 8, 30, 304, 120, '#d8c8a0'); R(c, 8, 30, 304, 3, '#b8a880');
-  PF(c, [8, 96, 40, 92, 70, 100, 92, 112, 116, 120, 128, 150, 8, 150], '#7ca0b8'); for (let i = 0; i < 6; i++) R(c, 16 + ((i * 29 + t * 5) % 90), 112 + i * 6, 14, 1, '#9cc0d4'); tag(c, 24, 128, '伊勢湾', '#1c3c5c', '#7ca0b8');
+  PF(c, [8, 96, 40, 92, 70, 100, 92, 112, 116, 120, 128, 150, 8, 150], '#7ca0b8'); for (let i = 0; i < 6; i++) R(c, 16 + ((i * 29 + t * 5) % 90), 112 + i * 6, 14, 1, '#9cc0d4'); if (!o.bare) tag(c, 24, 124, '伊勢湾', '#1c3c5c', '#7ca0b8');
   for (const [x, y] of [[186, 120], [214, 104], [196, 92], [250, 100], [262, 130], [222, 132]]) { PF(c, [x - 12, y + 6, x, y - 8, x + 12, y + 6], '#b8a87c'); PF(c, [x, y - 8, x + 12, y + 6, x + 4, y + 6], '#a8986c'); }
   PL(c, [62, 46, 94, 88, 138, 92, 186, 96, 232, 76, 304, 88], '#a8845c', 2); // the road east
-  tag(c, 258, 92, '駿府へ→', '#2c2018', '#d8c8a0'); tag(c, 12, 74, '尾張', '#5c3c1c', '#d8c8a0'); tag(c, 262, 136, '三河', '#5c3c1c', '#d8c8a0');
+  if (!o.bare) { tag(c, 262, 94, '駿府へ→', '#2c2018', '#d8c8a0'); tag(c, 18, 56, '尾張', '#5c3c1c', '#d8c8a0'); tag(c, 276, 118, '三河', '#5c3c1c', '#d8c8a0'); }
   if (o.forts) { const k = o.forts; [TANGE, OW.善照寺, OW.中嶋, OW.丸根, OW.鷲津].forEach(([x, y], i) => { const e = eOut(sg(k, i * 0.15, i * 0.15 + 0.3)); if (e <= 0) return; R(c, x - 4 * e, y - 4 * e, 8 * e, 8 * e, '#1c1c14'); R(c, x - 3 * e, y - 3 * e, 6 * e, 6 * e, (o.fallen || []).includes(FORTS[i]) ? IMA : ODA); }); if (o.cut) { c.save(); c.globalAlpha = 0.8; for (const [a, b] of [[OW.鳴海, OW.沓掛], [OW.大高, OW.鳴海]]) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; L(c, mx - 5, my - 5, mx + 5, my + 5, ODA, 2); L(c, mx + 5, my - 5, mx - 5, my + 5, ODA, 2); } c.restore(); } }
   for (const [x, y, col, a] of (o.units || [])) { c.save(); c.globalAlpha = a == null ? 1 : a; R(c, x - 7, y - 5, 14, 10, '#1c1c14'); R(c, x - 6, y - 4, 12, 8, col); for (let k = 0; k < 3; k++) R(c, x - 5 + k * 4, y - 9 - (k % 2), 1, 5, '#2c2018'); c.restore(); }
   for (const [pts, k, col] of (o.arrows || [])) arrowPath(c, pts, k, col || IMA);
