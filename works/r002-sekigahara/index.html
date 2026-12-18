@@ -1699,16 +1699,16 @@ function minoMap(c, t, o = {}) {
 }
 // the battlefield, seen from above. Units: [x, y, name, side]. o.fog, o.betray 0..1, o.collapse 0..1, o.shimazu 0..1, o.guns (fire at Matsuoyama), o.clash, o.hl (names)
 const EAST = '#3c5ca8', WEST = '#a8402c', KOBA = '#c8a030', MORI = '#5c8c4c';
-const UNITS = [[36, 48, '石田', 'W'], [84, 60, '島津', 'W'], [40, 88, '宇喜多', 'W'], [62, 118, '大谷', 'W'], [104, 120, '脇坂', 'W'], [150, 122, '小早川', 'K'], [128, 44, '黒田', 'E'], [118, 88, '福島', 'E'], [166, 72, '井伊', 'E'], [244, 72, '家康', 'I'], [262, 100, '吉川', 'M'], [298, 118, '毛利', 'M']];
+const UNITS = [[36, 48, '石田', 'W'], [84, 60, '島津', 'W'], [40, 88, '宇喜多', 'W'], [62, 118, '大谷', 'W'], [122, 122, '脇坂', 'W'], [156, 122, '小早川', 'K'], [128, 44, '黒田', 'E'], [118, 88, '福島', 'E'], [166, 72, '井伊', 'E'], [244, 72, '家康', 'I'], [262, 100, '吉川', 'M'], [290, 128, '毛利', 'M']];
 function battleMap(c, t, o = {}) {
   R(c, 0, 0, W, H, '#6c7c4c'); for (let i = 0; i < 30; i++) R(c, (i * 67) % 320, (i * 41) % 150, 10, 1, '#7c8c5c');
-  for (const [x, y, rx, ry] of [[36, 50, 24, 13], [150, 126, 32, 16], [298, 122, 36, 18], [244, 74, 16, 9]]) { E(c, x, y, rx, ry, '#4c5c38'); E(c, x - 2, y - 2, rx * 0.7, ry * 0.6, '#5c6c44'); }
+  for (const [x, y, rx, ry] of [[36, 50, 24, 13], [156, 126, 32, 16], [290, 130, 32, 15], [244, 74, 16, 9]]) { E(c, x, y, rx, ry, '#4c5c38'); E(c, x - 2, y - 2, rx * 0.7, ry * 0.6, '#5c6c44'); }
   PL(c, [0, 80, 120, 82, 200, 76, 320, 72], '#a8946c', 3);
-  if (o.labels !== false) { tag(c, 180, 116, '松尾山', '#f4ecd8', '#2c3c24'); tag(c, 226, 130, '南宮山', '#f4ecd8', '#2c3c24'); tag(c, 188, 60, '中山道', '#2c2018', '#a8946c'); }
+  if (o.labels !== false) { tag(c, 186, 112, '松尾山', '#f4ecd8', '#2c3c24'); tag(c, 226, 130, '南宮山', '#f4ecd8', '#2c3c24'); tag(c, 188, 60, '中山道', '#2c2018', '#a8946c'); }
   const fl = o.betray || 0, col = o.collapse || 0;
-  for (const [x0, y0, n, sd] of UNITS) {
+  for (const [x0, y0, n, sd] of [...UNITS.filter(u => u[3] !== 'K'), ...UNITS.filter(u => u[3] === 'K')]) {
     let x = x0, y = y0, cl = sd === 'E' || sd === 'I' ? EAST : sd === 'K' ? KOBA : sd === 'M' ? MORI : WEST, a = 1;
-    if (sd === 'K' && fl > 0) { x = lerp(x0, 92, eOut(fl)); y = lerp(y0, 102, eOut(fl)); if (fl > 0.5) cl = EAST; }
+    if (sd === 'K' && fl > 0) { x = lerp(x0, 84, eOut(fl)); y = lerp(y0, 100, eOut(fl)); if (fl > 0.5) cl = EAST; }
     if (n === '脇坂' && fl > 0.7) cl = EAST;
     if (sd === 'W' && n !== '脇坂' && col > 0) { a = 1 - col * 0.75; x -= col * 18; }
     if (n === '島津' && o.shimazu) { const k = o.shimazu; x = lerp(84, 200, k); y = lerp(60, 98, k) + Math.sin(k * 6) * 4; a = 1; }
@@ -1899,7 +1899,7 @@ const GG = {
 /* ---- GH: the famous scene (told as a story): noon, Kobayakawa does not move; the guns at the hill; Hideaki moves ---- */
 const GH = {
   name: '問い鉄砲', ch: '名高い場面', bgm: 'eerie',
-  init(S) { S.dur = lastSe(S) + 0.8; },
+  init(S) { S.dur = lastSe(S) + 2.0; },
   draw(c, t, S) {
     const b = beat(S, t, ['L22', 'L23', 'I3', 'L24', 'H1']);
     if (b === 'H1') { HC(c, t, { grim: true }); return { z: 1.03, fx: 160, fy: 96 }; }
@@ -1907,7 +1907,7 @@ const GH = {
     if (b === 'L22') { bgF(c, '#1c140c'); letter(c, 160, 38, ['関ヶ原の', '物語', ''], { h: 74, paper: '#e8dcc0' }); plate(c, 40, 118, 'よく知られた場面', '#f8e8b0'); return { z: 1.03 + 0.03 * sg(t, at(S, 'L22', 0), S.dur), fx: 160, fy: 88 }; }
     if (b === 'L23') { battleMap(c, t, { clash: true, hl: ['小早川', '家康'], guns: after(S, t, 'L23', 4) }); if (!after(S, t, 'L23', 2)) capR(c, '動かない', 34, '#f8c8a8'); else capR(c, '鉄砲を撃ちかける', 34, '#f8c8a8'); return { z: 1.05, fx: 170, fy: 100 }; }
     field(c, t, { noon: true }); for (let i = 0; i < 5; i++) { if (Math.sin(t * 6 + i * 2.3) > 0.7) muzzleFlash(c, 180 + i * 26, 104, -1, 0.9); robe(c, ASHI_E, 184 + i * 26, 124, { s: 0.55, arm: 'reach', flip: true }); } for (let i = 0; i < 6; i++) hata(c, 14 + i * 14, 52 + (i % 2) * 6, t, i, KOBA, 0.6);
-    cap(c, after(S, t, 'L24', 3) ? '――という話' : '驚いた秀秋は', 46, after(S, t, 'L24', 3) ? '#c8c8e0' : '#f8e8b0');
+    cap(c, after(S, t, 'L24', 3) ? 'と、いう話' : '驚いた秀秋は', 46, after(S, t, 'L24', 3) ? '#c8c8e0' : '#f8e8b0');
     return { z: 1.04, fx: 120, fy: 96 };
   }
 };
@@ -1999,7 +1999,7 @@ const GM = {
 /* ---- short / TikTok ---- */
 const SS1 = { name: '関ヶ原', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { battleMap(c, t, { clash: true }); if (after(S, t, 'S1', 1)) stamp(c, t, at(S, 'S1', 1) - 0.1, 210, 48, '関ヶ原の戦い', 112, '#c81818'); if (after(S, t, 'S1', 3)) capR(c, '昼ごろ、決着', 34, '#f8c8a8'); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 96 }; } };
 const SST = { name: '寝返り', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { battleMap(c, t, { clash: true, betray: sg(t, at(S, 'T2', 1), at(S, 'T2', 2) + 1), hl: ['小早川'] }); if (after(S, t, 'T2', 2)) capR(c, '寝返り', 34, '#f8c8a8'); return { z: 1.06, fx: 120, fy: 104 }; } };
-const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 2.4; }, draw(c, t, S) { bgF(c, '#1c140c'); letter(c, 96, 36, ['九月十七日', '攻めかかる時', '小早川ら裏切', '敵は崩れた'], { h: 108 }); for (let i = 0; i < 6; i++) TX(c, '？', i % 2 ? 12 + hash(i * 7) * 20 : 288 + hash(i * 7) * 16, 140 - fr(t * 0.12 + hash(i)) * 90, '#a89870', 16, null); if (after(S, t, 'S2', 3)) plate(c, 168, 104, '本当にあった？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
+const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 3.6; }, draw(c, t, S) { bgF(c, '#1c140c'); letter(c, 96, 36, ['九月十七日', '攻めかかる時', '小早川ら裏切', '敵は崩れた'], { h: 108 }); if (after(S, t, 'S2', 3)) plate(c, 168, 104, '本当にあった？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
 
 /* ================= 歴史 #002 関ヶ原の戦い: movie cuts (engine/src/cine.js, Muse 連絡44) =================
    ① CA 0:00 the decisive moment shown first: Kobayakawa's yellow banners pouring down Matsuoyama through the mist (no words)
@@ -2268,7 +2268,7 @@ function composeFrame(mode, T) {
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
-  if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
+  if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;

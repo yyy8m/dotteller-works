@@ -123,16 +123,16 @@ function minoMap(c, t, o = {}) {
 }
 // the battlefield, seen from above. Units: [x, y, name, side]. o.fog, o.betray 0..1, o.collapse 0..1, o.shimazu 0..1, o.guns (fire at Matsuoyama), o.clash, o.hl (names)
 const EAST = '#3c5ca8', WEST = '#a8402c', KOBA = '#c8a030', MORI = '#5c8c4c';
-const UNITS = [[36, 48, '石田', 'W'], [84, 60, '島津', 'W'], [40, 88, '宇喜多', 'W'], [62, 118, '大谷', 'W'], [104, 120, '脇坂', 'W'], [150, 122, '小早川', 'K'], [128, 44, '黒田', 'E'], [118, 88, '福島', 'E'], [166, 72, '井伊', 'E'], [244, 72, '家康', 'I'], [262, 100, '吉川', 'M'], [298, 118, '毛利', 'M']];
+const UNITS = [[36, 48, '石田', 'W'], [84, 60, '島津', 'W'], [40, 88, '宇喜多', 'W'], [62, 118, '大谷', 'W'], [122, 122, '脇坂', 'W'], [156, 122, '小早川', 'K'], [128, 44, '黒田', 'E'], [118, 88, '福島', 'E'], [166, 72, '井伊', 'E'], [244, 72, '家康', 'I'], [262, 100, '吉川', 'M'], [290, 128, '毛利', 'M']];
 function battleMap(c, t, o = {}) {
   R(c, 0, 0, W, H, '#6c7c4c'); for (let i = 0; i < 30; i++) R(c, (i * 67) % 320, (i * 41) % 150, 10, 1, '#7c8c5c');
-  for (const [x, y, rx, ry] of [[36, 50, 24, 13], [150, 126, 32, 16], [298, 122, 36, 18], [244, 74, 16, 9]]) { E(c, x, y, rx, ry, '#4c5c38'); E(c, x - 2, y - 2, rx * 0.7, ry * 0.6, '#5c6c44'); }
+  for (const [x, y, rx, ry] of [[36, 50, 24, 13], [156, 126, 32, 16], [290, 130, 32, 15], [244, 74, 16, 9]]) { E(c, x, y, rx, ry, '#4c5c38'); E(c, x - 2, y - 2, rx * 0.7, ry * 0.6, '#5c6c44'); }
   PL(c, [0, 80, 120, 82, 200, 76, 320, 72], '#a8946c', 3);
-  if (o.labels !== false) { tag(c, 180, 116, '松尾山', '#f4ecd8', '#2c3c24'); tag(c, 226, 130, '南宮山', '#f4ecd8', '#2c3c24'); tag(c, 188, 60, '中山道', '#2c2018', '#a8946c'); }
+  if (o.labels !== false) { tag(c, 186, 112, '松尾山', '#f4ecd8', '#2c3c24'); tag(c, 226, 130, '南宮山', '#f4ecd8', '#2c3c24'); tag(c, 188, 60, '中山道', '#2c2018', '#a8946c'); }
   const fl = o.betray || 0, col = o.collapse || 0;
-  for (const [x0, y0, n, sd] of UNITS) {
+  for (const [x0, y0, n, sd] of [...UNITS.filter(u => u[3] !== 'K'), ...UNITS.filter(u => u[3] === 'K')]) {
     let x = x0, y = y0, cl = sd === 'E' || sd === 'I' ? EAST : sd === 'K' ? KOBA : sd === 'M' ? MORI : WEST, a = 1;
-    if (sd === 'K' && fl > 0) { x = lerp(x0, 92, eOut(fl)); y = lerp(y0, 102, eOut(fl)); if (fl > 0.5) cl = EAST; }
+    if (sd === 'K' && fl > 0) { x = lerp(x0, 84, eOut(fl)); y = lerp(y0, 100, eOut(fl)); if (fl > 0.5) cl = EAST; }
     if (n === '脇坂' && fl > 0.7) cl = EAST;
     if (sd === 'W' && n !== '脇坂' && col > 0) { a = 1 - col * 0.75; x -= col * 18; }
     if (n === '島津' && o.shimazu) { const k = o.shimazu; x = lerp(84, 200, k); y = lerp(60, 98, k) + Math.sin(k * 6) * 4; a = 1; }

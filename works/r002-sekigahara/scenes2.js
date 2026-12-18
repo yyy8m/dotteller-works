@@ -136,7 +136,7 @@ const GG = {
 /* ---- GH: the famous scene (told as a story): noon, Kobayakawa does not move; the guns at the hill; Hideaki moves ---- */
 const GH = {
   name: '問い鉄砲', ch: '名高い場面', bgm: 'eerie',
-  init(S) { S.dur = lastSe(S) + 0.8; },
+  init(S) { S.dur = lastSe(S) + 2.0; },
   draw(c, t, S) {
     const b = beat(S, t, ['L22', 'L23', 'I3', 'L24', 'H1']);
     if (b === 'H1') { HC(c, t, { grim: true }); return { z: 1.03, fx: 160, fy: 96 }; }
@@ -144,7 +144,7 @@ const GH = {
     if (b === 'L22') { bgF(c, '#1c140c'); letter(c, 160, 38, ['関ヶ原の', '物語', ''], { h: 74, paper: '#e8dcc0' }); plate(c, 40, 118, 'よく知られた場面', '#f8e8b0'); return { z: 1.03 + 0.03 * sg(t, at(S, 'L22', 0), S.dur), fx: 160, fy: 88 }; }
     if (b === 'L23') { battleMap(c, t, { clash: true, hl: ['小早川', '家康'], guns: after(S, t, 'L23', 4) }); if (!after(S, t, 'L23', 2)) capR(c, '動かない', 34, '#f8c8a8'); else capR(c, '鉄砲を撃ちかける', 34, '#f8c8a8'); return { z: 1.05, fx: 170, fy: 100 }; }
     field(c, t, { noon: true }); for (let i = 0; i < 5; i++) { if (Math.sin(t * 6 + i * 2.3) > 0.7) muzzleFlash(c, 180 + i * 26, 104, -1, 0.9); robe(c, ASHI_E, 184 + i * 26, 124, { s: 0.55, arm: 'reach', flip: true }); } for (let i = 0; i < 6; i++) hata(c, 14 + i * 14, 52 + (i % 2) * 6, t, i, KOBA, 0.6);
-    cap(c, after(S, t, 'L24', 3) ? '――という話' : '驚いた秀秋は', 46, after(S, t, 'L24', 3) ? '#c8c8e0' : '#f8e8b0');
+    cap(c, after(S, t, 'L24', 3) ? 'と、いう話' : '驚いた秀秋は', 46, after(S, t, 'L24', 3) ? '#c8c8e0' : '#f8e8b0');
     return { z: 1.04, fx: 120, fy: 96 };
   }
 };
@@ -236,4 +236,4 @@ const GM = {
 /* ---- short / TikTok ---- */
 const SS1 = { name: '関ヶ原', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { battleMap(c, t, { clash: true }); if (after(S, t, 'S1', 1)) stamp(c, t, at(S, 'S1', 1) - 0.1, 210, 48, '関ヶ原の戦い', 112, '#c81818'); if (after(S, t, 'S1', 3)) capR(c, '昼ごろ、決着', 34, '#f8c8a8'); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 96 }; } };
 const SST = { name: '寝返り', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { battleMap(c, t, { clash: true, betray: sg(t, at(S, 'T2', 1), at(S, 'T2', 2) + 1), hl: ['小早川'] }); if (after(S, t, 'T2', 2)) capR(c, '寝返り', 34, '#f8c8a8'); return { z: 1.06, fx: 120, fy: 104 }; } };
-const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 2.4; }, draw(c, t, S) { bgF(c, '#1c140c'); letter(c, 96, 36, ['九月十七日', '攻めかかる時', '小早川ら裏切', '敵は崩れた'], { h: 108 }); for (let i = 0; i < 6; i++) TX(c, '？', i % 2 ? 12 + hash(i * 7) * 20 : 288 + hash(i * 7) * 16, 140 - fr(t * 0.12 + hash(i)) * 90, '#a89870', 16, null); if (after(S, t, 'S2', 3)) plate(c, 168, 104, '本当にあった？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
+const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 3.6; }, draw(c, t, S) { bgF(c, '#1c140c'); letter(c, 96, 36, ['九月十七日', '攻めかかる時', '小早川ら裏切', '敵は崩れた'], { h: 108 }); if (after(S, t, 'S2', 3)) plate(c, 168, 104, '本当にあった？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
