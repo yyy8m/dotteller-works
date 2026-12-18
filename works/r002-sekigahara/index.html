@@ -1999,7 +1999,7 @@ const GM = {
 /* ---- short / TikTok ---- */
 const SS1 = { name: '関ヶ原', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { battleMap(c, t, { clash: true }); if (after(S, t, 'S1', 1)) stamp(c, t, at(S, 'S1', 1) - 0.1, 210, 48, '関ヶ原の戦い', 112, '#c81818'); if (after(S, t, 'S1', 3)) capR(c, '昼ごろ、決着', 34, '#f8c8a8'); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 96 }; } };
 const SST = { name: '寝返り', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { battleMap(c, t, { clash: true, betray: sg(t, at(S, 'T2', 1), at(S, 'T2', 2) + 1), hl: ['小早川'] }); if (after(S, t, 'T2', 2)) capR(c, '寝返り', 34, '#f8c8a8'); return { z: 1.06, fx: 120, fy: 104 }; } };
-const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 3.6; }, draw(c, t, S) { bgF(c, '#1c140c'); letter(c, 96, 36, ['九月十七日', '攻めかかる時', '小早川ら裏切', '敵は崩れた'], { h: 108 }); if (after(S, t, 'S2', 3)) plate(c, 168, 104, '本当にあった？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
+const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 4.4; }, draw(c, t, S) { bgF(c, '#1c140c'); letter(c, 96, 36, ['九月十七日', '攻めかかる時', '小早川ら裏切', '敵は崩れた'], { h: 108 }); if (after(S, t, 'S2', 3)) plate(c, 168, 104, '本当にあった？', '#f8c8a8'); return { z: 1.02 + 0.04 * sg(t, 0, S.dur), fx: 150, fy: 90 }; } };
 
 /* ================= 歴史 #002 関ヶ原の戦い: movie cuts (engine/src/cine.js, Muse 連絡44) =================
    ① CA 0:00 the decisive moment shown first: Kobayakawa's yellow banners pouring down Matsuoyama through the mist (no words)
