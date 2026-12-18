@@ -1756,7 +1756,7 @@ function nwMap(c, t, o = {}) {
   L(c, 140, 144, 136, 170, '#3c6c9c', 2); L(c, 162, 114, 132, 138, '#3c6c9c', 1); // Willamette, Lewis
   E(c, 168, 118, 6, 3, '#3c6c9c'); // Lake Merwin
   L(c, 78, 146, 320, 146, '#5c7c5c', 1); // the state line (along the river, roughly)
-  if (o.labels !== false) { TX(c, 'ワシントン州', 236, 40, '#a8c8a8', 12, null); TX(c, 'オレゴン州', 196, 168, '#a8c8a8', 16, null); }
+  
   if (o.zone) { c.save(); c.globalAlpha = 0.35 + 0.1 * Math.sin(t * 3); E(c, o.zone[0], o.zone[1], o.zone[2], o.zone[3], '#f84c4c'); c.restore(); }
   const rt = o.route; if (rt) { const k = o.k == null ? 1 : o.k, n = rt.length - 1, upto = k * n; for (let i = 0; i < n; i++) { if (upto <= i) break; const f = Math.min(1, upto - i), [x0, y0] = rt[i], [x1, y1] = rt[i + 1]; L(c, x0, y0, lerp(x0, x1, f), lerp(y0, y1, f), o.col || '#f8c84c', 2); } }
   for (const [nm, x, y, col, left] of (o.pts || [])) { E(c, x, y, 3, 3, col || '#f8e8b0'); TX(c, nm, left ? x - 5 - textSpr(nm, 16, '#fff').width : x + 5, y - 8, col || '#f8e8b0', 16, '#0c1c2c'); }
