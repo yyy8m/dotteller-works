@@ -182,7 +182,7 @@ function textSpr(str, size, col) {
   const w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2), h = size + 4;
   const [cv, x] = mk(w, h); x.font = size + 'px ' + FONT; x.textBaseline = 'top'; x.fillStyle = col; x.fillText(str, 0, 1);
   const im = x.getImageData(0, 0, w, h), d = im.data, [r, g, b] = hex(col);
-  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 120; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 64; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
   x.putImageData(im, 0, 0); cv.__txt = 1; _tc.set(k, cv); return cv; // __txt: lets the tall crop keep text whole
 }
 function TX(c, str, x, y, col, size = 16, sh = C.uiD) {
