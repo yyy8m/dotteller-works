@@ -221,14 +221,14 @@ const GL = {
   }
 };
 
-/* ---- GM: ending — the field in the fog; the next story (桶狭間) ---- */
+/* ---- GM: ending — the field in the fog; the next story (桜田門外の変) ---- */
 const GM = {
   name: '結び', ch: '結び', bgm: 'ending',
   init(S) { S.tEnd = lastSe(S) + 0.6; S.dur = lastSe(S) + 3.5; },
   draw(c, t, S) {
     field(c, t); for (let i = 0; i < 4; i++) hata(c, 14 + i * 14, 54 + (i % 2) * 6, t, i, KOBA, 0.6); fog(c, t, 0.8, 40, 140);
     if (after(S, t, 'L41', 2) && !after(S, t, 'L41', 5)) cap(c, '鉄砲は、鳴ったのか', 46, '#c8c8e0');
-    if (after(S, t, 'L41', 5) && t < S.tEnd + 2) { plate(c, 40, 46, '次回', '#c8d8f8'); plate(c, 40, 70, '桶狭間の戦い', '#f8e8b0'); }
+    if (after(S, t, 'L41', 5) && t < S.tEnd + 2) { plate(c, 40, 46, '次回', '#c8d8f8'); plate(c, 40, 70, '桜田門外の変', '#f8e8b0'); }
     return { z: 1.02 + 0.06 * sg(t, at(S, 'L41', 0), S.tEnd), fx: 120, fy: 96 };
   }
 };
