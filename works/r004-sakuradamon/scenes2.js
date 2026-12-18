@@ -12,7 +12,7 @@ function forceBars(c, t, a, b, o = {}) { bgF(c, '#1c140c'); R(c, 40, 52, 240, 96
 // a row of portrait cards (faces with names under), shown one by one
 function faceRow(c, t, list, o = {}) { const n = list.length, gap = o.gap || 64, x0 = 160 - (n - 1) * gap / 2, y = o.y || 96; list.forEach(([face, name, col, t0], i) => { if (t0 != null && t < t0) return; const e = t0 == null ? 1 : eOut(sg(t, t0, t0 + 0.3)), x = x0 + i * gap; c.save(); c.globalAlpha = e; R(c, x - 24, y - 44, 48, 48, col || '#3c3428'); c.drawImage(face, 0, 0, 48, 48, x - 23, y - 43, 46, 46); const s = textSpr(name, 12, '#f4ecd8'); R(c, x - s.width / 2 - 3, y + 6, s.width + 6, 15, col || '#3c3428'); c.drawImage(s, x - s.width / 2, y + 7); c.restore(); }); }
 // lamp-lit room at night (an inn): o.n figures seated in a row as silhouettes
-function innNight(c, t, o = {}) { hall(c, t, {}); dim(c, 0.35, '#0c0806'); glow(c, 160, 100, 140, 70, '#f8c870', 0.18); for (let i = 0; i < (o.n || 0); i++) { const x = 34 + i * (252 / Math.max(1, o.n - 1)), y = 168 + (i % 2) * 4; robeSil(c, i % 3 === 2 ? RONIN_S : RONIN, x, y, { pose: 'sit', s: 0.9, rim: '#f8c870', dark: '#140c08' }); } }
+function innNight(c, t, o = {}) { hall(c, t, {}); dim(c, 0.35, '#0c0806'); glow(c, 160, 100, 140, 70, '#f8c870', 0.18); for (let i = 0; i < (o.n || 0); i++) { const x = 34 + i * (252 / Math.max(1, o.n - 1)), y = 156 + (i % 2) * 4; robeSil(c, i % 3 === 2 ? RONIN_S : RONIN, x, y, { pose: 'sit', s: 0.9, rim: '#f8c870', dark: '#140c08' }); } }
 
 /* ---- OZ: the opening (連絡44 template): the result → the question → three promises ---- */
 const OZ = {
@@ -56,11 +56,11 @@ const OA = {
     }
     const sh = []; if (after(S, t, 'L3', 1)) sh.push('慶喜'); if (after(S, t, 'L3', 2)) sh.push('慶福');
     relChart(c, t, { 慶喜: [96, 96, keiFace({ blink: blinkOf(t, 5) }), '一橋慶喜 21歳', '#4c3c5c'], 慶福: [224, 96, tomiFace({ blink: blinkOf(t, 3) }), '徳川慶福 12歳', '#5c4c2c'] }, [['慶喜', '慶福', '', '#a89870', true]], { show: sh });
-    plate(c, 112, 44, 'あとつぎ争い', '#f8e8b0');
+    if (!after(S, t, 'L3', 5)) plate(c, 112, 44, 'あとつぎ争い', '#f8e8b0');
     if (after(S, t, 'L3', 1)) tag(c, 72, 132, '一橋派', '#f4ecd8', '#4c3c5c');
     if (after(S, t, 'L3', 3)) tag(c, 204, 132, '南紀派', '#f4ecd8', '#5c4c2c');
-    if (after(S, t, 'L3', 4)) { stamp(c, t, at(S, 'L3', 4) - 0.1, 270, 66, '決定', 56, HIK); c.save(); c.globalAlpha = 0.5; R(c, 60, 62, 72, 86, '#1c140c'); c.restore(); }
-    if (after(S, t, 'L3', 5)) plate(c, 150, 112, 'のちの14代 家茂', '#f8e8b0');
+    if (after(S, t, 'L3', 4)) { stamp(c, t, at(S, 'L3', 4) - 0.1, 276, 100, '決定', 56, HIK); c.save(); c.globalAlpha = 0.5; R(c, 60, 62, 72, 86, '#1c140c'); c.restore(); }
+    if (after(S, t, 'L3', 5)) plate(c, 156, 44, 'のちの14代 家茂', '#f8e070');
     return { z: 1.02, fx: 160, fy: 96 };
   }
 };
@@ -97,7 +97,7 @@ const OC = {
       yearFlash(c, t, at(S, 'L6', 0), '8月', 226, 44, '安政5年');
       if (after(S, t, 'L6', 2)) { c.save(); c.globalAlpha = 0.5; L(c, 140, 66, 94, 118, '#a89870', 2); c.restore(); const e = sg(t, at(S, 'L6', 2), at(S, 'L6', 2) + 0.4); if (e > 0) { L(c, 104, 82, 128, 102, '#c81818', 3); L(c, 128, 82, 104, 102, '#c81818', 3); } }
       if (after(S, t, 'L6', 3)) arrowPath(c, [[176, 66], [226, 116]], sg(t, at(S, 'L6', 3), at(S, 'L6', 4)), '#f8e070', 3);
-      if (after(S, t, 'L6', 5)) stamp(c, t, at(S, 'L6', 5) - 0.1, 236, 84, '戊午の密勅', 108, '#8c1c5c');
+      if (after(S, t, 'L6', 5)) stamp(c, t, at(S, 'L6', 5) - 0.1, 236, 100, '戊午の密勅', 108, '#8c1c5c');
       if (after(S, t, 'L6', 8)) plate(c, 40, 76, '前代未聞', '#f8c8a8');
       return { z: 1.02, fx: 160, fy: 96 };
     }
@@ -119,11 +119,11 @@ const OD = {
     if (b === 'L8') {
       if (!after(S, t, 'L8', 3)) { bgF(c, '#140c08'); yearFlash(c, t, at(S, 'L8', 0), '1859年', 210, 44, '安政6年8月'); letter(c, 120, 40, ['水戸藩家老', '安島帯刀'], { h: 100 }); if (after(S, t, 'L8', 2)) plate(c, 160, 100, '切腹', '#f8c8a8'); return { z: 1.03, fx: 160, fy: 90 }; }
       if (!after(S, t, 'L8', 5)) { NrC(c, t, { grim: true }); stamp(c, t, at(S, 'L8', 4), 250, 64, '永蟄居', 96, '#5c5c64'); return { z: 1.03, fx: 160, fy: 96 }; }
-      bgF(c, '#1c140c'); letter(c, 220, 40, ['密勅を', '返せ'], { h: 96, seal: true }); arrowPath(c, [[180, 90], [80, 90]], sg(t, at(S, 'L8', 5), at(S, 'L8', 7)), '#c81818', 3); tag(c, 54, 108, '水戸藩', '#f4ecd8', MITO); tag(c, 210, 142, '幕府', '#f4ecd8', '#3c3c48');
+      bgF(c, '#1c140c'); letter(c, 220, 40, ['密勅を', '返せ'], { h: 96, seal: true }); arrowPath(c, [[180, 90], [80, 90]], sg(t, at(S, 'L8', 5), at(S, 'L8', 7)), '#c81818', 3); tag(c, 54, 108, '水戸藩', '#f4ecd8', MITO); tag(c, 150, 44, '幕府', '#f4ecd8', '#3c3c48');
       return { z: 1.03, fx: 160, fy: 96 };
     }
-    if (!after(S, t, 'L9', 3)) { bgF(c, '#0c0c14'); for (let i = 0; i < 6; i++) robeSil(c, RONIN, 50 + i * 44, 170, { s: 1.1, rim: '#7c8cb8', dark: '#0a0a10', arm: i === 2 ? 'point' : null }); plate(c, 40, 44, '返すことに、強く反対', '#c8d8f8'); return { z: 1.03, fx: 160, fy: 110 }; }
-    bgF(c, '#0c0c14'); faceRow(c, t, [[kaneFace({ blink: blinkOf(t, 3) }), '金子孫二郎', MITO, at(S, 'L9', 3) - 0.2], [takaFace({ blink: blinkOf(t, 5) }), '高橋多一郎', MITO, at(S, 'L9', 4) - 0.2], [sekiFace({ blink: blinkOf(t, 6) }), '関鉄之介', MITO, at(S, 'L9', 5) - 0.2], [ariFace({ blink: blinkOf(t, 4) }), '有村次左衛門', '#5c4c2c', at(S, 'L9', 7) - 0.2]], { gap: 66, y: 96 });
+    if (!after(S, t, 'L9', 3)) { bgF(c, '#0c0c14'); glow(c, 240, 50, 90, 40, '#8c9cc8', 0.25); for (let i = 0; i < 6; i++) robeSil(c, RONIN, 50 + i * 44, 170, { s: 1.1, rim: '#7c8cb8', dark: '#0a0a10', arm: i === 2 ? 'point' : null }); plate(c, 40, 44, '返すことに、強く反対', '#c8d8f8'); return { z: 1.03, fx: 160, fy: 110 }; }
+    bgF(c, '#0c0c14'); faceRow(c, t, [[kaneFace({ blink: blinkOf(t, 3) }), '金子孫二郎', MITO, at(S, 'L9', 3) - 0.2], [takaFace({ blink: blinkOf(t, 5) }), '高橋多一郎', MITO, at(S, 'L9', 4) - 0.2], [sekiFace({ blink: blinkOf(t, 6) }), '関鉄之介', MITO, at(S, 'L9', 5) - 0.2], [ariFace({ blink: blinkOf(t, 4) }), '有村次左衛門', '#5c4c2c', at(S, 'L9', 7) - 0.2]], { gap: 72, y: 96 });
     if (after(S, t, 'L9', 7)) tag(c, 242, 124, '薩摩', '#f4ecd8', '#5c4c2c');
     if (after(S, t, 'L9', 8)) plate(c, 96, 136, '直弼を討つ計画', '#f8c8a8');
     return { z: 1.02, fx: 160, fy: 96 };
@@ -138,9 +138,9 @@ const OE = {
   draw(c, t, S) {
     const b = beat(S, t, ['L10', 'L11', 'L12']);
     if (b === 'L10') {
-      mapJP(c, t, { marks: [[244, 84, '水戸', MITO], [226, 96, '江戸', '#5c1c14']] }); arrowPath(c, [[244, 84], [238, 92], [228, 96]], sg(t, at(S, 'L10', 1), at(S, 'L10', 3)), MITO, 2);
+      mapJP(c, t, { marks: [[244, 84, '', MITO], [226, 96, '', '#5c1c14']] }); tag(c, 252, 72, '水戸', '#f4ecd8', MITO); tag(c, 234, 100, '江戸', '#f4ecd8', '#5c1c14'); arrowPath(c, [[244, 84], [238, 92], [228, 96]], sg(t, at(S, 'L10', 1), at(S, 'L10', 3)), MITO, 2);
       yearFlash(c, t, at(S, 'L10', 0), '1860年', 40, 44, '安政7年2月');
-      if (after(S, t, 'L10', 4)) { const n = Math.min(5, Math.floor(sg(t, at(S, 'L10', 4), at(S, 'L10', 6) + 0.6) * 6)); for (let i = 0; i < n; i++) { R(c, 70 + i * 34, 140, 26, 18, '#3c2c1c'); R(c, 72 + i * 34, 142, 22, 8, '#f8c870'); } plate(c, 40, 96, '宿を、何度も変えて', '#f8e8b0'); }
+      if (after(S, t, 'L10', 4)) { const n = Math.min(5, Math.floor(sg(t, at(S, 'L10', 4), at(S, 'L10', 6) + 0.6) * 6)); R(c, 50, 120, 180, 26, '#140c08'); for (let i = 0; i < n; i++) { R(c, 56 + i * 34, 124, 26, 18, '#3c2c1c'); R(c, 58 + i * 34, 126, 22, 8, '#f8c870'); } plate(c, 40, 96, '宿を、何度も変えて', '#f8e8b0'); }
       return { z: 1.2 + 0.06 * sg(t, at(S, 'L10', 0), lastSe(S)), fx: 220, fy: 100 };
     }
     if (b === 'L11') {
@@ -149,7 +149,7 @@ const OE = {
       edoMap(c, t, { hl: ['彦根藩邸', '桜田門'] }); stamp(c, t, at(S, 'L11', 6) - 0.1, 236, 74, '討つ', 56, '#c81818');
       return { z: 1.1, fx: 180, fy: 96 };
     }
-    castle(c, t, { name: '江戸城' }); for (let i = 0; i < 5; i++) { const k = fr(t * 0.08 + i / 5); procession(c, t, lerp(-80, 420, k), 168 + (i % 2) * 6, { s: 0.55, n: 8 }); }
+    castle(c, t, { name: '江戸城' }); for (let i = 0; i < 5; i++) { const k = fr(t * 0.08 + i / 5); procession(c, t, lerp(-80, 420, k), 150 + (i % 2) * 6, { s: 0.55, n: 8 }); }
     if (after(S, t, 'L12', 1)) plate(c, 40, 44, 'ひな祭り', '#f8c8e0');
     if (after(S, t, 'L12', 4)) plate(c, 40, 68, '大名がそろって登城', '#f8e8b0');
     if (after(S, t, 'L12', 6)) { dim(c, 0.35 * sg(t, at(S, 'L12', 6), at(S, 'L12', 6) + 0.6)); plate(c, 120, 100, 'なぜ、この朝を？', '#f8c8a8'); }
@@ -196,20 +196,20 @@ const OH = {
     const b = beat(S, t, ['L16', 'L17', 'L18', 'L18x']);
     if (b === 'L16') {
       if (!after(S, t, 'L16', 2)) { castle(c, t, { name: '江戸城' }); snowF(c, t, 60); yearFlash(c, t, at(S, 'L16', 0), '午前8時', 40, 44, '登城の太鼓'); return { z: 1.04, fx: 160, fy: 96 }; }
-      edoMap(c, t, { snow: true, hl: ['彦根藩邸', '桜田門'], dot: 0.05 * sg(t, at(S, 'L16', 3), at(S, 'L16', 4) + 1) }); yearFlash(c, t, at(S, 'L16', 2), '午前9時ごろ', 40, 44);
+      edoMap(c, t, { snow: true, hl: ['彦根藩邸', '桜田門'], dot: 0.05 * sg(t, at(S, 'L16', 3), at(S, 'L16', 4) + 1) }); yearFlash(c, t, at(S, 'L16', 2), '午前9時', 40, 98, 'ごろ');
       if (after(S, t, 'L16', 5)) { counter(c, 186, 50, '供の数', 'およそ60人'); }
       return { z: 1.12, fx: 120, fy: 90 };
     }
     if (b === 'L17') {
       if (!after(S, t, 'L17', 2)) { gateView(c, t, {}); procession(c, t, 120 + t * 4 % 40, 176, { s: 1.5, n: 5 }); snowF(c, t, 80); plate(c, 40, 44, '雨合羽', '#f8e8b0'); return { z: 1.06, fx: 120, fy: 130 }; }
-      bgF(c, '#c8ccd4'); snowF(c, t, 40, 0.8); swordBag(c, 170, 100, { s: 1.4, sheath: after(S, t, 'L17', 2) });
+      snowBg(c, t); snowF(c, t, 40, 0.8); swordBag(c, 170, 100, { s: 1.4, sheath: after(S, t, 'L17', 2) });
       if (after(S, t, 'L17', 2)) plate(c, 40, 44, '柄袋・鞘袋', '#f8e8b0'); if (after(S, t, 'L17', 4)) stamp(c, t, at(S, 'L17', 4), 230, 132, 'すぐ抜けない', 120, '#c81818');
       return { z: 1.04 + 0.05 * sg(t, at(S, 'L17', 2), lastSe(S)), fx: 170, fy: 100 };
     }
     if (b === 'L18') {
-      if (!after(S, t, 'L18', 5)) { bgF(c, '#1c140c'); for (let i = 0; i < 3; i++) { const t0 = at(S, 'L18', 3) + i * 0.4; if (t < t0 - 0.2) continue; letter(c, 80 + i * 80, 40 + i * 6, ['怪しい者', 'あり'], { h: 88 }); } plate(c, 40, 140, '前から届いていた知らせ', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 90 }; }
+      if (!after(S, t, 'L18', 5)) { bgF(c, '#1c140c'); for (let i = 0; i < 3; i++) { const t0 = at(S, 'L18', 3) + i * 0.4; if (t < t0 - 0.2) continue; letter(c, 90 + i * 70, 72 + (i % 2) * 4, ['怪しい者', 'あり'], { h: 72 }); } plate(c, 40, 44, '前から届いていた知らせ', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 90 }; }
       if (!after(S, t, 'L18', 7)) { bgF(c, '#0c0c14'); letter(c, 160, 40, ['警告'], { h: 88, seal: true }); yearFlash(c, t, at(S, 'L18', 5), '夜明け前', 210, 44); return { z: 1.06, fx: 160, fy: 90 }; }
-      NaC(c, t); stamp(c, t, at(S, 'L18', 8), 220, 60, '護衛は増やさない', 150, '#5c5c64');
+      NaC(c, t); stamp(c, t, at(S, 'L18', 8), 232, 128, '護衛は増やさない', 150, '#5c5c64');
       return { z: 1.03 + 0.04 * sg(t, at(S, 'L18', 7), lastSe(S)), fx: 160, fy: 96 };
     }
     NaC(c, t, { eyes: 'shut' }); plate(c, 40, 44, '守りを厚くすれば', '#f8e8b0'); if (after(S, t, 'L18x', 2)) plate(c, 40, 68, '迷いがあると見られる', '#f8c8a8');
@@ -251,17 +251,17 @@ const OJ = {
       const tg = at(S, 'L21', 2) - 0.15;
       if (t < tg) { gateView(c, t, {}); procession(c, t, 250, 176, { s: 1.4, n: 6 }); snowF(c, t, 80); plate(c, 40, 44, '前へ、注意が集まる', '#f8e8b0'); return { z: 1.04 + 0.08 * sg(t, at(S, 'L21', 0), tg), fx: 160, fy: 130 }; }
       if (t < tg + 0.12) { R(c, 0, 0, W, H, '#f4f6fa'); return { z: 1.1, fx: 160, fy: 120 }; }
-      if (!after(S, t, 'L21', 4)) { bgF(c, '#c8ccd4'); snowF(c, t, 60); kago(c, 160, 150, 2.2, { snow: true }); for (let i = 0; i < 6; i++) { const u = fr((t - tg) * 0.3 + i / 6); c.save(); c.globalAlpha = 0.5 * (1 - u); E(c, 90 - u * 20, 80 - u * 30, 6 + u * 10, 4 + u * 6, '#8c8c94'); c.restore(); } if (after(S, t, 'L21', 3)) plate(c, 40, 44, '合図のピストル', '#f8c8a8'); return { z: 1.06, fx: 160, fy: 110 }; }
+      if (!after(S, t, 'L21', 4)) { snowBg(c, t); snowF(c, t, 60); kago(c, 160, 150, 2.2, { snow: true }); for (let i = 0; i < 6; i++) { const u = fr((t - tg) * 0.3 + i / 6); c.save(); c.globalAlpha = 0.5 * (1 - u); E(c, 90 - u * 20, 80 - u * 30, 6 + u * 10, 4 + u * 6, '#8c8c94'); c.restore(); } if (after(S, t, 'L21', 3)) plate(c, 40, 44, '合図のピストル', '#f8c8a8'); return { z: 1.06, fx: 160, fy: 110 }; }
       bgF(c, '#2c2c34'); snowF(c, t, 40, 0.6); kago(c, 160, 150, 2.2, { snow: true }); dim(c, 0.3); plate(c, 40, 44, '直弼は動けなくなった', '#f8e8b0'); if (after(S, t, 'L21', 6)) plate(c, 40, 68, 'と考えられている', '#c8c8e0');
       return { z: 1.06 + 0.04 * sg(t, at(S, 'L21', 4), lastSe(S)), fx: 160, fy: 110 };
     }
-    if (!after(S, t, 'L22', 3)) { edoMap(c, t, { snow: true, hl: ['杵築藩邸', '桜田門'], route: 1, dot: 0.55, attack: sg(t, at(S, 'L22', 1), at(S, 'L22', 2) + 0.6) }); if (after(S, t, 'L22', 2)) stamp(c, t, at(S, 'L22', 2), 90, 70, '四方から', 88, MITO); return { z: 1.24, fx: 172, fy: 108 }; }
-    bgF(c, '#c8ccd4'); snowF(c, t, 70); kago(c, 160, 150, 2.0, { snow: true }); const k = sg(t, at(S, 'L22', 3), at(S, 'L22', 4) + 0.8); robe(c, BEARER, lerp(110, 20, k), 172, { s: 1.4, flip: true, f: Math.floor(t * 10) % 4 }); robe(c, BEARER, lerp(214, 300, k), 172, { s: 1.4, f: Math.floor(t * 10 + 2) % 4 });
+    if (!after(S, t, 'L22', 3)) { edoMap(c, t, { snow: true, hl: ['杵築藩邸', '桜田門'], route: 1, dot: 0.55, attack: sg(t, at(S, 'L22', 1), at(S, 'L22', 2) + 0.6) }); if (after(S, t, 'L22', 2)) stamp(c, t, at(S, 'L22', 2), 104, 88, '四方から', 88, MITO); return { z: 1.24, fx: 172, fy: 108 }; }
+    snowBg(c, t); snowF(c, t, 70); kago(c, 160, 150, 2.0, { snow: true }); const k = sg(t, at(S, 'L22', 3), at(S, 'L22', 4) + 0.8); robe(c, BEARER, lerp(110, 20, k), 172, { s: 1.4, flip: true, f: Math.floor(t * 10) % 4 }); robe(c, BEARER, lerp(214, 300, k), 172, { s: 1.4, f: Math.floor(t * 10 + 2) % 4 });
     if (after(S, t, 'L22', 4)) plate(c, 40, 44, 'かつぐ者の多くは逃げた', '#f8e8b0');
     return { z: 1.04, fx: 160, fy: 120 };
   }
 };
-OJ.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L20', 0), 'wind', 3); steps(ev, at(S, 'L20', 0), 6, 0.45); ev(at(S, 'L20', 2), 'step'); ev(at(S, 'L20', 3), 'clang'); ev(at(S, 'L21', 2) - 0.15, 'gun'); ev(at(S, 'L21', 3), 'heart'); ev(at(S, 'L22', 1), 'whoosh'); ev(at(S, 'L22', 2), 'stamp'); ev(at(S, 'L22', 3), 'step'); ev(at(S, 'L22', 4), 'fall'); };
+OJ.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L20', 0), 'wind', 3); steps(ev, at(S, 'L20', 0), 6, 0.45); ev(at(S, 'L20', 2), 'step'); ev(at(S, 'L20', 3), 'clang'); ev(at(S, 'L21', 2) - 0.15, 'gun'); ev(at(S, 'L21', 3), 'heart'); ev(at(S, 'L22', 1), 'whoosh'); ev(at(S, 'L22', 2), 'stamp'); ev(at(S, 'L22', 3), 'step'); ev(at(S, 'L22', 4), 'thud'); };
 OJ.bgmTrack = (S, tr) => { tr.mute = [at(S, 'L21', 2) - 0.6, at(S, 'L21', 4)]; };
 
 /* ---- OK: swords in bags; Kasai with two swords ---- */
@@ -271,21 +271,21 @@ const OK = {
   draw(c, t, S) {
     const b = beat(S, t, ['L23', 'L24']);
     if (b === 'L23') {
-      if (!after(S, t, 'L23', 2)) { bgF(c, '#c8ccd4'); snowF(c, t, 50); const sh = Math.sin(t * 22) * 1.5 * sg(t, at(S, 'L23', 0), at(S, 'L23', 1)); swordBag(c, 170 + sh, 100, { s: 1.4, sheath: true }); plate(c, 40, 44, 'すぐには抜けない', '#f8c8a8'); return { z: 1.06, fx: 170, fy: 100 }; }
+      if (!after(S, t, 'L23', 2)) { snowBg(c, t); snowF(c, t, 50); const sh = Math.sin(t * 22) * 1.5 * sg(t, at(S, 'L23', 0), at(S, 'L23', 1)); swordBag(c, 170 + sh, 100, { s: 1.4, sheath: true }); plate(c, 40, 44, 'すぐには抜けない', '#f8c8a8'); return { z: 1.06, fx: 170, fy: 100 }; }
       gateView(c, t, {}); snowF(c, t, 90); dim(c, 0.25, '#2c3040');
-      for (let i = 0; i < 4; i++) { const x = 70 + i * 60, sw = Math.sin(t * 5 + i * 1.7); robeSil(c, i % 2 ? GUARD : RONIN, x + sw * 3, 178, { s: 1.4, flip: i % 2 === 0, arm: sw > 0 ? 'up' : 'reach', rim: '#e8ecf4', dark: '#14141c' }); }
+      for (let i = 0; i < 4; i++) { const x = 70 + i * 60, sw = Math.sin(t * 5 + i * 1.7); robeSil(c, i % 2 ? GUARD : RONIN, x + sw * 3, 170, { s: 1.4, flip: i % 2 === 0, arm: sw > 0 ? 'up' : 'reach', rim: '#e8ecf4', dark: '#14141c' }); }
       plate(c, 40, 44, '鞘のまま、素手で', '#f8e8b0');
       return { z: 1.05, fx: 160, fy: 130 };
     }
     if (!after(S, t, 'L24', 3)) { bgF(c, '#1c140c'); faceRow(c, t, [[samFace({ id: 'ks', skin: '#e0b890', hair: '#1c1c24', kimono: '#6c6448', under: '#d8d0c0', pate: true, brows: 'sharp', eyes: 'open', blink: blinkOf(t, 4), grim: true }), '河西忠左衛門', HIK, at(S, 'L24', 1) - 0.2]], { y: 100 }); if (after(S, t, 'L24', 1)) plate(c, 40, 44, '彦根藩一の剣の使い手', '#f8e8b0'); return { z: 1.06, fx: 160, fy: 96 }; }
-    if (!after(S, t, 'L24', 5)) { bgF(c, '#c8ccd4'); snowF(c, t, 60); swordBag(c, 170, 100, { s: 1.4, bare: true }); plate(c, 40, 44, '柄袋を外し、二刀で', '#f8c8a8'); return { z: 1.06, fx: 170, fy: 100 }; }
+    if (!after(S, t, 'L24', 5)) { snowBg(c, t); snowF(c, t, 60); swordBag(c, 170, 100, { s: 1.4, bare: true }); plate(c, 40, 44, '柄袋を外し、二刀で', '#f8c8a8'); return { z: 1.06, fx: 170, fy: 100 }; }
     gateView(c, t, {}); snowF(c, t, 90); dim(c, 0.3, '#2c3040'); kago(c, 170, 168, 1.4, { snow: true }); const fall = after(S, t, 'L24', 7);
-    robeSil(c, SIDE, 120, 182, { s: 1.5, arm: fall ? null : 'up', pose: fall ? 'kneel' : 'stand', rim: '#e8ecf4', dark: '#14141c' });
+    robeSil(c, SIDE, 120, 170, { s: 1.5, arm: fall ? null : 'up', pose: fall ? 'kneel' : 'stand', rim: '#e8ecf4', dark: '#14141c' });
     if (after(S, t, 'L24', 5)) plate(c, 40, 44, '稲田重蔵を倒す', '#c8d8f8'); if (fall) plate(c, 40, 68, 'やがて、河西も', '#f8c8a8');
     return { z: 1.05, fx: 150, fy: 130 };
   }
 };
-OK.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L23', 0), 'clang'); ev(at(S, 'L23', 2), 'clang'); ev(at(S, 'L23', 3), 'hit'); ev(at(S, 'L23', 4), 'clang'); ev(at(S, 'L24', 1), 'toll'); ev(at(S, 'L24', 3), 'whoosh'); ev(at(S, 'L24', 4), 'clang'); ev(at(S, 'L24', 5), 'clang'); ev(at(S, 'L24', 7), 'fall'); };
+OK.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L23', 0), 'clang'); ev(at(S, 'L23', 2), 'clang'); ev(at(S, 'L23', 3), 'hit'); ev(at(S, 'L23', 4), 'clang'); ev(at(S, 'L24', 1), 'toll'); ev(at(S, 'L24', 3), 'whoosh'); ev(at(S, 'L24', 4), 'clang'); ev(at(S, 'L24', 5), 'clang'); ev(at(S, 'L24', 7), 'thud'); };
 
 /* ---- OL: the palanquin alone; "two pipes of tobacco"; Ogawara ---- */
 const OL = {
@@ -294,14 +294,14 @@ const OL = {
   draw(c, t, S) {
     const b = beat(S, t, ['L25', 'L26', 'OG1']);
     if (b === 'L25') {
-      if (!after(S, t, 'L25', 3)) { bgF(c, '#c8ccd4'); snowF(c, t, 90); kago(c, 160, 160, 2.2, { snow: true, door: after(S, t, 'L25', 1) }); dim(c, 0.2 * sg(t, at(S, 'L25', 1), at(S, 'L25', 2)), '#2c3040'); if (after(S, t, 'L25', 2)) plate(c, 40, 44, '直弼、討ち取られる', '#f8c8a8'); return { z: 1.04 + 0.06 * sg(t, at(S, 'L25', 0), at(S, 'L25', 3)), fx: 160, fy: 120 }; }
-      bgF(c, '#1c140c'); R(c, 120, 80, 80, 8, '#5c3c24'); R(c, 196, 76, 10, 14, '#8c7c64'); for (let i = 0; i < 2; i++) { const k = after(S, t, 'L25', 6) ? sg(t, at(S, 'L25', 6) + i * 0.6, at(S, 'L25', 6) + i * 0.6 + 0.4) : 0; for (let j = 0; j < 5; j++) { const u = fr(t * 0.3 + j / 5); c.save(); c.globalAlpha = 0.5 * (1 - u) * k; E(c, 200 + u * 10 + i * 30, 70 - u * 36, 3 + u * 5, 2 + u * 4, '#c8c8d0'); c.restore(); } }
+      if (!after(S, t, 'L25', 3)) { snowBg(c, t); snowF(c, t, 90); kago(c, 160, 160, 2.2, { snow: true, door: after(S, t, 'L25', 1) }); dim(c, 0.2 * sg(t, at(S, 'L25', 1), at(S, 'L25', 2)), '#2c3040'); if (after(S, t, 'L25', 2)) plate(c, 40, 44, '直弼、討ち取られる', '#f8c8a8'); return { z: 1.04 + 0.06 * sg(t, at(S, 'L25', 0), at(S, 'L25', 3)), fx: 160, fy: 120 }; }
+      hall(c, t, {}); dim(c, 0.3, '#0c0806'); R(c, 70, 108, 150, 6, '#5c3c24'); R(c, 66, 106, 10, 10, '#c8a860'); R(c, 214, 98, 16, 18, '#8c7c64'); R(c, 216, 96, 12, 4, '#2c2420'); for (let i = 0; i < 2; i++) { const k = after(S, t, 'L25', 6) ? sg(t, at(S, 'L25', 6) + i * 0.7, at(S, 'L25', 6) + i * 0.7 + 0.4) : 0; for (let j = 0; j < 6; j++) { const u = fr(t * 0.3 + j / 6); c.save(); c.globalAlpha = 0.6 * (1 - u) * k; E(c, 222 + u * 14 + i * 26, 92 - u * 44, 4 + u * 7, 3 + u * 5, '#d8d8e0'); c.restore(); } } if (after(S, t, 'L25', 6)) { const n = after(S, t, 'L25', 6) ? Math.min(2, 1 + Math.floor((t - at(S, 'L25', 6)) / 0.7)) : 0; for (let i = 0; i < n; i++) tag(c, 230 + i * 30, 130, '一服', '#f4ecd8', '#3c2c1c'); }
       if (after(S, t, 'L25', 6)) plate(c, 40, 44, 'たばこを二服', '#f8e8b0'); if (after(S, t, 'L25', 8)) stamp(c, t, at(S, 'L25', 8), 160, 128, 'わずか数分', 112, '#c81818');
       return { z: 1.04, fx: 160, fy: 96 };
     }
     if (b === 'L26') {
-      if (!after(S, t, 'L26', 4)) { gateView(c, t, {}); snowF(c, t, 80); dim(c, 0.3, '#2c3040'); const k = sg(t, at(S, 'L26', 2), at(S, 'L26', 4) + 0.5); robeSil(c, GUARD, lerp(90, 160, k), 184, { s: 1.5, pose: k > 0 ? 'stand' : 'kneel', arm: k > 0 ? 'reach' : null, rim: '#e8ecf4', dark: '#14141c', f: k > 0 && k < 1 ? Math.floor(t * 6) % 4 : -1 }); plate(c, 40, 44, '彦根藩士　小河原秀之丞', '#f8e8b0'); return { z: 1.05, fx: 140, fy: 130 }; }
-      bgF(c, '#c8ccd4'); snowF(c, t, 70); dim(c, 0.45, '#1c2030'); for (let i = 0; i < 26; i++) E(c, 60 + i * 8 + Math.sin(i) * 4, 150 + (i % 2) * 8, 3, 1.5, '#8c94a4');
+      if (!after(S, t, 'L26', 4)) { gateView(c, t, {}); snowF(c, t, 80); dim(c, 0.3, '#2c3040'); const k = sg(t, at(S, 'L26', 2), at(S, 'L26', 4) + 0.5); robeSil(c, GUARD, lerp(90, 160, k), 170, { s: 1.5, pose: k > 0 ? 'stand' : 'kneel', arm: k > 0 ? 'reach' : null, rim: '#e8ecf4', dark: '#14141c', f: k > 0 && k < 1 ? Math.floor(t * 6) % 4 : -1 }); plate(c, 40, 44, '彦根藩士　小河原秀之丞', '#f8e8b0'); return { z: 1.05, fx: 140, fy: 130 }; }
+      gateView(c, t, { foot: true }); snowF(c, t, 70); dim(c, 0.45, '#1c2030'); for (let i = 0; i < 26; i++) E(c, 60 + i * 8 + Math.sin(i) * 4, 150 + (i % 2) * 8, 3, 1.5, '#8c94a4');
       plate(c, 40, 44, 'その日のうちに', '#c8c8e0'); if (after(S, t, 'L26', 7)) plate(c, 40, 68, '無念の言葉', '#f8c8a8');
       return { z: 1.04, fx: 160, fy: 110 };
     }
@@ -309,7 +309,7 @@ const OL = {
     return { z: 1.03, fx: 160, fy: 96 };
   }
 };
-OL.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L25', 0), 'wind', 4); ev(at(S, 'L25', 2), 'toll'); ev(at(S, 'L25', 6), 'breath'); ev(at(S, 'L25', 8) - 0.05, 'stamp'); ev(at(S, 'L26', 2), 'excl'); steps(ev, at(S, 'L26', 3), 5, 0.4); ev(at(S, 'L26', 5), 'fall'); ev(at(S, 'L26', 7), 'toll'); };
+OL.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L25', 0), 'wind', 4); ev(at(S, 'L25', 2), 'toll'); ev(at(S, 'L25', 6), 'breath'); ev(at(S, 'L25', 8) - 0.05, 'stamp'); ev(at(S, 'L26', 2), 'excl'); steps(ev, at(S, 'L26', 3), 5, 0.4); ev(at(S, 'L26', 5), 'thud'); ev(at(S, 'L26', 7), 'toll'); };
 OL.bgmTrack = (S, tr) => { tr.mute = [at(S, 'OG1', 0) - 0.4, S.dur + 1]; };
 
 /* ---- OM: the attackers' fate; the surrender; the onlookers; the senryū ---- */
@@ -326,7 +326,7 @@ const OM = {
       return { z: 1.02, fx: 160, fy: 100 };
     }
     if (b === 'L28') {
-      if (!after(S, t, 'L28', 3)) { bgF(c, '#2c3038'); snowF(c, t, 40, 0.6); for (let i = 0; i < 8; i++) robe(c, RONIN, 50 + i * 30, 170, { pose: 'kneel', s: 1 }); plate(c, 40, 44, '8人、自ら名乗り出る', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 120 }; }
+      if (!after(S, t, 'L28', 3)) { bgF(c, '#2c3038'); snowF(c, t, 40, 0.6); for (let i = 0; i < 8; i++) robe(c, RONIN, 50 + i * 30, 160, { pose: 'kneel', s: 1 }); plate(c, 40, 44, '8人、自ら名乗り出る', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 120 }; }
       bgF(c, '#1c140c'); letter(c, 160, 36, ['斬奸', '趣意書'], { h: 104 }); if (after(S, t, 'L28', 5)) plate(c, 40, 140, 'その多くは、のちに斬首', '#c8c8e0');
       return { z: 1.04, fx: 160, fy: 90 };
     }
@@ -346,12 +346,12 @@ const ON = {
     const b = beat(S, t, ['L30', 'L31', 'L32']);
     if (b === 'L30') { castle(c, t, { name: '江戸城' }); snowF(c, t, 30, 0.6); dim(c, 0.5 * sg(t, at(S, 'L30', 0), at(S, 'L30', 2)), '#0c0c14'); if (after(S, t, 'L30', 2)) stamp(c, t, at(S, 'L30', 2), 160, 100, '伏せられた死', 128, '#5c5c64'); return { z: 1.03, fx: 160, fy: 96 }; }
     if (b === 'L31') {
-      if (!after(S, t, 'L31', 4)) { bgF(c, '#1c140c'); letter(c, 160, 36, ['公の記録', '急病にて', '療養ののち'], { h: 104 }); if (after(S, t, 'L31', 2)) plate(c, 40, 140, '急な病で亡くなった', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 90 }; }
+      if (!after(S, t, 'L31', 4)) { bgF(c, '#1c140c'); letter(c, 236, 36, ['公の記録', '急病にて', '療養ののち'], { h: 104 }); if (after(S, t, 'L31', 2)) plate(c, 40, 68, '急な病で亡くなった', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 90 }; }
       bgF(c, '#1c140c'); R(c, 110, 70, 100, 56, '#5c3c24'); R(c, 114, 74, 92, 48, '#8c6c44'); R(c, 110, 92, 100, 6, '#c8281c'); for (let i = 0; i < 3; i++) { L(c, 130 + i * 24, 78, 140 + i * 24, 116, '#e8c890', 3); L(c, 140 + i * 24, 100, 148 + i * 24, 112, '#e8c890', 2); }
       plate(c, 40, 44, '将軍からの見舞い', '#f8e8b0'); if (after(S, t, 'L31', 6)) plate(c, 104, 136, '朝鮮人参', '#f8e070');
       return { z: 1.04, fx: 160, fy: 96 };
     }
-    if (!after(S, t, 'L32', 3)) { bgF(c, '#1c140c'); const box = (x, txt) => { R(c, x - 56, 64, 112, 40, '#141008'); R(c, x - 54, 66, 108, 36, '#2c2418'); const s = textSpr(txt, 16, '#f4ecd8'); c.drawImage(s, x - s.width / 2, 75); }; box(96, '井伊家の取り潰し'); if (after(S, t, 'L32', 1)) box(224, '水戸への仇討ち'); for (const x of [96, 224]) if (x === 96 || after(S, t, 'L32', 1)) { L(c, x - 50, 108, x + 50, 60, '#c81818', 3); } if (after(S, t, 'L32', 2)) plate(c, 104, 128, '破格の計らい', '#f8e070'); return { z: 1.02, fx: 160, fy: 96 }; }
+    if (!after(S, t, 'L32', 3)) { bgF(c, '#1c140c'); const box = (x, txt) => { R(c, x - 70, 64, 140, 40, '#141008'); R(c, x - 68, 66, 136, 36, '#2c2418'); const s = textSpr(txt, 16, '#f4ecd8'); c.drawImage(s, x - s.width / 2, 75); }; box(88, '井伊家の取り潰し'); if (after(S, t, 'L32', 1)) box(232, '水戸への仇討ち'); for (const x of [88, 232]) if (x === 88 || after(S, t, 'L32', 1)) { L(c, x - 60, 108, x + 60, 60, '#c81818', 3); } if (after(S, t, 'L32', 2)) plate(c, 104, 128, '破格の計らい', '#f8e070'); return { z: 1.02, fx: 160, fy: 96 }; }
     bgF(c, '#3c4048'); grave(c, 110, 40, ['万延元年', '閏三月二十八日']); snowF(c, t, 20, 0.5);
     if (after(S, t, 'L32', 3)) tag(c, 40, 44, '豪徳寺', '#f4ecd8', '#3c2c1c');
     if (after(S, t, 'L32', 5)) { plate(c, 168, 52, '3月3日', '#c8c8e0'); const k = sg(t, at(S, 'L32', 5), at(S, 'L32', 5) + 0.4); if (k > 0) L(c, 160, 62, 160 + 74 * k, 62, '#c81818', 3); }
@@ -402,4 +402,4 @@ OP.ending = true;
 /* ---- the Short / TikTok ---- */
 const SS1 = { name: '桜田門外', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { gateView(c, t, { proc: 0.55 }); snowF(c, t, 80); if (after(S, t, 'S1', 2)) stamp(c, t, at(S, 'S1', 2) - 0.1, 160, 70, '桜田門外の変', 112, '#c81818'); if (after(S, t, 'S1', 5)) plate(c, 104, 96, '大老　井伊直弼', '#f8c8a8'); return { z: 1.03 + 0.04 * sg(t, 0, S.dur), fx: 160, fy: 110 }; } };
 const SST = { name: '供の数', ch: '', bgm: 'hell', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { forceBars(c, t, 18, 60, { lbl: ['18人', '60人'] }); if (after(S, t, 'T2', 3)) plate(c, 104, 44, 'わずか数分', '#f8c8a8'); return { z: 1.04, fx: 160, fy: 96 }; } };
-const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 2.4; }, draw(c, t, S) { if (!after(S, t, 'S2', 2)) { bgF(c, '#c8ccd4'); snowF(c, t, 50); swordBag(c, 170, 100, { s: 1.4, sheath: true }); stamp(c, t, at(S, 'S2', 1), 160, 140, '？', 40, '#8c5c1c'); return { z: 1.06, fx: 160, fy: 100 }; } bgF(c, '#0c0c14'); letter(c, 160, 40, ['警告'], { h: 88, seal: true }); stamp(c, t, at(S, 'S2', 4), 160, 140, '？', 40, '#8c5c1c'); return { z: 1.06, fx: 160, fy: 90 }; } };
+const SS2 = { name: '謎', ch: '', bgm: 'eerie', init(S) { S.dur = lastSe(S) + 2.4; }, draw(c, t, S) { if (!after(S, t, 'S2', 2)) { snowBg(c, t); snowF(c, t, 50); swordBag(c, 170, 100, { s: 1.4, sheath: true }); stamp(c, t, at(S, 'S2', 1), 160, 140, '？', 40, '#8c5c1c'); return { z: 1.06, fx: 160, fy: 100 }; } bgF(c, '#0c0c14'); letter(c, 160, 40, ['警告'], { h: 88, seal: true }); stamp(c, t, at(S, 'S2', 4), 160, 140, '？', 40, '#8c5c1c'); return { z: 1.06, fx: 160, fy: 90 }; } };

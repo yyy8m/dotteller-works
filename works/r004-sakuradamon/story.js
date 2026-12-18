@@ -39,6 +39,7 @@ const PLAN_TIKTOK = [
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.2 },
   { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.25 },
   { sc: OH, pre: 0.1, items: ['L17'], tr: 'dither', td: 0.25 },
+  { sc: OI, pre: 0.1, items: ['L19'], tr: 'dither', td: 0.25 },
   { sc: OJ, pre: 0.1, items: ['L21'], tr: 'dither', td: 0.25 },
   { sc: OK, pre: 0.1, items: ['L23'], tr: 'dither', td: 0.25 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },

@@ -127,13 +127,14 @@ const ROUTE = [[86, 72], [120, 96], [160, 112], [222, 118]];
 function edoMap(c, t, o = {}) {
   bgF(c, '#2c2418'); R(c, 8, 30, 304, 120, o.snow ? '#e8eaee' : '#d8c8a0');
   PF(c, [200, 30, 312, 30, 312, 150, 252, 150, 248, 124, 222, 108, 206, 70], '#7ca0b8'); PF(c, [216, 30, 312, 30, 312, 134, 264, 132, 256, 104, 226, 76], o.snow ? '#d8dce4' : '#b8a880'); // moat, the castle ground
-  tag(c, 240, 40, '江戸城', '#2c2018', o.snow ? '#d8dce4' : '#b8a880');
+  for (let r = 0; r < 6; r++) for (let k = 0; k < 12; k++) { const x = 14 + k * 17 + (r % 2) * 6, y = 36 + r * 19; if (x > 196 - r * 2 || (x > 40 && x < 100 && y > 40 && y < 86) || (x > 136 && x < 184 && y > 92)) continue; R(c, x, y, 12, 11, o.snow ? '#c8ccd6' : '#c4b48c'); R(c, x, y, 12, 2, o.snow ? '#f4f6fa' : '#b0a078'); }
+  tag(c, 244, 58, '江戸城', '#f4ecd8', '#5c3c1c');
   R(c, 54, 50, 34, 28, '#8c6c4c'); R(c, 56, 52, 30, 24, o.snow ? '#f4f6fa' : '#c8b088'); R(c, 146, 100, 28, 22, '#6c5c4c'); R(c, 148, 102, 24, 18, o.snow ? '#f4f6fa' : '#c0b090'); R(c, 228, 112, 12, 12, '#2c2420');
   PL(c, [86, 72, 120, 96, 160, 112, 222, 118], '#a8845c', 3);
   if (o.route) arrowPath(c, ROUTE, o.route, HIK);
   if (o.attack) { const k = o.attack; for (const [a, b] of [[[184, 70], [176, 104]], [[200, 150], [184, 118]], [[132, 150], [172, 120]], [[150, 64], [174, 104]]]) arrowPath(c, [a, b], k, MITO, 2); }
   if (o.dot != null) { const p = o.dot; let x, y; const seg = ROUTE.length - 1, q = Math.min(seg - 1e-6, p * seg), i = Math.floor(q), u = q - i; x = lerp(ROUTE[i][0], ROUTE[i + 1][0], u); y = lerp(ROUTE[i][1], ROUTE[i + 1][1], u); R(c, x - 6, y - 4, 12, 8, '#1c1c14'); R(c, x - 5, y - 3, 10, 6, HIK); }
-  for (const n of (o.hl || Object.keys(EDO))) { const [x, y] = EDO[n]; if (n === '江戸城') continue; const w = textSpr(n, 12, '#fff').width; tag(c, n === '桜田門' ? x - 18 : x - w / 2, n === '彦根藩邸' ? y - 26 : n === '桜田門' ? y - 30 : y + 14, n, '#f4ecd8', n === '彦根藩邸' ? HIK : '#5c3c1c'); }
+  for (const n of (o.hl || Object.keys(EDO))) { const [x, y] = EDO[n]; if (n === '江戸城') continue; const w = textSpr(n, 12, '#fff').width; tag(c, n === '桜田門' ? x - 18 : n === '杵築藩邸' ? x - w - 18 : x - w / 2, n === '彦根藩邸' ? y - 26 : n === '桜田門' ? y - 30 : n === '杵築藩邸' ? y - 4 : y + 14, n, '#f4ecd8', n === '彦根藩邸' ? HIK : '#5c3c1c'); }
   if (o.snow) snowF(c, t, 30, 0.8);
 }
 // a bukan (a printed guide to the daimyō: crests, retinues)
@@ -175,3 +176,5 @@ const ogaFace = (o = {}) => samFace({ id: 'og', skin: '#e0b890', hair: '#1c1c24'
 const PORTRAITS = {
   ogawara: p => withMouth('pmog', ogaFace({ blink: p.blink }), p, 23, 29),
 };
+// a plain snowy backdrop for close shots: grey sky, the castle wall far off, trampled snow
+function snowBg(c, t) { VG(c, 0, 0, W, 120, ['#6c7484', '#9ca4b0', '#c4c8d0']); R(c, 0, 72, W, 40, '#8c8c88'); for (let r = 0; r < 5; r++) for (let k = 0; k < 21; k++) R(c, k * 16 + (r % 2) * 8, 74 + r * 8, 15, 7, r % 2 ? '#9a9a96' : '#868682'); R(c, 0, 70, W, 4, '#f4f6fa'); snowGround(c, 112); for (let i = 0; i < 24; i++) E(c, hash(i * 3) * 320, 124 + hash(i * 7) * 100, 4, 2, '#b8c0cc'); }
