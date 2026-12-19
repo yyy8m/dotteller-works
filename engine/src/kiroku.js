@@ -371,7 +371,7 @@ function closeUp(c, t, face, o = {}) {
   const br = Math.round(Math.sin(t * 2.2) * 1);
   const tk = window.__talk;
   if (o.talk !== false && tk && tk.mouth && tk.spk !== 'lamp' && tk.spk !== 'uwasa' && tk.spk !== 'narrator' && tk.spk !== 'biwa' && tk.spk !== 'bunzo' && (!o.spk || o.spk === tk.spk)) { // the speaker's big face talks: draw the open mouth on a 1x copy, then enlarge
-    const [mc, mxc] = slot('cuMouth', face.width, face.height); mxc.clearRect(0, 0, face.width, face.height); mxc.drawImage(face, 0, 0); mxc.save(); mxc.translate(1, 1); const [mx, my] = o.mouthAt || [24, 31]; portraitMouth(mxc, face, mx, my, tk.mouth); mxc.restore(); face = mc; }
+    const [mc, mxc] = slot('cuMouth', face.width, face.height); mxc.clearRect(0, 0, face.width, face.height); mxc.drawImage(face, 0, 0); mxc.save(); mxc.translate(1, 1); const [mx, my] = o.mouthAt || [24, 31]; portraitMouth(mxc, face, mx, my, Math.min(1, tk.mouth)); /* Muse 連絡71: never the wide-open mouth on a big face */ mxc.restore(); face = mc; }
   blit(c, face, 160, 110 + br, 24, 24, { s: o.s || 3.5 });
   if (o.after) o.after(c, t);
   return { z: 1 + 0.03 * Math.sin(t * 0.5), fx: 160, fy: 104 };

@@ -118,7 +118,7 @@ function drawSubs(f, st, cx, yBottom, perLine, lh, face, size = 16, maxL = 3) {
   const y0 = yBottom - lines.length * lh;
   f.fillStyle = DA('#000000', 0.55); f.fillRect(0, y0 - 8, f.canvas.width, lines.length * lh + 12);
   const maxW = f.canvas.width * 0.92; // >=4% margin on each side (Muse 連絡20): a line that is still too wide is drawn smaller
-  lines.forEach(([l, v], i) => { const z = [size, 20, 16].find(q => textSpr(l, q, '#fff').width - 2 <= maxW) || 16, w = textSpr(l, z, '#fff').width - 2; if (v) outlineText(f, v, cx - w / 2, y0 + i * lh + (size - z) / 2, C.white, z, z > 16 ? 3 : 2); });
+  lines.forEach(([l, v], i) => { const z = [size, 16].find(q => textSpr(l, q, '#fff').width - 2 <= maxW) || 16, w = textSpr(l, z, '#fff').width - 2; if (v) outlineText(f, v, cx - w / 2, y0 + i * lh + (size - z) / 2, C.white, z, z > 16 ? 3 : 2); });
   if (face) { const fx = 8, fy = y0 - 8 - 54; R(f, fx - 2, fy - 2, 52, 52, '#000000'); R(f, fx - 1, fy - 1, 50, 50, BR.cream); R(f, fx, fy, 48, 48, (SPK[st.spk] || { bg: ['#222', '#444'] }).bg[0]); f.drawImage(st.face, fx - 1, fy - 1); outlineText(f, st.name, fx + 56, fy + 30, C.uiY, 16, 1); }
 }
 /* wide video: the game's dialog window (chunky 2x frame, name plate, face, typewriter text, blinking ▼) */
@@ -194,7 +194,7 @@ function composeFrame(mode, T) {
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
-  if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
+  if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 10, 36, false, 32, 2); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;

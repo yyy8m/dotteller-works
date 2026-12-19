@@ -10,7 +10,7 @@ const cap = (c, txt, y = 46, col = '#f8e8b0') => plate(c, 40, y, txt, col);
 function stamp(c, t, t0, x, y, txt, w = 80, col = '#c81818') { const k = eOut(sg(t, t0, t0 + 0.25)); if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(-0.14); c.scale(2 - k, 2 - k); c.globalAlpha = k; R(c, -w / 2, -16, w, 32, col); R(c, -w / 2 + 3, -13, w - 6, 26, '#f4f0e8'); const s = textSpr(txt, 16, col); c.drawImage(s, -s.width / 2, -9); c.restore(); }
 function bgF(c, col) { c.drawImage(cached('bgF' + col, () => { const [cv, x] = mk(W, H); R(x, 0, 0, W, H, col); const [r0, g0, b0] = hex(col), c2 = 'rgb(' + Math.min(255, r0 + 10) + ',' + Math.min(255, g0 + 10) + ',' + Math.min(255, b0 + 13) + ')'; for (let y = 0; y < H; y += 2) for (let xx = (y >> 1 & 1) * 2; xx < W; xx += 4) R(x, xx, y, 1, 1, c2); return cv; }), 0, 0); }
 // a small label on maps (12px, dark box)
-function tag(c, x, y, txt, col = '#f4ecd8', bg = '#1c140c') { const s = textSpr(txt, 12, col); R(c, x - 2, y - 2, s.width + 4, 15, bg); TX(c, txt, x, y, col, 12, null); }
+function tag(c, x, y, txt, col = '#f4ecd8', bg = '#1c140c') { const z = typeof SHORT !== 'undefined' && SHORT ? 16 : 12; /* vertical builds show the scene small: DotGothic16 at its design size keeps every stroke (Muse 連絡75) */ const s = textSpr(txt, z, col); R(c, x - 2, y - 2, s.width + 4, z + 3, bg); TX(c, txt, x, y, col, z, null); }
 // date card: "9月15日" with the era on top and a small sub line
 function dateCard(c, t, txt, sub, o = {}) { bgF(c, o.bg || '#1c140c'); R(c, 84, 36, 152, 104, '#e8dcc0'); R(c, 84, 36, 152, 20, '#8c2c1c'); R(c, 88, 60, 144, 76, '#f4ecd8'); const se = textSpr(o.era || '慶長5年', 12, '#f4ecd8'); c.drawImage(se, 160 - se.width / 2, 39); const s = textSpr(txt, 16, '#2c2018'); c.save(); c.translate(160, 92); c.scale(2, 2); c.drawImage(s, -s.width / 2, -9); c.restore(); if (sub) { const s2 = textSpr(sub, 12, '#6c4c2c'); c.drawImage(s2, 160 - s2.width / 2, 116); } }
 // hanging paper with vertical text (a poem, a letter)
@@ -124,15 +124,18 @@ function minoMap(c, t, o = {}) {
 // the battlefield, seen from above. Units: [x, y, name, side]. o.fog, o.betray 0..1, o.collapse 0..1, o.shimazu 0..1, o.guns (fire at Matsuoyama), o.clash, o.hl (names)
 const EAST = '#3c5ca8', WEST = '#a8402c', KOBA = '#c8a030', MORI = '#5c8c4c';
 const UNITS = [[36, 48, '石田', 'W'], [84, 60, '島津', 'W'], [40, 88, '宇喜多', 'W'], [62, 118, '大谷', 'W'], [122, 122, '脇坂', 'W'], [156, 122, '小早川', 'K'], [128, 44, '黒田', 'E'], [118, 88, '福島', 'E'], [166, 72, '井伊', 'E'], [244, 72, '家康', 'I'], [262, 100, '吉川', 'M'], [290, 128, '毛利', 'M']];
+// vertical builds (16-px labels): a roomier layout of the same field, so no label touches another or the edge (Muse 連絡75)
+const TALLMAP = typeof SHORT !== 'undefined' && SHORT;
+const UNITS_T = [[30, 28, '石田', 'W'], [80, 60, '島津', 'W'], [30, 92, '宇喜多', 'W'], [44, 128, '大谷', 'W'], [104, 130, '脇坂', 'W'], [160, 124, '小早川', 'K'], [130, 24, '黒田', 'E'], [124, 90, '福島', 'E'], [178, 60, '井伊', 'E'], [262, 28, '家康', 'I'], [262, 84, '吉川', 'M'], [276, 128, '毛利', 'M']];
 function battleMap(c, t, o = {}) {
   R(c, 0, 0, W, H, '#6c7c4c'); for (let i = 0; i < 30; i++) R(c, (i * 67) % 320, (i * 41) % 150, 10, 1, '#7c8c5c');
-  for (const [x, y, rx, ry] of [[36, 50, 24, 13], [156, 126, 32, 16], [290, 130, 32, 15], [244, 74, 16, 9]]) { E(c, x, y, rx, ry, '#4c5c38'); E(c, x - 2, y - 2, rx * 0.7, ry * 0.6, '#5c6c44'); }
+  for (const [x, y, rx, ry] of (TALLMAP ? [[30, 32, 24, 13], [160, 128, 32, 16], [276, 132, 30, 14], [262, 32, 16, 9]] : [[36, 50, 24, 13], [156, 126, 32, 16], [290, 130, 32, 15], [244, 74, 16, 9]])) { E(c, x, y, rx, ry, '#4c5c38'); E(c, x - 2, y - 2, rx * 0.7, ry * 0.6, '#5c6c44'); }
   PL(c, [0, 80, 120, 82, 200, 76, 320, 72], '#a8946c', 3);
-  if (o.labels !== false) { tag(c, 186, 112, '松尾山', '#f4ecd8', '#2c3c24'); tag(c, 226, 130, '南宮山', '#f4ecd8', '#2c3c24'); tag(c, 188, 60, '中山道', '#2c2018', '#a8946c'); }
+  if (o.labels !== false) { const [m, n, r] = TALLMAP ? [[176, 104], [210, 136], [196, 34]] : [[186, 112], [226, 130], [188, 60]]; tag(c, m[0], m[1], '松尾山', '#f4ecd8', '#2c3c24'); tag(c, n[0], n[1], '南宮山', '#f4ecd8', '#2c3c24'); tag(c, r[0], r[1], '中山道', '#2c2018', '#a8946c'); }
   const fl = o.betray || 0, col = o.collapse || 0;
-  for (const [x0, y0, n, sd] of [...UNITS.filter(u => u[3] !== 'K'), ...UNITS.filter(u => u[3] === 'K')]) {
+  const UU = TALLMAP ? UNITS_T : UNITS; for (const [x0, y0, n, sd] of [...UU.filter(u => u[3] !== 'K'), ...UU.filter(u => u[3] === 'K')]) {
     let x = x0, y = y0, cl = sd === 'E' || sd === 'I' ? EAST : sd === 'K' ? KOBA : sd === 'M' ? MORI : WEST, a = 1;
-    if (sd === 'K' && fl > 0) { x = lerp(x0, 84, eOut(fl)); y = lerp(y0, 100, eOut(fl)); if (fl > 0.5) cl = EAST; }
+    if (sd === 'K' && fl > 0) { x = lerp(x0, TALLMAP ? 82 : 84, eOut(fl)); y = lerp(y0, TALLMAP ? 110 : 100, eOut(fl)); if (fl > 0.5) cl = EAST; }
     if (n === '脇坂' && fl > 0.7) cl = EAST;
     if (sd === 'W' && n !== '脇坂' && col > 0) { a = 1 - col * 0.75; x -= col * 18; }
     if (n === '島津' && o.shimazu) { const k = o.shimazu; x = lerp(84, 200, k); y = lerp(60, 98, k) + Math.sin(k * 6) * 4; a = 1; }
