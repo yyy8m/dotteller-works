@@ -224,7 +224,7 @@ function textSpr(str, size, col) {
   const w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2), h = size + 4;
   const [cv, x] = mk(w, h); x.font = size + 'px ' + FONT; x.textBaseline = 'top'; x.fillStyle = col; x.fillText(str, 0, 1);
   const im = x.getImageData(0, 0, w, h), d = im.data, [r, g, b] = hex(col);
-  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 120; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 64; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
   x.putImageData(im, 0, 0); cv.__txt = 1; _tc.set(k, cv); return cv; // __txt: lets the tall crop keep text whole
 }
 function TX(c, str, x, y, col, size = 16, sh = C.uiD) {
@@ -2251,7 +2251,7 @@ function composeFrame(mode, T) {
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
-  if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
+  if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
