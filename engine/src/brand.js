@@ -53,7 +53,9 @@ const S0 = {
     // scroll: wide enough for the title and the subtitle (split at the full-width space if it is long)
     const fit = cached('scrollFit', () => {
       // a long title with a full-width space is drawn on two lines (e.g. 八王子スーパー　強盗殺人事件)
-      const two = textSpr(WORK.title, 16, BR.ink).width - 2 > 184 && WORK.title.includes('　'), tl = two ? WORK.title.split('　') : [WORK.title];
+      // scroll_title (lines.json) marks where a long title without a space breaks (e.g. チェルノブイリ　原子力発電所事故)
+      const TT = WORK.scroll_title || WORK.title;
+      const two = textSpr(TT, 16, BR.ink).width - 2 > 184 && TT.includes('　'), tl = two ? TT.split('　') : [TT];
       const ts = [32, 24, 16].find(z => tl.every(x => textSpr(x, z, BR.ink).width - 2 <= 184)) || 16;
       let sub = [WORK.author]; if (textSpr(WORK.author, 16, BR.ink).width - 2 > 184 && WORK.author.includes('　')) sub = WORK.author.split('　');
       const need = Math.max(...tl.map(x => textSpr(x, ts, BR.ink).width), ...sub.map(x => textSpr(x, 16, BR.ink).width)) + 20;
