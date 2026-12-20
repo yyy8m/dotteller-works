@@ -2062,7 +2062,7 @@ const KH = {
     return { z: 1.14, fx: 124, fy: 112 };
   }
 };
-KH.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L15', 0), 'wind', 3); ev(at(S, 'L15', 5) - 0.05, 'stamp'); ev(at(S, 'L15', 5) + 0.3, 'heart'); ev(at(S, 'L16', 1), 'wind', 2); for (let i = 0; i < 6; i++) ev(at(S, 'L16', 2) + i * 0.7, 'step'); ev(at(S, 'L16', 5), 'water', 3); ev(at(S, 'L17', 2), 'water', 4); ev(at(S, 'L18', 1), 'stamp'); };
+KH.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L15', 0), 'wind', 3); ev(at(S, 'L15', 5) - 0.05, 'stamp'); ev(at(S, 'L15', 5) + 0.3, 'heart'); ev(at(S, 'L16', 1), 'wind', 2); for (let i = 0; i < 6; i++) ev(at(S, 'L16', 2) + i * 0.7, 'step'); ev(at(S, 'L16', 5), 'rain', 2); ev(at(S, 'L17', 2), 'rain', 2); ev(at(S, 'L18', 1), 'stamp'); };
 KH.bgmTrack = (S, tr) => { tr.mute = [at(S, 'L16', 0), at(S, 'L17', 4)]; };
 
 /* ---- KI: the fog lifts (midpoint) — 8 am; 10/28 in today's calendar; the enemy who should be on the mountain ---- */
@@ -2181,7 +2181,7 @@ const KM = {
     plate(c, 40, 44, '死者（伝承）', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 96 };
   }
 };
-KM.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L29', 1), 'whoosh'); ev(at(S, 'L29', 3) - 0.05, 'stamp'); ev(at(S, 'L30', 2), 'toll'); ev(at(S, 'L30', 4) - 0.05, 'stamp'); ev(at(S, 'L31', 0), 'whoosh'); ev(at(S, 'L31', 1), 'water', 2); ev(at(S, 'L31', 4), 'tick'); ev(at(S, 'L32', 1), 'toll'); ev(at(S, 'L32', 4), 'thud'); ev(at(S, 'L32', 5), 'thud'); };
+KM.sfx = (S, ev0) => { const ev = EV(ev0); ev(at(S, 'L29', 1), 'whoosh'); ev(at(S, 'L29', 3) - 0.05, 'stamp'); ev(at(S, 'L30', 2), 'toll'); ev(at(S, 'L30', 4) - 0.05, 'stamp'); ev(at(S, 'L31', 0), 'whoosh'); ev(at(S, 'L31', 1), 'rain', 2); ev(at(S, 'L31', 4), 'tick'); ev(at(S, 'L32', 1), 'toll'); ev(at(S, 'L32', 4), 'thud'); ev(at(S, 'L32', 5), 'thud'); };
 
 /* ---- KN: who won? — first half Uesugi, second half Takeda; both claimed it; the seven letters of thanks, three left ---- */
 const KN = {
