@@ -1,7 +1,13 @@
 {
- "youtube_main": "https://youtu.be/P6vxRV50J3E",
- "youtube_short": "https://youtu.be/prFErDSyhVs",
+ "youtube_main": "https://youtu.be/Ql9pJw_AGRc",
+ "youtube_short": "https://youtu.be/Zpto6qc3TGw",
  "playlist_id": "PLfj64XjirCds",
  "blog_post_id": "8215076137933594134",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-toshi-016-kyotou-o.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-toshi-016-kyotou-o.html",
+ "retired_mains": [
+  "https://youtu.be/P6vxRV50J3E"
+ ],
+ "retired_shorts": [
+  "https://youtu.be/prFErDSyhVs"
+ ]
 }
