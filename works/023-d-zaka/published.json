@@ -1,7 +1,13 @@
 {
- "youtube_main": "https://youtu.be/rItYu5GHvAk",
- "youtube_short": "https://youtu.be/b7eW4N2mcH0",
+ "youtube_main": "https://youtu.be/tFvil37cnvg",
+ "youtube_short": "https://youtu.be/MOAcT7mO1cg",
  "playlist_id": "PLNhkGqYuSsA0",
  "blog_post_id": "2567052661269814241",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-023-d-zaka.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-023-d-zaka.html",
+ "retired_mains": [
+  "https://youtu.be/rItYu5GHvAk"
+ ],
+ "retired_shorts": [
+  "https://youtu.be/b7eW4N2mcH0"
+ ]
 }

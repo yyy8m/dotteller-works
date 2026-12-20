@@ -217,14 +217,43 @@ function tintSpr(spr, col, id) {
 /* ---- crisp pixel text (DotGothic16, alpha thresholded) ---- */
 const FONT = '"DotGothic16", "MS Gothic", "Osaka-Mono", monospace';
 const _tc = new Map();
+const _gc = new Map();
+function glyphA(ch, size) { // alpha (0..255) of one glyph on the pixel grid, w x (size + 4), and its advance
+  const k = ch + '|' + size; let g = _gc.get(k); if (g) return g;
+  const K = 8, F = size * K, h = size + 4, [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
+  const adv = mx.measureText(ch).width, w = Math.max(1, Math.ceil(adv) + 2), [bc, bx] = mk(w * K, h * K), BW = w * K;
+  bx.font = F + 'px ' + FONT; bx.textBaseline = 'top'; bx.fillStyle = '#fff';
+  let best = null;
+  for (const oy of [K - 2, K, K + 2, K + 4]) for (let ox = 0; ox < K; ox++) {
+    bx.clearRect(0, 0, BW, h * K); bx.fillText(ch, ox, oy); const bd = bx.getImageData(0, 0, BW, h * K).data;
+    const a = new Uint8Array(w * h); let grey = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      let s = 0; for (let v = 1; v < K; v += 2) for (let u = 1; u < K; u += 2) s += bd[((j * K + v) * BW + i * K + u) * 4 + 3];
+      const f = s / (16 * 255); grey += Math.min(f, 1 - f);
+      a[j * w + i] = f >= 0.8 ? 255 : f <= 0.2 ? 0 : Math.round((f - 0.2) / 0.6 * 255);
+    }
+    if (!best || grey < best.grey - 1e-6) best = { grey, a };
+  }
+  g = { a: best.a, w, adv }; _gc.set(k, g); return g;
+}
 function textSpr(str, size, col) {
   const k = str + '|' + size + '|' + col; let s = _tc.get(k); if (s) return s;
   if (_tc.size > 400) _tc.clear();
   const [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
-  const w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2), h = size + 4;
-  const [cv, x] = mk(w, h); x.font = size + 'px ' + FONT; x.textBaseline = 'top'; x.fillStyle = col; x.fillText(str, 0, 1);
-  const im = x.getImageData(0, 0, w, h), d = im.data, [r, g, b] = hex(col);
-  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 120; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  const h = size + 4; let w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2);
+  { let px = 0; for (const ch of str) { const gA = glyphA(ch, size); w = Math.max(w, Math.round(px) + gA.w); px += gA.adv; } }
+  // Muse 連絡79: dense kanji (鼻・顔・寝…) do not land on the pixel grid, so a plain alpha threshold filled them in black.
+  // Each glyph is drawn 8x larger at the sub-pixel shift that best fits the pixel cells (glyphA); full cells stay solid,
+  // half-dot strokes of dense kanji become a grey pixel instead of merging into a blob.
+  const [cv, x] = mk(w, h); const im = x.createImageData(w, h), d = im.data, [r, g, b] = hex(col);
+  let px = 0;
+  for (const ch of str) {
+    const gA = glyphA(ch, size), ox = Math.round(px);
+    for (let j = 0; j < h; j++) for (let i = 0; i < gA.w; i++) { const X = ox + i; if (X >= w) break; const v = gA.a[j * gA.w + i]; if (!v) continue;
+      const o = (j * w + X) * 4; if (v > d[o + 3]) d[o + 3] = v; }
+    px += gA.adv;
+  }
+  for (let o = 0; o < d.length; o += 4) { d[o] = r; d[o + 1] = g; d[o + 2] = b; }
   x.putImageData(im, 0, 0); cv.__txt = 1; _tc.set(k, cv); return cv; // __txt: lets the tall crop keep text whole
 }
 function TX(c, str, x, y, col, size = 16, sh = C.uiD) {
@@ -1266,6 +1295,7 @@ function robeFig(st, o = {}) {
     if (st.hat === 'mage') { E(c, hx, hy - 5, 4, 2.6, shadeCol(sk, 0.92)); R(c, hx - 1, hy - 10, 3, 3, st.hair || '#1c1c24'); L(c, hx, hy - 10, hx + 3, hy - 12, st.hair || '#1c1c24', 2); } // 月代と髷
     if (st.hat === 'kabuto') { const hc = st.hatCol || '#2c2c34'; PF(c, [hx - 7, hy - 2, hx - 6, hy - 7, hx, hy - 10, hx + 6, hy - 7, hx + 7, hy - 2], hc); PF(c, [hx - 9, hy - 2, hx + 9, hy - 2, hx + 8, hy + 3, hx - 8, hy + 3], hc); L(c, hx - 9, hy - 2, hx + 9, hy - 2, shadeCol(hc, 1.5)); L(c, hx - 3, hy - 9, hx - 7, hy - 15, st.crest || '#e8c040'); L(c, hx + 3, hy - 9, hx + 7, hy - 15, st.crest || '#e8c040'); } // 兜と鍬形
     if (st.hat === 'jingasa') { PF(c, [hx - 10, hy - 3, hx, hy - 10, hx + 10, hy - 3, hx, hy - 5], st.hatCol || '#2c2c30'); L(c, hx - 10, hy - 3, hx + 10, hy - 3, '#5c5c64'); } // 足軽の陣笠
+    if (st.hat === 'zukin') { const zc = st.hatCol || '#f0ece4', z2 = shadeCol(zc, 0.82); PF(c, [hx - 7, hy - 1, hx - 6, hy - 7, hx, hy - 10, hx + 6, hy - 7, hx + 7, hy - 1, hx + 5, hy - 4, hx - 5, hy - 4], zc); R(c, hx - 7, hy - 2, 2, 10, zc); R(c, hx + 5, hy - 2, 2, 10, z2); PF(c, [hx - 6, hy + 6, hx, hy + 10, hx + 6, hy + 6, hx + 5, hy + 8, hx - 5, hy + 8], zc); L(c, hx - 5, hy - 5, hx + 5, hy - 5, z2); } // 白い頭巾（行人包み）
     if (st.hat === 'eboshi') { PF(c, [hx - 5, hy - 4, hx + 5, hy - 4, hx + 4, hy - 9, hx + 1, hy - 11, hx - 4, hy - 9], st.hatCol || '#141418'); L(c, hx - 5, hy - 4, hx + 5, hy - 4, '#2c2c34'); P(c, hx - 1, hy - 8, '#3c3c48'); }
     if (st.long) { L(c, hx - 6, hy, hx - 7, hy + 24, st.hair, 3); L(c, hx + 6, hy, hx + 7, hy + 24, st.hair, 3); }
     if (st.female) { if (!st.long) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); } L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
@@ -1295,7 +1325,7 @@ function closeUp(c, t, face, o = {}) {
   const br = Math.round(Math.sin(t * 2.2) * 1);
   const tk = window.__talk;
   if (o.talk !== false && tk && tk.mouth && tk.spk !== 'lamp' && tk.spk !== 'uwasa' && tk.spk !== 'narrator' && tk.spk !== 'biwa' && tk.spk !== 'bunzo' && (!o.spk || o.spk === tk.spk)) { // the speaker's big face talks: draw the open mouth on a 1x copy, then enlarge
-    const [mc, mxc] = slot('cuMouth', face.width, face.height); mxc.clearRect(0, 0, face.width, face.height); mxc.drawImage(face, 0, 0); mxc.save(); mxc.translate(1, 1); const [mx, my] = o.mouthAt || [24, 31]; portraitMouth(mxc, face, mx, my, tk.mouth); mxc.restore(); face = mc; }
+    const [mc, mxc] = slot('cuMouth', face.width, face.height); mxc.clearRect(0, 0, face.width, face.height); mxc.drawImage(face, 0, 0); mxc.save(); mxc.translate(1, 1); const [mx, my] = o.mouthAt || [24, 31]; portraitMouth(mxc, face, mx, my, Math.min(1, tk.mouth)); /* Muse 連絡71: never the wide-open mouth on a big face */ mxc.restore(); face = mc; }
   blit(c, face, 160, 110 + br, 24, 24, { s: o.s || 3.5 });
   if (o.after) o.after(c, t);
   return { z: 1 + 0.03 * Math.sin(t * 0.5), fx: 160, fy: 104 };
@@ -1952,7 +1982,7 @@ const NK = {
     const b = beat(S, t, ['L46', 'L47', 'L48', 'L49', 'L50', 'L51']);
     if (b === 'L51') { const k = sg(t, at(S, 'L51', 0), at(S, 'L51', 2)); if (t < at(S, 'L51', 2) - 0.3) { nightSea(c, t, { hz: 112 }); plate(c, 40, 34, '鏡のような海、月のない夜', '#f8e8b0'); if (after(S, t, 'L51', 1)) plate(c, 40, 68, '氷山の警告 7件', '#f8c8c8'); return { z: 1.02 + 0.02 * k, fx: 160, fy: 100 }; } seabed(c, t, { light: 150 }); bowWreck(c, 150, 170, 1.2); for (let i = 0; i < 10; i++) { c.save(); c.globalAlpha = 0.4; P(c, 100 + hash(i) * 120, 140 + ((t * 3 + hash(i + 2) * 30) % 30), '#a8582c'); c.restore(); } return { z: 1.02 + 0.02 * sg(t, at(S, 'L51', 2), S.dur), fx: 150, fy: 140 }; }
     if (b === 'L50') { bgF(c, '#141c28', t); yearFlash(c, t, at(S, 'L50', 0), '2009', 216, 10, '最後の生存者'); plate(c, 40, 34, 'ミルヴィナ・ディーン 97歳', '#f8e8b0'); if (after(S, t, 'L50', 2)) { R(c, 128, 90, 64, 50, '#e8e4d8'); E(c, 160, 116, 14, 12, '#f0d4bc'); E(c, 160, 108, 14, 6, '#e8e4d8'); plate(c, 40, 108, '事故のとき、生まれて9週間', '#f8f0c8'); } return { z: 1.03, fx: 160, fy: 104 }; }
-    if (b === 'L49') { seabed(c, t, { light: 90 + 140 * sg(t, at(S, 'L49', 1), at(S, 'L49', 5)) }); bowWreck(c, 90, 172, 0.9); sternWreck(c, 250, 172, 0.9); yearFlash(c, t, at(S, 'L49', 0), '1985', 216, 10, '9月1日'); if (after(S, t, 'L49', 1)) plate(c, 40, 34, 'ロバート・バラードの調査隊', '#f8e8b0'); if (after(S, t, 'L49', 5)) plate(c, 120, 100, '600メートル', '#c8d8f8'); return { z: 1.03, fx: 160, fy: 140 }; }
+    if (b === 'L49') { seabed(c, t, { light: 90 + 140 * sg(t, at(S, 'L49', 1), at(S, 'L49', 5)) }); bowWreck(c, 90, 172, 0.9); sternWreck(c, 250, 172, 0.9); yearFlash(c, t, at(S, 'L49', 0), '1985', 216, 10, '9月1日'); if (after(S, t, 'L49', 1)) plate(c, 40, 34, 'バラードの調査隊', '#f8e8b0'); if (after(S, t, 'L49', 5)) plate(c, 120, 100, '600メートル', '#c8d8f8'); return { z: 1.03, fx: 160, fy: 140 }; }
     if (b === 'L48') { bgF(c, '#141c28', t); R(c, 100, 50, 120, 110, '#f0ece0'); R(c, 100, 50, 120, 4, '#c8c0a8'); TX(c, 'SOLAS', 132, 64, '#1c2c4c', 16, null); for (let i = 0; i < 5; i++) R(c, 114, 92 + i * 10, 92 - (i % 2) * 20, 2, '#8c8c8c'); yearFlash(c, t, at(S, 'L48', 0), '1914', 216, 10, '国際条約'); if (after(S, t, 'L48', 3)) plate(c, 40, 108, '今も、海の安全を守る', '#c8e0f8'); return { z: 1.03, fx: 160, fy: 104 }; }
     if (b === 'L47') { bgF(c, '#141c28', t); const items = ['救命ボートを全員分', '訓練をきちんと', '無線は24時間']; items.forEach((s, i) => { if (after(S, t, 'L47', 1 + i)) plate(c, 60, 50 + i * 32, '✓ ' + s, '#f8e8b0'); }); if (after(S, t, 'L47', 3)) lifeboat(c, 230, 170, 1.2, { cap: 12, n: 12 }); return { z: 1.03, fx: 160, fy: 104 }; }
     survivalBars(c, t, at(S, 'L46', 0)); TX(c, '亡くならなかった割合（女性）', 40, 44, '#c8d8f8', 16, null); 
@@ -2088,7 +2118,7 @@ function drawSubs(f, st, cx, yBottom, perLine, lh, face, size = 16, maxL = 3) {
   const y0 = yBottom - lines.length * lh;
   f.fillStyle = DA('#000000', 0.55); f.fillRect(0, y0 - 8, f.canvas.width, lines.length * lh + 12);
   const maxW = f.canvas.width * 0.92; // >=4% margin on each side (Muse 連絡20): a line that is still too wide is drawn smaller
-  lines.forEach(([l, v], i) => { const z = [size, 20, 16].find(q => textSpr(l, q, '#fff').width - 2 <= maxW) || 16, w = textSpr(l, z, '#fff').width - 2; if (v) outlineText(f, v, cx - w / 2, y0 + i * lh + (size - z) / 2, C.white, z, z > 16 ? 3 : 2); });
+  lines.forEach(([l, v], i) => { const z = [size, 16].find(q => textSpr(l, q, '#fff').width - 2 <= maxW) || 16, w = textSpr(l, z, '#fff').width - 2; if (v) outlineText(f, v, cx - w / 2, y0 + i * lh + (size - z) / 2, C.white, z, z > 16 ? 3 : 2); });
   if (face) { const fx = 8, fy = y0 - 8 - 54; R(f, fx - 2, fy - 2, 52, 52, '#000000'); R(f, fx - 1, fy - 1, 50, 50, BR.cream); R(f, fx, fy, 48, 48, (SPK[st.spk] || { bg: ['#222', '#444'] }).bg[0]); f.drawImage(st.face, fx - 1, fy - 1); outlineText(f, st.name, fx + 56, fy + 30, C.uiY, 16, 1); }
 }
 /* wide video: the game's dialog window (chunky 2x frame, name plate, face, typewriter text, blinking ▼) */
@@ -2164,7 +2194,7 @@ function composeFrame(mode, T) {
   R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
   // captions / year cards of the scene, redrawn inside the frame so the crop never cuts them
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
-  if (st) { drawSubs(f, st, 180, 604, 13, 28, false, 24, 3); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
+  if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 10, 36, false, 32, 2); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
@@ -2719,7 +2749,7 @@ async function start() {
 }
 document.getElementById('go').addEventListener('click', start);
 
-if (document.fonts) { let tries = 0; const fl = () => document.fonts.load('16px "DotGothic16"').then(r => { if (r && r.length) _tc.clear(); else if (++tries < 40) setTimeout(fl, 250); }).catch(() => {}); fl(); }
+if (document.fonts) { let tries = 0; const fl = () => document.fonts.load('16px "DotGothic16"', [...new Set(Array.from(document.scripts).map(s => s.textContent).join('').match(/[^\x00-\x7f]/g) || [])].join('')).then(r => { if (r && r.length) _tc.clear(); else if (++tries < 40) setTimeout(fl, 250); }).catch(() => {}); fl(); }
 /* test hooks (headless rendering of arbitrary times) */
 window.__prep = async () => { window.__test = true; const ac = audioInit(); TL = buildTimeline(await decodeVoices(ac)); return TL.scenes.map(s => [s.sc.name, +s.start.toFixed(2), +s.dur.toFixed(2), s.sc.ch || null]); };
 window.__draw = T => render(T);
