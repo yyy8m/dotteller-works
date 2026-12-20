@@ -63,7 +63,7 @@ const HB = {
     sit(c, NAIGU, 130, 146, { expr: drop > 0.5 ? 'shock' : 'normal' }); kneel(c, CHUDO, 196, 146, { flip: true, arm: 'reach', expr: t > sn - 0.3 ? 'shock' : 'normal', s: 0.92 });
     noseOn(c, 130, 146, { pose: 'sit', lift: 0.55 * (1 - drop), sway: drop * -0.35 }); if (drop < 1) board(c, 156, 121 + drop * 18, 1.2 + drop * 0.6, 46); zen(c, 140, 140, { porridge: true });
     if (drop > 0.9) { const u = sg(t, sn + 0.7, sn + 1.4); for (let i = 0; i < 8; i++) { const a = -Math.PI * (0.1 + 0.8 * i / 7); c.save(); c.globalAlpha = 1 - u; R(c, 136 + Math.cos(a) * 14 * u, 136 + Math.sin(a) * 12 * u, 2, 2, '#f4f0e4'); c.restore(); } }
-    if (t > sn - 0.4 && t < sn + 1.2) TX(c, 'ハ、ハックション！', 186, 92, '#fff4d8', 12, '#000000');
+    if (t > sn - 0.4 && t < sn + 1.2) TX(c, 'ハ、ハックション！', 150, 92, '#fff4d8', 16, '#000000');
     plate(c, 40, 48, aft(S, t, 'L5', 4) ? '京の都まで、知れわたった' : 'お粥の中へ', '#f8e8b0');
     return { z: 1.12 + 0.06 * drop, fx: 160, fy: 116, ...shake(t, drop > 0 && drop < 1 ? 1 : 0) };
   }
@@ -183,7 +183,7 @@ const HI = withCuts({
     setNose(0);
     const b = beat(S, t, ['L23', 'L24', 'L25', 'NA2', 'L26']);
     if (b === 'L23') { temple(c, t, {}); naigu(c, 160, 110, { len: 0, s: 0.9 }); plate(c, 40, 48, '二三日、たつうちに', '#f8e8b0'); return { z: 1.06 + 0.04 * pk(S, t, 'L23'), fx: 160, fy: 100 }; }
-    if (b === 'L24') { room(c, t, { day: true }); sit(c, NAIGU, 120, 146, {}); noseOn(c, 120, 146, { pose: 'sit', len: 0 }); sit(c, SAMU, 210, 146, { flip: true, expr: 'smile' }); stare(c, 209, 117, t); if (aft(S, t, 'L24', 3)) TX(c, 'じろじろ', 222, 96, '#fff4d8', 12, '#000000'); plate(c, 40, 48, '鼻ばかり、見ている', '#f8e8b0'); return { z: 1.12 + 0.04 * pk(S, t, 'L24'), fx: 166, fy: 114 }; }
+    if (b === 'L24') { room(c, t, { day: true }); sit(c, NAIGU, 120, 146, {}); noseOn(c, 120, 146, { pose: 'sit', len: 0 }); sit(c, SAMU, 210, 146, { flip: true, expr: 'smile' }); stare(c, 209, 117, t); if (aft(S, t, 'L24', 3)) TX(c, 'じろじろ', 220, 94, '#fff4d8', 16, '#000000'); plate(c, 40, 48, '鼻ばかり、見ている', '#f8e8b0'); return { z: 1.12 + 0.04 * pk(S, t, 'L24'), fx: 166, fy: 114 }; }
     if (b === 'L25' && !aft(S, t, 'L25', 5)) { temple(c, t, {}); const k = sg(t, at(S, 'L25', 0), at(S, 'L25', 2)); naigu(c, lerp(120, 150, k), 148, { len: 0, f: walk(t) }); robe(c, CHUDO, lerp(230, 190, k), 148, { flip: true, s: 0.92, expr: aft(S, t, 'L25', 3) ? 'smile' : 'normal', f: walk(t) }); if (aft(S, t, 'L25', 3)) TX(c, 'ぷっ', 204, 92, '#fff4d8', 12, '#000000'); plate(c, 40, 48, aft(S, t, 'L25', 3) ? 'ふっと、吹き出した' : '講堂の外で', '#f8e8b0'); return { z: 1.1, fx: 170, fy: 116 }; }
     if (b === 'L25') { temple(c, t, {}); naigu(c, 100, 148, { len: 0, flip: true }); for (let i = 0; i < 3; i++) robe(c, GEHO, 200 + i * 30, 148, { expr: 'smile', pose: 'bow' }); murmur(c, t, ['くすくす', 'ふふ'], [186, 258], 92); plate(c, 40, 48, '背中を向けたとたん', '#f8e8b0'); return { z: 1.08, fx: 170, fy: 116 }; }
     if (b === 'L26') { room(c, t, {}); kneel(c, NAIGU, 150, 146, { expr: 'sad' }); noseOn(c, 150, 146, { pose: 'kneel', len: 0 }); scroll(c, 172, 110, 60, t, ''); plate(c, 40, 48, aft(S, t, 'L26', 4) ? 'まだ、何かある' : '読みかけのお経', '#f8e8b0'); return { z: 1.14 + 0.04 * pk(S, t, 'L26'), fx: 160, fy: 112 }; }
@@ -206,7 +206,7 @@ const HJ = {
     for (let i = 0; i < 6; i++) { const x = [40, 80, 120, 200, 240, 280][i], y = 150 - (i % 2) * 4; c.save(); c.globalAlpha = 0.9; robe(c, [ZOKU1, GEHO, ZOKU2, ZOKU4, SAMU, CHUDO][i], x, y, { flip: x > 160, expr: cold > 0.5 ? 'smile' : 'normal' }); c.restore(); dim(c, 0); if (cold > 0) { c.save(); c.globalAlpha = cold * (0.6 + 0.4 * Math.sin(t * 4 + i)); R(c, x - 3, y - 47, 2, 1, '#f8e070'); R(c, x + 2, y - 47, 2, 1, '#f8e070'); c.restore(); } }
     if (cold > 0) { c.save(); c.globalAlpha = 0.35 * cold; R(c, 0, 0, W, H, '#1c0c2c'); c.restore(); }
     if (b === 'L27') plate(c, 40, 48, aft(S, t, 'L27', 4) ? '切りぬけると、物足りない' : aft(S, t, 'L27', 2) ? '他人の不幸には、同情する' : '矛盾した、二つの気持ち', '#f8e8b0');
-    else { plate(c, 40, 48, aft(S, t, 'L28', 3) ? 'ある敵意' : 'もう一度、同じ不幸に', '#f8c8c8'); if (aft(S, t, 'L28', 5)) stamp(c, t, at(S, 'L28', 5), 160, 92, '傍観者の利己主義', 200, '#8c2c8c'); }
+    else { plate(c, 40, 48, aft(S, t, 'L28', 3) ? 'ある敵意' : 'もう一度、同じ不幸に', '#f8c8c8'); if (aft(S, t, 'L28', 5)) stamp(c, t, at(S, 'L28', 5), 160, 80, '傍観者の利己主義', 200, '#8c2c8c'); }
     return { z: 1.04 + 0.06 * (b === 'L28' ? pk(S, t, 'L28') : pk(S, t, 'L27')), fx: 160, fy: 112 };
   }
 };

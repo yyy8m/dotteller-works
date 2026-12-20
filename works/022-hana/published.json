@@ -1,7 +1,10 @@
 {
  "youtube_main": "https://youtu.be/Lx4TDcX_nI0",
- "youtube_short": "https://youtu.be/k74Wmu82bfE",
+ "youtube_short": "https://youtu.be/Jiw6dEKd2mQ",
  "playlist_id": "PLNhkGqYuSsA0",
  "blog_post_id": "8258292465707043568",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-022-hana.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-022-hana.html",
+ "retired_shorts": [
+  "https://youtu.be/k74Wmu82bfE"
+ ]
 }

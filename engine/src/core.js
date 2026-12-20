@@ -175,14 +175,43 @@ function tintSpr(spr, col, id) {
 /* ---- crisp pixel text (DotGothic16, alpha thresholded) ---- */
 const FONT = '"DotGothic16", "MS Gothic", "Osaka-Mono", monospace';
 const _tc = new Map();
+const _gc = new Map();
+function glyphA(ch, size) { // alpha (0..255) of one glyph on the pixel grid, w x (size + 4), and its advance
+  const k = ch + '|' + size; let g = _gc.get(k); if (g) return g;
+  const K = 8, F = size * K, h = size + 4, [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
+  const adv = mx.measureText(ch).width, w = Math.max(1, Math.ceil(adv) + 2), [bc, bx] = mk(w * K, h * K), BW = w * K;
+  bx.font = F + 'px ' + FONT; bx.textBaseline = 'top'; bx.fillStyle = '#fff';
+  let best = null;
+  for (const oy of [K - 2, K, K + 2, K + 4]) for (let ox = 0; ox < K; ox++) {
+    bx.clearRect(0, 0, BW, h * K); bx.fillText(ch, ox, oy); const bd = bx.getImageData(0, 0, BW, h * K).data;
+    const a = new Uint8Array(w * h); let grey = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      let s = 0; for (let v = 1; v < K; v += 2) for (let u = 1; u < K; u += 2) s += bd[((j * K + v) * BW + i * K + u) * 4 + 3];
+      const f = s / (16 * 255); grey += Math.min(f, 1 - f);
+      a[j * w + i] = f >= 0.8 ? 255 : f <= 0.2 ? 0 : Math.round((f - 0.2) / 0.6 * 255);
+    }
+    if (!best || grey < best.grey - 1e-6) best = { grey, a };
+  }
+  g = { a: best.a, w, adv }; _gc.set(k, g); return g;
+}
 function textSpr(str, size, col) {
   const k = str + '|' + size + '|' + col; let s = _tc.get(k); if (s) return s;
   if (_tc.size > 400) _tc.clear();
   const [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
-  const w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2), h = size + 4;
-  const [cv, x] = mk(w, h); x.font = size + 'px ' + FONT; x.textBaseline = 'top'; x.fillStyle = col; x.fillText(str, 0, 1);
-  const im = x.getImageData(0, 0, w, h), d = im.data, [r, g, b] = hex(col);
-  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 64; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  const h = size + 4; let w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2);
+  { let px = 0; for (const ch of str) { const gA = glyphA(ch, size); w = Math.max(w, Math.round(px) + gA.w); px += gA.adv; } }
+  // Muse 連絡79: dense kanji (鼻・顔・寝…) do not land on the pixel grid, so a plain alpha threshold filled them in black.
+  // Each glyph is drawn 8x larger at the sub-pixel shift that best fits the pixel cells (glyphA); full cells stay solid,
+  // half-dot strokes of dense kanji become a grey pixel instead of merging into a blob.
+  const [cv, x] = mk(w, h); const im = x.createImageData(w, h), d = im.data, [r, g, b] = hex(col);
+  let px = 0;
+  for (const ch of str) {
+    const gA = glyphA(ch, size), ox = Math.round(px);
+    for (let j = 0; j < h; j++) for (let i = 0; i < gA.w; i++) { const X = ox + i; if (X >= w) break; const v = gA.a[j * gA.w + i]; if (!v) continue;
+      const o = (j * w + X) * 4; if (v > d[o + 3]) d[o + 3] = v; }
+    px += gA.adv;
+  }
+  for (let o = 0; o < d.length; o += 4) { d[o] = r; d[o + 1] = g; d[o + 2] = b; }
   x.putImageData(im, 0, 0); cv.__txt = 1; _tc.set(k, cv); return cv; // __txt: lets the tall crop keep text whole
 }
 function TX(c, str, x, y, col, size = 16, sh = C.uiD) {

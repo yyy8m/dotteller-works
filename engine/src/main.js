@@ -261,7 +261,7 @@ async function start() {
 }
 document.getElementById('go').addEventListener('click', start);
 
-if (document.fonts) { let tries = 0; const fl = () => document.fonts.load('16px "DotGothic16"').then(r => { if (r && r.length) _tc.clear(); else if (++tries < 40) setTimeout(fl, 250); }).catch(() => {}); fl(); }
+if (document.fonts) { let tries = 0; const fl = () => document.fonts.load('16px "DotGothic16"', [...new Set(Array.from(document.scripts).map(s => s.textContent).join('').match(/[^\x00-\x7f]/g) || [])].join('')).then(r => { if (r && r.length) _tc.clear(); else if (++tries < 40) setTimeout(fl, 250); }).catch(() => {}); fl(); }
 /* test hooks (headless rendering of arbitrary times) */
 window.__prep = async () => { window.__test = true; const ac = audioInit(); TL = buildTimeline(await decodeVoices(ac)); return TL.scenes.map(s => [s.sc.name, +s.start.toFixed(2), +s.dur.toFixed(2), s.sc.ch || null]); };
 window.__draw = T => render(T);

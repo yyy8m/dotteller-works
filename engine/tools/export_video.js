@@ -13,7 +13,9 @@ const fs = require('fs'), path = require('path');
   p.on('pageerror', e => console.error('PAGEERR', e.message));
   await p.goto('file://' + path.resolve(html));
   await p.waitForTimeout(1500);
-  await p.evaluate(() => document.fonts.load('16px "DotGothic16"').then(() => _tc.clear()));
+  await p.evaluate(() => { // load every font slice the page uses (Google Fonts serves CJK in unicode-range slices, loaded lazily)
+    const t = [...new Set(Array.from(document.scripts).map(s => s.textContent).join('').match(/[^\x00-\x7f]/g) || [])].join('');
+    return Promise.all([16, 32].map(z => document.fonts.load(z + 'px "DotGothic16"', t))).then(() => _tc.clear()); });
   await p.evaluate(() => window.__prep());
   const end = await p.evaluate(() => { const S = TL.scenes[TL.scenes.length - 1]; return S.start + (S.tEnd != null ? S.tEnd : S.dur); });
   const len = end + tail;
@@ -22,7 +24,9 @@ const fs = require('fs'), path = require('path');
   const a = await p.evaluate(([len, lead]) => window.__audio(len + lead, lead), [len, lead]);
   fs.writeFileSync(wavPath, Buffer.from(a.wav, 'base64'));
   console.log('audio peak', a.peak.toFixed(3));
-  await p.evaluate(() => document.fonts.load('16px "DotGothic16"').then(() => _tc.clear()));
+  await p.evaluate(() => { // load every font slice the page uses (Google Fonts serves CJK in unicode-range slices, loaded lazily)
+    const t = [...new Set(Array.from(document.scripts).map(s => s.textContent).join('').match(/[^\x00-\x7f]/g) || [])].join('');
+    return Promise.all([16, 32].map(z => document.fonts.load(z + 'px "DotGothic16"', t))).then(() => _tc.clear()); });
   const scale = 3; // 640x360 / 360x640 frames -> 1920x1080 / 1080x1920
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-i', wavPath,
     '-vf', `scale=iw*${scale}:ih*${scale}:flags=neighbor`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(fps),
