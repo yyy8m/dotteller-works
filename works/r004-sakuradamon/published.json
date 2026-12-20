@@ -1,7 +1,13 @@
 {
- "youtube_main": "https://youtu.be/4M2AUs_M248",
- "youtube_short": "https://youtu.be/_FstiOIwNIs",
+ "youtube_main": "https://youtu.be/GwN_0en317w",
+ "youtube_short": "https://youtu.be/FKLvZ2s2l6A",
  "playlist_id": "PLLNZaHWL4fi0",
  "blog_post_id": "1671442349270085809",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-rekishi-004-sakuradamon.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-rekishi-004-sakuradamon.html",
+ "retired_mains": [
+  "https://youtu.be/4M2AUs_M248"
+ ],
+ "retired_shorts": [
+  "https://youtu.be/_FstiOIwNIs"
+ ]
 }

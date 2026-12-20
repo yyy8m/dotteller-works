@@ -217,14 +217,43 @@ function tintSpr(spr, col, id) {
 /* ---- crisp pixel text (DotGothic16, alpha thresholded) ---- */
 const FONT = '"DotGothic16", "MS Gothic", "Osaka-Mono", monospace';
 const _tc = new Map();
+const _gc = new Map();
+function glyphA(ch, size) { // alpha (0..255) of one glyph on the pixel grid, w x (size + 4), and its advance
+  const k = ch + '|' + size; let g = _gc.get(k); if (g) return g;
+  const K = 8, F = size * K, h = size + 4, [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
+  const adv = mx.measureText(ch).width, w = Math.max(1, Math.ceil(adv) + 2), [bc, bx] = mk(w * K, h * K), BW = w * K;
+  bx.font = F + 'px ' + FONT; bx.textBaseline = 'top'; bx.fillStyle = '#fff';
+  let best = null;
+  for (const oy of [K - 2, K, K + 2, K + 4]) for (let ox = 0; ox < K; ox++) {
+    bx.clearRect(0, 0, BW, h * K); bx.fillText(ch, ox, oy); const bd = bx.getImageData(0, 0, BW, h * K).data;
+    const a = new Uint8Array(w * h); let grey = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      let s = 0; for (let v = 1; v < K; v += 2) for (let u = 1; u < K; u += 2) s += bd[((j * K + v) * BW + i * K + u) * 4 + 3];
+      const f = s / (16 * 255); grey += Math.min(f, 1 - f);
+      a[j * w + i] = f >= 0.8 ? 255 : f <= 0.2 ? 0 : Math.round((f - 0.2) / 0.6 * 255);
+    }
+    if (!best || grey < best.grey - 1e-6) best = { grey, a };
+  }
+  g = { a: best.a, w, adv }; _gc.set(k, g); return g;
+}
 function textSpr(str, size, col) {
   const k = str + '|' + size + '|' + col; let s = _tc.get(k); if (s) return s;
   if (_tc.size > 400) _tc.clear();
   const [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
-  const w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2), h = size + 4;
-  const [cv, x] = mk(w, h); x.font = size + 'px ' + FONT; x.textBaseline = 'top'; x.fillStyle = col; x.fillText(str, 0, 1);
-  const im = x.getImageData(0, 0, w, h), d = im.data, [r, g, b] = hex(col);
-  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] >= 64; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  const h = size + 4; let w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2);
+  { let px = 0; for (const ch of str) { const gA = glyphA(ch, size); w = Math.max(w, Math.round(px) + gA.w); px += gA.adv; } }
+  // Muse 連絡79: dense kanji (鼻・顔・寝…) do not land on the pixel grid, so a plain alpha threshold filled them in black.
+  // Each glyph is drawn 8x larger at the sub-pixel shift that best fits the pixel cells (glyphA); full cells stay solid,
+  // half-dot strokes of dense kanji become a grey pixel instead of merging into a blob.
+  const [cv, x] = mk(w, h); const im = x.createImageData(w, h), d = im.data, [r, g, b] = hex(col);
+  let px = 0;
+  for (const ch of str) {
+    const gA = glyphA(ch, size), ox = Math.round(px);
+    for (let j = 0; j < h; j++) for (let i = 0; i < gA.w; i++) { const X = ox + i; if (X >= w) break; const v = gA.a[j * gA.w + i]; if (!v) continue;
+      const o = (j * w + X) * 4; if (v > d[o + 3]) d[o + 3] = v; }
+    px += gA.adv;
+  }
+  for (let o = 0; o < d.length; o += 4) { d[o] = r; d[o + 1] = g; d[o + 2] = b; }
   x.putImageData(im, 0, 0); cv.__txt = 1; _tc.set(k, cv); return cv; // __txt: lets the tall crop keep text whole
 }
 function TX(c, str, x, y, col, size = 16, sh = C.uiD) {
@@ -1266,6 +1295,7 @@ function robeFig(st, o = {}) {
     if (st.hat === 'mage') { E(c, hx, hy - 5, 4, 2.6, shadeCol(sk, 0.92)); R(c, hx - 1, hy - 10, 3, 3, st.hair || '#1c1c24'); L(c, hx, hy - 10, hx + 3, hy - 12, st.hair || '#1c1c24', 2); } // 月代と髷
     if (st.hat === 'kabuto') { const hc = st.hatCol || '#2c2c34'; PF(c, [hx - 7, hy - 2, hx - 6, hy - 7, hx, hy - 10, hx + 6, hy - 7, hx + 7, hy - 2], hc); PF(c, [hx - 9, hy - 2, hx + 9, hy - 2, hx + 8, hy + 3, hx - 8, hy + 3], hc); L(c, hx - 9, hy - 2, hx + 9, hy - 2, shadeCol(hc, 1.5)); L(c, hx - 3, hy - 9, hx - 7, hy - 15, st.crest || '#e8c040'); L(c, hx + 3, hy - 9, hx + 7, hy - 15, st.crest || '#e8c040'); } // 兜と鍬形
     if (st.hat === 'jingasa') { PF(c, [hx - 10, hy - 3, hx, hy - 10, hx + 10, hy - 3, hx, hy - 5], st.hatCol || '#2c2c30'); L(c, hx - 10, hy - 3, hx + 10, hy - 3, '#5c5c64'); } // 足軽の陣笠
+    if (st.hat === 'zukin') { const zc = st.hatCol || '#f0ece4', z2 = shadeCol(zc, 0.82); PF(c, [hx - 7, hy - 1, hx - 6, hy - 7, hx, hy - 10, hx + 6, hy - 7, hx + 7, hy - 1, hx + 5, hy - 4, hx - 5, hy - 4], zc); R(c, hx - 7, hy - 2, 2, 10, zc); R(c, hx + 5, hy - 2, 2, 10, z2); PF(c, [hx - 6, hy + 6, hx, hy + 10, hx + 6, hy + 6, hx + 5, hy + 8, hx - 5, hy + 8], zc); L(c, hx - 5, hy - 5, hx + 5, hy - 5, z2); } // 白い頭巾（行人包み）
     if (st.hat === 'eboshi') { PF(c, [hx - 5, hy - 4, hx + 5, hy - 4, hx + 4, hy - 9, hx + 1, hy - 11, hx - 4, hy - 9], st.hatCol || '#141418'); L(c, hx - 5, hy - 4, hx + 5, hy - 4, '#2c2c34'); P(c, hx - 1, hy - 8, '#3c3c48'); }
     if (st.long) { L(c, hx - 6, hy, hx - 7, hy + 24, st.hair, 3); L(c, hx + 6, hy, hx + 7, hy + 24, st.hair, 3); }
     if (st.female) { if (!st.long) { E(c, hx, hy - 8, 4, 2.6, st.hair); R(c, hx + 3, hy - 9, 3, 1, '#d8c890'); } L(c, hx - 6, hy, hx - 6, hy + 6, st.hair, 2); L(c, hx + 6, hy, hx + 6, hy + 6, st.hair, 2); }
@@ -2117,6 +2147,7 @@ const SS2 = { name: '大きな木', ch: '', bgm: 'dread', init(S) { S.dur = last
 const BR = { bg: '#0c2418', bg2: '#123222', bg3: '#1c4430', cream: '#f4ecd8', orange: '#f49a1c', dark: '#06140c', paper: '#ecdcb4', paper2: '#d4bc8c', ink: '#2c2018' };
 const SERIES = { bunko: { name: '文庫', narrator: 'narrator' }, kiroku: { name: '記録', narrator: 'lamp' }, toshi: { name: '都市伝説', narrator: 'uwasa' }, rekishi: { name: '歴史', narrator: 'bunzo' } }; // 都市伝説: 2026-11-18 Muse 指示8 / 歴史: 2026-12-12 Muse 指示40
 /* subtitle under the title: 文庫 = 原作 author, 記録 = author field holds the year / place */
+const serLabel = (sep = ' #') => WORK.label || SERIES[WORK.series].name + sep + WORK.no; // WORK.label: a special episode (歴史　特別回)
 const workSub = () => WORK.series === 'bunko' ? '原作　' + WORK.author : WORK.author;
 const workCredit = () => WORK.series === 'bunko' ? '原作　' + WORK.author + '「' + WORK.title + '」' : '参考　' + WORK.source;
 const BRAND = { name: 'ドット語り', roman: 'DOTGATARI', reading: 'どっとがたり', copy: 'ドットで描く、物語と記録。', tiktok: '@dotgatari', youtube: '@ドット語り' }; // YouTube handle: @dotteller (2026-11-10; @dotgatari on YouTube is a different, empty channel)
@@ -2161,14 +2192,16 @@ const S0 = {
   draw(c, t, S) {
     brandBg(c, 0, 0, W, H, t);
     logoLine(c, 160, 8, 32, t);
-    TX(c, SERIES[WORK.series].name + '　#' + WORK.no, 160 - 40, 44, BR.orange);
+    TX(c, serLabel('　#'), 160 - 40, 44, BR.orange);
     // soft glow behind the narrator (small, behind the scroll, real alpha: no dither mesh)
     { const g = c.createRadialGradient(54, 110, 4, 54, 110, 38); g.addColorStop(0, 'rgba(248,216,120,' + (0.22 + 0.06 * Math.sin(t * 3)) + ')'); g.addColorStop(1, 'rgba(248,216,120,0)'); c.fillStyle = g; c.fillRect(10, 66, 88, 88); }
     // scroll unrolling
     // scroll: wide enough for the title and the subtitle (split at the full-width space if it is long)
     const fit = cached('scrollFit', () => {
       // a long title with a full-width space is drawn on two lines (e.g. 八王子スーパー　強盗殺人事件)
-      const two = textSpr(WORK.title, 16, BR.ink).width - 2 > 184 && WORK.title.includes('　'), tl = two ? WORK.title.split('　') : [WORK.title];
+      // scroll_title (lines.json) marks where a long title without a space breaks (e.g. チェルノブイリ　原子力発電所事故)
+      const TT = WORK.scroll_title || WORK.title;
+      const two = textSpr(TT, 16, BR.ink).width - 2 > 184 && TT.includes('　'), tl = two ? TT.split('　') : [TT];
       const ts = [32, 24, 16].find(z => tl.every(x => textSpr(x, z, BR.ink).width - 2 <= 184)) || 16;
       let sub = [WORK.author]; if (textSpr(WORK.author, 16, BR.ink).width - 2 > 184 && WORK.author.includes('　')) sub = WORK.author.split('　');
       const need = Math.max(...tl.map(x => textSpr(x, ts, BR.ink).width), ...sub.map(x => textSpr(x, 16, BR.ink).width)) + 20;
@@ -2198,7 +2231,7 @@ const S0 = {
 function drawTitle(t, fade) {
   const c = ctx; brandBg(c, 0, 0, W, H, t);
   logoLine(c, 160, 6, 32, t);
-  TX(c, SERIES[WORK.series].name + '　#' + WORK.no, 120, 42, BR.orange);
+  TX(c, serLabel('　#'), 120, 42, BR.orange);
   if (typeof TITLE_DECO === 'function') TITLE_DECO(c, t);
   const tt = textSpr(WORK.title, 32, C.uiY), w = tt.width;
   c.drawImage(textSpr(WORK.title, 32, BR.dark), Math.round(160 - w / 2) + 2, 70 + 2); c.drawImage(tt, Math.round(160 - w / 2), 70);
@@ -2254,6 +2287,12 @@ function drawGameWin(f, st, t) {
   lines.forEach(([l, v], i) => { if (v) TX(f, v, 120, 282 + i * lh, C.uiB, size, null); });
   if (lines.length && lines[lines.length - 1][1].length === lines[lines.length - 1][0].length && (Math.floor(t * 3) & 1) === 0) { const by = 340 + (Math.floor(t * 6) & 1) * 2; PF(f, [606, by, 618, by, 612, by + 7], C.uiB); }
 }
+// top-right status lines (連絡78 特別回: 「選択肢3/5」「この動画の計算（仮説）」「史実」), drawn on the video frame at the native 16 px
+// story.js may define HUD(T) => null | [[text, color], ...]; works without it are unchanged
+function drawHud(f, T, right, y0) {
+  if (typeof HUD !== 'function' || T < 0) return; const h = HUD(T); if (!h || !h.length) return;
+  h.forEach(([s, col], i) => { const w = textSpr(s, 16, '#fff').width - 2, y = y0 + i * 20; f.fillStyle = DA('#000000', 0.8); f.fillRect(right - w - 6, y - 2, w + 10, 20); TX(f, s, right - w - 1, y, col || C.white, 16, null); });
+}
 const WIDE_DY = 24;
 function composeFrame(mode, T) {
   const wide = mode === 'wide';
@@ -2273,18 +2312,19 @@ function composeFrame(mode, T) {
     f.drawImage(cv, 0, dy, W, 180, 0, 0, 640, 360);
     if (S && S.sc.cine) { // movie cut (cine.js): bars slide in, one line of film subtitle in the lower bar, no window / captions
       const tl = T - S.start, b = Math.round(46 * eOut(cineK(S, tl))); if (tl < cineBlack(S)) R(f, 0, 0, 640, 360, '#000000'); R(f, 0, 0, 640, b, '#000000'); R(f, 0, 360 - b, 640, b, '#000000');
-      const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; return fc;
+      const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; drawHud(f, T, 632, 4); return fc;
     }
     window.__hiddenTxt = S && S.sc.noWin ? [] : (window.__txtScreen || []).filter(r => r[3] > 1 && r[1] < H - 1 && ((st && r[3] > dy + 137) || r[3] > dy + 180 || r[1] < dy - 1)); // scene text hidden by the dialog window or cut at the top (qc.js reports it)
     f.save(); f.scale(2, 2);
     for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], u[4]); else if (u[0] === 'big') bigCap(f, u[1], u[2], u[3], u[4], u[5]); else yearCard(f, u[3], u[4], u[1], u[2]); }
     f.restore();
     if (st && !(S && S.sc.noWin)) drawGameWin(f, st, t);
+    drawHud(f, T, 632, 6);
     return fc;
   }
   R(f, 0, 0, 360, 640, '#05080a'); c0: {
     // hook (top)
-    logoAt(f, 10, 8, 16, t); const ser = SERIES[WORK.series].name + ' #' + WORK.no; TX(f, ser, 350 - textSpr(ser, 16, BR.orange).width, 8, BR.orange, 16, null);
+    logoAt(f, 10, 8, 16, t); const ser = serLabel(); TX(f, ser, 350 - textSpr(ser, 16, BR.orange).width, 8, BR.orange, 16, null);
     const hook = (typeof HOOK !== 'undefined' && HOOK) || [WORK.title];
     hook.forEach((h, i) => { const size = [32, 24, 20, 16].find(z => textSpr(h, z, '#fff').width - 2 <= 328) || 16, w = textSpr(h, size, '#fff').width - 2; /* Muse 連絡20: >=4% side margins */ outlineText(f, h, 180 - w / 2, 34 + i * 44, i === hook.length - 1 && hook.length > 1 ? '#ff3c3c' : C.white, size, 3); });
   }
@@ -2302,7 +2342,7 @@ function composeFrame(mode, T) {
     R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
     const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
     const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
-    if (SHORT && !TIKTOK) shortGuide(f, T); return fc;
+    drawHud(f, T, 354, 136); if (SHORT && !TIKTOK) shortGuide(f, T); return fc;
   }
   if (fit) { R(f, 0, 132, 360, 360, '#000000'); f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); } // whole width (text that must not be cut)
   else f.drawImage(cv, sx, 0, 180, 180, 0, 132, 360, 360);
@@ -2311,6 +2351,7 @@ function composeFrame(mode, T) {
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 10, 36, false, 32, 2); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
+  drawHud(f, T, 354, 136);
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
 }
@@ -2898,7 +2939,7 @@ async function start() {
 }
 document.getElementById('go').addEventListener('click', start);
 
-if (document.fonts) { let tries = 0; const fl = () => document.fonts.load('16px "DotGothic16"').then(r => { if (r && r.length) _tc.clear(); else if (++tries < 40) setTimeout(fl, 250); }).catch(() => {}); fl(); }
+if (document.fonts) { let tries = 0; const fl = () => document.fonts.load('16px "DotGothic16"', [...new Set(Array.from(document.scripts).map(s => s.textContent).join('').match(/[^\x00-\x7f]/g) || [])].join('')).then(r => { if (r && r.length) _tc.clear(); else if (++tries < 40) setTimeout(fl, 250); }).catch(() => {}); fl(); }
 /* test hooks (headless rendering of arbitrary times) */
 window.__prep = async () => { window.__test = true; const ac = audioInit(); TL = buildTimeline(await decodeVoices(ac)); return TL.scenes.map(s => [s.sc.name, +s.start.toFixed(2), +s.dur.toFixed(2), s.sc.ch || null]); };
 window.__draw = T => render(T);

@@ -146,7 +146,7 @@ function drawGameWin(f, st, t) {
 // story.js may define HUD(T) => null | [[text, color], ...]; works without it are unchanged
 function drawHud(f, T, right, y0) {
   if (typeof HUD !== 'function' || T < 0) return; const h = HUD(T); if (!h || !h.length) return;
-  h.forEach(([s, col], i) => { const w = textSpr(s, 16, '#fff').width - 2, y = y0 + i * 20; f.fillStyle = DA('#000000', 0.62); f.fillRect(right - w - 6, y - 2, w + 10, 20); TX(f, s, right - w - 1, y, col || C.white, 16, null); });
+  h.forEach(([s, col], i) => { const w = textSpr(s, 16, '#fff').width - 2, y = y0 + i * 20; f.fillStyle = DA('#000000', 0.8); f.fillRect(right - w - 6, y - 2, w + 10, 20); TX(f, s, right - w - 1, y, col || C.white, 16, null); });
 }
 const WIDE_DY = 24;
 function composeFrame(mode, T) {

@@ -10,7 +10,7 @@ const KZ = {
   init(S) { S.dur = lastSe(S) + (TIKTOK ? 0.6 : 1.4); },
   draw(c, t, S) {
     const b = beat(S, t, ['C0', 'C1', 'C2']);
-    if (b === 'C0' && !after(S, t, 'C0', 4)) { plant(c, t, { night: true }); yearFlash(c, t, 0.4, '1986', 216, 10, '4月26日'); if (after(S, t, 'C0', 1)) plate(c, 40, 44, '午前1時23分', '#f8e8b0'); if (after(S, t, 'C0', 3)) plate(c, 40, 68, 'チェルノブイリ原子力発電所', '#c8d8f8'); return { z: 1.02 + 0.03 * sg(t, 0, at(S, 'C0', 4)), fx: 200, fy: 100 }; }
+    if (b === 'C0' && !after(S, t, 'C0', 4)) { plant(c, t, { night: true }); yearFlash(c, t, 0.4, '1986', 216, 10, '4月26日'); if (after(S, t, 'C0', 1)) plate(c, 40, 44, '午前1時23分', '#f8e8b0'); if (after(S, t, 'C0', 3)) plate(c, 40, 104, 'チェルノブイリ原子力発電所', '#c8d8f8'); return { z: 1.02 + 0.03 * sg(t, 0, at(S, 'C0', 4)), fx: 200, fy: 100 }; }
     if (b !== 'C2') { const pr = after(S, t, 'C1', 1); controlRoom(c, t, { pressed: pr }); person(c, OPER, 236, 158, { arm: pr ? 'fwd' : null, flip: true, s: 1.3 }); if (after(S, t, 'C1', 0)) plate(c, 40, 44, '緊急停止ボタン', '#f8c8c8'); return { z: 1.06 + 0.18 * sg(t, at(S, 'C0', 4), lastSe(S)), fx: 250, fy: 130 }; }
     if (!after(S, t, 'C2', 3)) { plant(c, t, { night: true, burst: after(S, t, 'C2', 2), fire: after(S, t, 'C2', 2), smoke: after(S, t, 'C2', 2) }); if (after(S, t, 'C2', 0)) plate(c, 40, 44, '数秒後', '#f8e8b0'); return { z: 1.04, fx: 250, fy: 100 }; }
     controlRoom(c, t, { alarm: true, pressed: true }); dim(c, 0.5); plate(c, 40, 44, '止めるためのボタンが', '#f8e8b0'); if (after(S, t, 'C2', 4)) plate(c, 40, 68, 'なぜ、爆発の引き金に？', '#f8c8c8');
