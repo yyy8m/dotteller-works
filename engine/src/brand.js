@@ -2,6 +2,7 @@
 const BR = { bg: '#0c2418', bg2: '#123222', bg3: '#1c4430', cream: '#f4ecd8', orange: '#f49a1c', dark: '#06140c', paper: '#ecdcb4', paper2: '#d4bc8c', ink: '#2c2018' };
 const SERIES = { bunko: { name: '文庫', narrator: 'narrator' }, kiroku: { name: '記録', narrator: 'lamp' }, toshi: { name: '都市伝説', narrator: 'uwasa' }, rekishi: { name: '歴史', narrator: 'bunzo' } }; // 都市伝説: 2026-11-18 Muse 指示8 / 歴史: 2026-12-12 Muse 指示40
 /* subtitle under the title: 文庫 = 原作 author, 記録 = author field holds the year / place */
+const serLabel = (sep = ' #') => WORK.label || SERIES[WORK.series].name + sep + WORK.no; // WORK.label: a special episode (歴史　特別回)
 const workSub = () => WORK.series === 'bunko' ? '原作　' + WORK.author : WORK.author;
 const workCredit = () => WORK.series === 'bunko' ? '原作　' + WORK.author + '「' + WORK.title + '」' : '参考　' + WORK.source;
 const BRAND = { name: 'ドット語り', roman: 'DOTGATARI', reading: 'どっとがたり', copy: 'ドットで描く、物語と記録。', tiktok: '@dotgatari', youtube: '@ドット語り' }; // YouTube handle: @dotteller (2026-11-10; @dotgatari on YouTube is a different, empty channel)
@@ -46,7 +47,7 @@ const S0 = {
   draw(c, t, S) {
     brandBg(c, 0, 0, W, H, t);
     logoLine(c, 160, 8, 32, t);
-    TX(c, SERIES[WORK.series].name + '　#' + WORK.no, 160 - 40, 44, BR.orange);
+    TX(c, serLabel('　#'), 160 - 40, 44, BR.orange);
     // soft glow behind the narrator (small, behind the scroll, real alpha: no dither mesh)
     { const g = c.createRadialGradient(54, 110, 4, 54, 110, 38); g.addColorStop(0, 'rgba(248,216,120,' + (0.22 + 0.06 * Math.sin(t * 3)) + ')'); g.addColorStop(1, 'rgba(248,216,120,0)'); c.fillStyle = g; c.fillRect(10, 66, 88, 88); }
     // scroll unrolling
@@ -85,7 +86,7 @@ const S0 = {
 function drawTitle(t, fade) {
   const c = ctx; brandBg(c, 0, 0, W, H, t);
   logoLine(c, 160, 6, 32, t);
-  TX(c, SERIES[WORK.series].name + '　#' + WORK.no, 120, 42, BR.orange);
+  TX(c, serLabel('　#'), 120, 42, BR.orange);
   if (typeof TITLE_DECO === 'function') TITLE_DECO(c, t);
   const tt = textSpr(WORK.title, 32, C.uiY), w = tt.width;
   c.drawImage(textSpr(WORK.title, 32, BR.dark), Math.round(160 - w / 2) + 2, 70 + 2); c.drawImage(tt, Math.round(160 - w / 2), 70);
@@ -141,6 +142,12 @@ function drawGameWin(f, st, t) {
   lines.forEach(([l, v], i) => { if (v) TX(f, v, 120, 282 + i * lh, C.uiB, size, null); });
   if (lines.length && lines[lines.length - 1][1].length === lines[lines.length - 1][0].length && (Math.floor(t * 3) & 1) === 0) { const by = 340 + (Math.floor(t * 6) & 1) * 2; PF(f, [606, by, 618, by, 612, by + 7], C.uiB); }
 }
+// top-right status lines (連絡78 特別回: 「選択肢3/5」「この動画の計算（仮説）」「史実」), drawn on the video frame at the native 16 px
+// story.js may define HUD(T) => null | [[text, color], ...]; works without it are unchanged
+function drawHud(f, T, right, y0) {
+  if (typeof HUD !== 'function' || T < 0) return; const h = HUD(T); if (!h || !h.length) return;
+  h.forEach(([s, col], i) => { const w = textSpr(s, 16, '#fff').width - 2, y = y0 + i * 20; f.fillStyle = DA('#000000', 0.62); f.fillRect(right - w - 6, y - 2, w + 10, 20); TX(f, s, right - w - 1, y, col || C.white, 16, null); });
+}
 const WIDE_DY = 24;
 function composeFrame(mode, T) {
   const wide = mode === 'wide';
@@ -160,18 +167,19 @@ function composeFrame(mode, T) {
     f.drawImage(cv, 0, dy, W, 180, 0, 0, 640, 360);
     if (S && S.sc.cine) { // movie cut (cine.js): bars slide in, one line of film subtitle in the lower bar, no window / captions
       const tl = T - S.start, b = Math.round(46 * eOut(cineK(S, tl))); if (tl < cineBlack(S)) R(f, 0, 0, 640, 360, '#000000'); R(f, 0, 0, 640, b, '#000000'); R(f, 0, 360 - b, 640, b, '#000000');
-      const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; return fc;
+      const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; drawHud(f, T, 632, 4); return fc;
     }
     window.__hiddenTxt = S && S.sc.noWin ? [] : (window.__txtScreen || []).filter(r => r[3] > 1 && r[1] < H - 1 && ((st && r[3] > dy + 137) || r[3] > dy + 180 || r[1] < dy - 1)); // scene text hidden by the dialog window or cut at the top (qc.js reports it)
     f.save(); f.scale(2, 2);
     for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], u[4]); else if (u[0] === 'big') bigCap(f, u[1], u[2], u[3], u[4], u[5]); else yearCard(f, u[3], u[4], u[1], u[2]); }
     f.restore();
     if (st && !(S && S.sc.noWin)) drawGameWin(f, st, t);
+    drawHud(f, T, 632, 6);
     return fc;
   }
   R(f, 0, 0, 360, 640, '#05080a'); c0: {
     // hook (top)
-    logoAt(f, 10, 8, 16, t); const ser = SERIES[WORK.series].name + ' #' + WORK.no; TX(f, ser, 350 - textSpr(ser, 16, BR.orange).width, 8, BR.orange, 16, null);
+    logoAt(f, 10, 8, 16, t); const ser = serLabel(); TX(f, ser, 350 - textSpr(ser, 16, BR.orange).width, 8, BR.orange, 16, null);
     const hook = (typeof HOOK !== 'undefined' && HOOK) || [WORK.title];
     hook.forEach((h, i) => { const size = [32, 24, 20, 16].find(z => textSpr(h, z, '#fff').width - 2 <= 328) || 16, w = textSpr(h, size, '#fff').width - 2; /* Muse 連絡20: >=4% side margins */ outlineText(f, h, 180 - w / 2, 34 + i * 44, i === hook.length - 1 && hook.length > 1 ? '#ff3c3c' : C.white, size, 3); });
   }
@@ -189,7 +197,7 @@ function composeFrame(mode, T) {
     R(f, 0, 130, 360, 2, BR.orange); R(f, 0, 492, 360, 2, BR.orange);
     const sub = cineSub(Sc, tl, st); if (sub && k >= 1) { const z = [20, 16].find(q => textSpr(sub, q, '#fff').width - 2 <= 332) || 16; cineText(f, sub, 180, 452, z); }
     const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null);
-    if (SHORT && !TIKTOK) shortGuide(f, T); return fc;
+    drawHud(f, T, 354, 136); if (SHORT && !TIKTOK) shortGuide(f, T); return fc;
   }
   if (fit) { R(f, 0, 132, 360, 360, '#000000'); f.drawImage(cv, 0, 0, W, 180, 0, 132 + 79, 360, 202); } // whole width (text that must not be cut)
   else f.drawImage(cv, sx, 0, 180, 180, 0, 132, 360, 360);
@@ -198,6 +206,7 @@ function composeFrame(mode, T) {
   for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], 140); else yearCard(f, 258, 140, u[1], u[2]); }
   if (st && !(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) { drawSubs(f, st, 180, 604, 10, 36, false, 32, 2); outlineText(f, st.name, 16, 498, C.uiY, 16, 1); }
   const cta = '▶ 本編はチャンネルで ' + BRAND.youtube; if (!(SHORT && !TIKTOK && TL && T > TL.total - 2.6)) TX(f, cta, 180 - textSpr(cta, 16, BR.cream).width / 2, 612, BR.cream, 16, null); // the end guide replaces it (no double guide)
+  drawHud(f, T, 354, 136);
   if (SHORT && !TIKTOK) shortGuide(f, T);
   return fc;
 }

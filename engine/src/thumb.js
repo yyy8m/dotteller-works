@@ -14,7 +14,7 @@ const thumbW = (str, size) => textSpr(str, size, '#ffffff').width - 2;
 function thumbFit(str, maxW, size) { while (size > 16 && thumbW(str, size) > maxW) size -= 2; return size; }
 /* small brand badge: "ドット語り." + series #no */
 function thumbBadge(c, x, y, t = 0) {
-  const lbl = SERIES[WORK.series].name + ' #' + WORK.no, w = Math.max(logoMetrics(16).w, thumbW(lbl, 16)) + 12;
+  const lbl = WORK.label || SERIES[WORK.series].name + ' #' + WORK.no, w = Math.max(logoMetrics(16).w, thumbW(lbl, 16)) + 12;
   R(c, x, y, w, 42, BR.dark); R(c, x + 1, y + 1, w - 2, 40, BR.cream); R(c, x + 2, y + 2, w - 4, 38, BR.dark);
   logoAt(c, x + 6, y + 3, 16, t); TX(c, lbl, x + 6, y + 21, BR.orange, 16, null);
 }
@@ -56,7 +56,7 @@ function thumbBigFace(c, o, t = 0) {
   const tl = o.title || [WORK.title]; let y = 12;
   const tmax = o.tmax || 160; tl.forEach(line => { const sz = thumbFit(line, tmax, 48); thumbText(c, line, 20, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 8; });
   if (o.hook) { const sz = thumbFit(o.hook, tmax, 24), hw = thumbW(o.hook, sz); R(c, 14, y + 1, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, y + 5, sz, o.hcol || '#ffffff', '#000000', 2); }
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
+  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
   R(c, 14, TH - 28, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 26, BR.cream, 16, null); // bottom-left: YouTube's duration badge covers the bottom-right
 }
 
@@ -81,7 +81,7 @@ function drawThumbTall(t = 0) {
   const tl = o.title || [WORK.title]; let y = TT_SAFE + 10;
   tl.forEach(line => { const sz = thumbFit(line, 150, 42); thumbText(c, line, TTW / 2 - thumbW(line, sz) / 2, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 6; });
   if (o.hook) { const sz = thumbFit(o.hook, 148, 24), hw = thumbW(o.hook, sz), hx = TTW / 2 - hw / 2 - 5; R(c, hx, y + 2, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, hx + 5, y + 6, sz, o.hcol || '#ffffff', '#000000', 2); y += sz + 12; }
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); // under the words (the Shorts UI covers the bottom corners)
+  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); // under the words (the Shorts UI covers the bottom corners)
   R(c, TTW / 2 - lw / 2 - 5, y + 4, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TTW / 2 - lw / 2, y + 6, BR.cream, 16, null);
   return tc;
 }
