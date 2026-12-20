@@ -206,7 +206,7 @@ const HJ = {
     for (let i = 0; i < 6; i++) { const x = [40, 80, 120, 200, 240, 280][i], y = 150 - (i % 2) * 4; c.save(); c.globalAlpha = 0.9; robe(c, [ZOKU1, GEHO, ZOKU2, ZOKU4, SAMU, CHUDO][i], x, y, { flip: x > 160, expr: cold > 0.5 ? 'smile' : 'normal' }); c.restore(); dim(c, 0); if (cold > 0) { c.save(); c.globalAlpha = cold * (0.6 + 0.4 * Math.sin(t * 4 + i)); R(c, x - 3, y - 47, 2, 1, '#f8e070'); R(c, x + 2, y - 47, 2, 1, '#f8e070'); c.restore(); } }
     if (cold > 0) { c.save(); c.globalAlpha = 0.35 * cold; R(c, 0, 0, W, H, '#1c0c2c'); c.restore(); }
     if (b === 'L27') plate(c, 40, 48, aft(S, t, 'L27', 4) ? '切りぬけると、物足りない' : aft(S, t, 'L27', 2) ? '他人の不幸には、同情する' : '矛盾した、二つの気持ち', '#f8e8b0');
-    else { plate(c, 40, 48, aft(S, t, 'L28', 3) ? 'ある敵意' : 'もう一度、同じ不幸に', '#f8c8c8'); if (aft(S, t, 'L28', 5)) stamp(c, t, at(S, 'L28', 5), 160, 80, '傍観者の利己主義', 200, '#8c2c8c'); }
+    else { if (aft(S, t, 'L28', 5)) stamp(c, t, at(S, 'L28', 5), 160, 58, '傍観者の利己主義', 200, '#8c2c8c'); else plate(c, 40, 48, aft(S, t, 'L28', 3) ? 'ある敵意' : 'もう一度、同じ不幸に', '#f8c8c8'); }
     return { z: 1.04 + 0.06 * (b === 'L28' ? pk(S, t, 'L28') : pk(S, t, 'L27')), fx: 160, fy: 112 };
   }
 };
