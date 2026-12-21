@@ -25,7 +25,7 @@ const NA = {
     if (b === 'L4') { R(c, 0, 0, W, H, BG_NAVY[0]); c.save(); c.translate(-34, 18); closeUp(c, t, FACE.smith({ blink: blinkOf(t, 7) }), { bg: BG_NAVY, talk: false }); c.restore(); if (after(S, t, 'L4', 4)) plate(c, 40, 44, '沈没する状況は、想像できない', '#f8f0c8'); else { yearFlash(c, t, at(S, 'L4', 0), '1907', 216, 10, 'インタビュー'); plate(c, 40, 34, 'エドワード・スミス', '#f8e8b0'); } return { z: 1.03, fx: 160, fy: 104 }; }
     if (b === 'L3') { const k = sg(t, at(S, 'L3', 2), at(S, 'L3', 3) + 0.6); compartments(c, t, Math.round(4 * k), { wl: 0.5 }); plate(c, 40, 34, '16の区画', '#f8e8b0'); if (after(S, t, 'L3', 3)) plate(c, 40, 108, '4区画までなら、沈まない', '#c8e0f8'); return { z: 1.03, fx: 160, fy: 100 }; }
     if (b === 'L2') { shipNight(c, t, { x: 170, s: 0.7 }); counterBig(c, t, at(S, 'L2', 0) + 0.4, 96, 36, 2224, '人', '#f8e8b0'); plate(c, 40, 108, '乗客と乗組員', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
-    const k = sg(t, at(S, 'L1', 2), at(S, 'L1', 4) + 0.5); atlantic(c, t, { k }); plate(c, 200, 34, 'サウサンプトン', '#f8e8b0'); if (after(S, t, 'L1', 3)) plate(c, 40, 108, 'ニューヨーク', '#f8e8b0'); if (after(S, t, 'L1', 4)) { const u = 0.62, x = lerp(288, 36, u), y = lerp(74, 112, u) - Math.sin(u * Math.PI) * 26; liner(c, x, y, 0.08, { lights: false }); plate(c, 120, 100, '4日目の夜', '#f8c8c8'); }
+    const k = sg(t, at(S, 'L1', 2), at(S, 'L1', 4) + 0.5); atlantic(c, t, { k }); plate(c, 200, 34, 'サウサンプトン', '#f8e8b0'); if (after(S, t, 'L1', 3)) plate(c, 40, 108, 'ニューヨーク', '#f8e8b0'); if (after(S, t, 'L1', 4)) { const u = 0.62, x = lerp(288, 36, u), y = lerp(74, 112, u) - Math.sin(u * Math.PI) * 26; liner(c, x, y, 0.08, { lights: false }); plate(c, 30, 52, '4日目の夜', '#f8c8c8'); }
     return { z: 1.03, fx: 160, fy: 96 };
   }
 };

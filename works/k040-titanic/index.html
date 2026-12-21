@@ -1660,7 +1660,7 @@ function crowsNest(c, t, o = {}) {
   nightSea(c, t, { hz: 150 });
   R(c, 150, 60, 6, 160, '#2c2c30'); R(c, 118, 92, 70, 24, '#3c3c44'); R(c, 118, 92, 70, 4, '#5c5c64'); for (let i = 0; i < 6; i++) R(c, 122 + i * 11, 96, 2, 20, '#2c2c34');
   const sw = Math.sin(t * 1.2) * 1;
-  for (const [hx, col] of [[136, '#3c3428'], [168, '#5c4430']]) { E(c, hx, 84 + sw, 7, 8, '#e0c0a0'); R(c, hx - 7, 76 + sw, 14, 5, '#1c1c24'); R(c, hx - 8, 88 + sw, 16, 6, '#1c2434'); }
+  for (const [hx, col] of [[136, '#3c3428'], [168, '#5c4430']]) { R(c, hx - 9, 86 + sw, 18, 8, '#1c2434'); E(c, hx, 82 + sw, 7, 8, '#e0c0a0'); R(c, hx - 7, 73 + sw, 14, 6, '#1c1c24'); R(c, hx - 8, 78 + sw, 16, 2, '#1c1c24'); R(c, hx - 4, 81 + sw, 2, 2, '#1c1410'); R(c, hx + 2, 81 + sw, 2, 2, '#1c1410'); R(c, hx - 1, 86 + sw, 3, 1, '#a87c64'); R(c, hx - 9, 88 + sw, 18, 4, '#2c3444'); }
   const ring = o.ring || 0; E(c, 182, 72, 5, 6, '#c8a048'); R(c, 181, 64, 2, 4, '#8c7c4c'); if (ring > 0) for (let k = 0; k < 3; k++) { c.save(); c.globalAlpha = 0.5 * (1 - (ring + k * 0.3) % 1); c.strokeStyle = '#f8e8a0'; c.beginPath(); c.arc(182, 72, 8 + ((ring + k * 0.3) % 1) * 20, 0, TAU); c.stroke(); c.restore(); }
   if (o.phone) { R(c, 126, 100, 6, 8, '#141414'); L(c, 129, 100, 136, 90, '#141414', 1); }
   R(c, 0, 186, W, 54, '#06060a');
@@ -1816,7 +1816,7 @@ const NA = {
     if (b === 'L4') { R(c, 0, 0, W, H, BG_NAVY[0]); c.save(); c.translate(-34, 18); closeUp(c, t, FACE.smith({ blink: blinkOf(t, 7) }), { bg: BG_NAVY, talk: false }); c.restore(); if (after(S, t, 'L4', 4)) plate(c, 40, 44, '沈没する状況は、想像できない', '#f8f0c8'); else { yearFlash(c, t, at(S, 'L4', 0), '1907', 216, 10, 'インタビュー'); plate(c, 40, 34, 'エドワード・スミス', '#f8e8b0'); } return { z: 1.03, fx: 160, fy: 104 }; }
     if (b === 'L3') { const k = sg(t, at(S, 'L3', 2), at(S, 'L3', 3) + 0.6); compartments(c, t, Math.round(4 * k), { wl: 0.5 }); plate(c, 40, 34, '16の区画', '#f8e8b0'); if (after(S, t, 'L3', 3)) plate(c, 40, 108, '4区画までなら、沈まない', '#c8e0f8'); return { z: 1.03, fx: 160, fy: 100 }; }
     if (b === 'L2') { shipNight(c, t, { x: 170, s: 0.7 }); counterBig(c, t, at(S, 'L2', 0) + 0.4, 96, 36, 2224, '人', '#f8e8b0'); plate(c, 40, 108, '乗客と乗組員', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
-    const k = sg(t, at(S, 'L1', 2), at(S, 'L1', 4) + 0.5); atlantic(c, t, { k }); plate(c, 200, 34, 'サウサンプトン', '#f8e8b0'); if (after(S, t, 'L1', 3)) plate(c, 40, 108, 'ニューヨーク', '#f8e8b0'); if (after(S, t, 'L1', 4)) { const u = 0.62, x = lerp(288, 36, u), y = lerp(74, 112, u) - Math.sin(u * Math.PI) * 26; liner(c, x, y, 0.08, { lights: false }); plate(c, 120, 100, '4日目の夜', '#f8c8c8'); }
+    const k = sg(t, at(S, 'L1', 2), at(S, 'L1', 4) + 0.5); atlantic(c, t, { k }); plate(c, 200, 34, 'サウサンプトン', '#f8e8b0'); if (after(S, t, 'L1', 3)) plate(c, 40, 108, 'ニューヨーク', '#f8e8b0'); if (after(S, t, 'L1', 4)) { const u = 0.62, x = lerp(288, 36, u), y = lerp(74, 112, u) - Math.sin(u * Math.PI) * 26; liner(c, x, y, 0.08, { lights: false }); plate(c, 30, 52, '4日目の夜', '#f8c8c8'); }
     return { z: 1.03, fx: 160, fy: 96 };
   }
 };
@@ -1847,11 +1847,11 @@ const NC = withCuts({
     const b = beat(S, t, ['L10', 'L11', 'L12', 'L13', 'L14', 'L15']);
     if (b === 'L15') { // top view: the bow swings left, the berg slides along the starboard side
       bgF(c, '#040810', t); const k = sg(t, at(S, 'L15', 2), at(S, 'L15', 4) + 1.2); const by = lerp(-40, 260, sg(t, at(S, 'L15', 3), lastSe(S)));
-      const hx = lerp(330, -250, sg(t, at(S, 'L15', 1), lastSe(S))), wl = 84; // side view: the hull slides past a berg whose bulk lies under the water
+      const hx = lerp(200, 60, sg(t, at(S, 'L15', 1), lastSe(S))), wl = 84; // side view: the hull slides past a berg whose bulk lies under the water
       R(c, 0, wl, W, H - wl, '#0a1a2c'); L(c, 0, wl, W, wl, '#4c6c8c', 1);
       PF(c, [176, 140, 168, 106, 184, wl, 196, 62, 210, 70, 222, wl, 248, 104, 252, 142, 214, 148], '#7c9cb4'); PF(c, [184, wl, 196, 62, 210, 70, 222, wl], '#d8e8f0'); L(c, 168, wl + 1, 252, wl + 1, '#c8dce8', 1);
-      R(c, hx, 52, 300, 32, '#14141a'); R(c, hx, wl, 300, 26, '#5c2c24'); PF(c, [hx, 52, hx - 22, 52, hx - 6, 110, hx, 110], '#14141a'); R(c, hx, 50, 300, 3, '#e8e4d8'); for (let i = 0; i < 14; i++) E(c, hx + 12 + i * 20, 66, 1.6, 1.6, '#f8e8a0');
-      if (after(S, t, 'L15', 4) && hx < 236 && hx > -280) { for (let i = 0; i < 8; i++) P(c, 214 + hash(i + Math.floor(t * 12)) * 30, wl + 14 + hash(i * 3 + Math.floor(t * 12)) * 12, '#f8f8f8'); }
+      { const Lh = 120; R(c, hx, 54, Lh, 30, '#34343e'); R(c, hx, wl, Lh, 20, '#5c2c24'); PF(c, [hx, 54, hx - 16, 52, hx - 4, wl + 20, hx, wl + 20], '#34343e'); PF(c, [hx + Lh, 54, hx + Lh + 8, 58, hx + Lh + 6, wl + 12, hx + Lh, wl + 20], '#34343e'); R(c, hx - 14, 52, Lh + 20, 3, '#e8e4d8'); R(c, hx + 18, 44, 80, 8, '#e8e4d8'); for (let f = 0; f < 4; f++) { R(c, hx + 24 + f * 19, 26, 9, 18, '#c8a048'); R(c, hx + 24 + f * 19, 26, 9, 4, '#14141a'); } for (let i = 0; i < 10; i++) E(c, hx + 10 + i * 11, 66, 1.4, 1.4, '#f8e8a0'); }
+      if (after(S, t, 'L15', 4) && hx < 236 && hx > 60) { for (let i = 0; i < 8; i++) P(c, 214 + hash(i + Math.floor(t * 12)) * 30, wl + 14 + hash(i * 3 + Math.floor(t * 12)) * 12, '#f8f8f8'); }
       plate(c, 40, 34, '舵が回るまで 30秒', '#f8e8b0'); if (after(S, t, 'L15', 4)) plate(c, 40, 120, '右側を、約7秒', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 110 };
     }
     if (b === 'L14') { bridge(c, t, { berg: true, bx: -20 * sg(t, at(S, 'L14', 0), lastSe(S)), bs: 1.3, spin: sg(t, at(S, 'L14', 1), at(S, 'L14', 1) + 1.5) * 3, tele: after(S, t, 'L14', 3) }); person(c, OFFI, 140, 150, { arm: 'point' }); plate(c, 40, 34, '一等航海士マードック', '#f8e8b0'); if (after(S, t, 'L14', 3)) plate(c, 160, 108, '全速後進', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 104 }; }
@@ -1993,8 +1993,22 @@ NK.bgmTrack = (S, tr) => { tr.fin = 3; };
 NK.ending = true;
 
 /* ---- short-only scenes ---- */
-const SS1 = { name: '前方に氷山', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { const k = sg(t, 0, S.dur); crowsNest(c, t, { ring: after(S, t, 'S1', 3) ? (t - at(S, 'S1', 3)) * 1.2 : 0, phone: after(S, t, 'S1', 3) }); iceberg(c, 250, 150, 0.5 + 0.5 * k, { dark: true, noUnder: true }); if (after(S, t, 'S1', 4)) plate(c, 40, 34, '前方に、氷山', '#f8c8c8'); return { z: 1.02 + 0.02 * k, fx: 200, fy: 110 }; } };
-const SS2 = { name: '眠る無線係', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.6; }, draw(c, t, S) { nightSea(c, t, { hz: 120 }); smallLiner(c, 200, 126, 0.22, { lights: 'dim' }); rocket(c, 196, 66, sg(t, 0.4, 1.8)); rocket(c, 206, 58, sg(t, 1.6, 3.0)); R(c, 0, 150, 120, 90, '#0c0c10'); R(c, 0, 140, 120, 10, '#2c2c30'); R(c, 20, 100, 70, 40, '#1c1814'); R(c, 26, 106, 26, 10, '#2c2c30'); E(c, 72, 120, 10, 6, '#e0c0a0'); R(c, 60, 124, 26, 6, '#3c3c44'); TX(c, 'Z', 84, 96 - (t * 8 % 12), '#c8d8f8', 16, null); return { z: 1.02 + 0.02 * sg(t, 0, S.dur), fx: 120, fy: 110 }; } };
+const SS1 = { name: '前方に氷山', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { const k = sg(t, 0, S.dur); crowsNest(c, t, { ring: after(S, t, 'S1', 3) ? (t - at(S, 'S1', 3)) * 1.2 : 0, phone: after(S, t, 'S1', 3) }); iceberg(c, 250, 150, 0.5 + 0.5 * k, { dark: true, noUnder: true }); if (after(S, t, 'S1', 4)) plate(c, 40, 34, '前方に、氷山', '#f8c8c8'); return { z: 1.02 + 0.02 * k, fx: 165, fy: 110 }; } };
+const SS2 = { name: '眠る無線係', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.6; }, draw(c, t, S) {
+  // the Californian's radio room: the operator asleep at his set; through the porthole, Titanic's rockets
+  bgF(c, '#1c1814', t); R(c, 0, 150, W, 90, '#14100c');
+  const px = 236, py = 76; E(c, px, py, 34, 34, '#5c4c34'); E(c, px, py, 29, 29, '#06101c'); c.save(); c.beginPath(); c.arc(px, py, 28, 0, TAU); c.clip();
+  R(c, px - 30, py + 8, 60, 30, '#0a1a2c'); smallLiner(c, px + 4, py + 12, 0.14, { lights: 'dim' }); rocket(c, px, py - 6, sg(t, 0.4, 1.8)); rocket(c, px + 8, py - 12, sg(t, 1.6, 3.0)); c.restore();
+  R(c, 40, 118, 170, 8, '#5c4430'); R(c, 46, 126, 6, 30, '#3c2c1c'); R(c, 198, 126, 6, 30, '#3c2c1c');
+  R(c, 52, 84, 56, 34, '#3c3024'); R(c, 56, 88, 48, 14, '#2c2c30'); for (let i = 0; i < 3; i++) E(c, 64 + i * 16, 95, 4, 4, '#8c8c94'); R(c, 60, 106, 14, 8, '#5c4c3c'); R(c, 80, 106, 14, 8, '#5c4c3c');
+  const br = Math.sin(t * 2) * 0.8;
+  R(c, 120, 104 + br, 46, 40, '#1c2434'); R(c, 116, 112 + br, 56, 8, '#2c3444'); // back and shoulders, slumped forward
+  R(c, 118, 112, 60, 8, '#2c3444'); R(c, 170, 112, 12, 7, '#e0c0a0'); // folded arms on the desk, a hand
+  E(c, 146, 104 + br, 11, 9, '#e0c0a0'); E(c, 146, 100 + br, 11, 6, '#3c2c1c'); // head resting on the arms, hair
+  L(c, 140, 109 + br, 144, 109 + br, '#5c3c2c', 1); L(c, 149, 109 + br, 153, 109 + br, '#5c3c2c', 1); // closed eyes
+  c.save(); c.strokeStyle = '#2c2c30'; c.lineWidth = 2; c.beginPath(); c.arc(146, 102 + br, 12, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); c.restore(); R(c, 133, 102 + br, 4, 6, '#2c2c30'); R(c, 155, 102 + br, 4, 6, '#2c2c30'); // headphones, off the set
+  for (let k = 0; k < 3; k++) { const u = fr(t * 0.5 + k / 3); c.save(); c.globalAlpha = 1 - u; TX(c, k % 2 ? 'z' : 'Z', 164 + u * 16, 88 - u * 30, '#c8d8f8', 16, null); c.restore(); }
+  return { z: 1.22 + 0.04 * sg(t, 0, S.dur), fx: 170, fy: 100 }; } };
 
 [NZ, NA, NB, NC, ND, NE, NF, NG, NH, NI, NJ, NK, SS1, SS2].forEach(sc => sc.wideDY = 30);
 
