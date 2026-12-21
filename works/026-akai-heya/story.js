@@ -8,7 +8,7 @@ const PLAN_FULL = [
   { sc: AA, pre: 1.0, items: ['L1'], tr: 'dither', td: 1.0 },
   { sc: AB, pre: 1.0, items: ['L2', 0.8, 'L3', 0.8, 'L4', 0.8, 'L5'], tr: 'dither', td: 1.0 },
   { sc: AC, pre: 0.8, items: ['T1', 0.8, 'L6', 1.0, 'T2', 1.4, 'L7'], tr: 'dither', td: 1.0 },
-  { sc: AD, pre: 1.0, items: ['L8', 0.5, 'UN1', 0.6, 'L9', 0.6, 'T3'], tr: 'blinds', td: 1.0 },
+  { sc: AD, pre: 1.0, items: ['L8', 0.5, 'UN1', 0.6, 'L9', 0.6, 'T3'], tr: 'dither', td: 1.0 },
   { sc: AE, pre: 1.0, items: ['L10', 0.6, 'T4', 0.8, 'L11'], tr: 'white', td: 1.0 },
   { sc: AF, pre: 1.0, items: ['T5', 0.8, 'L12', 0.6, 'T6'], tr: 'dither', td: 1.0 },
   { sc: AG, pre: 1.0, items: ['L13', 0.6, 'T7', 0.6, 'L14', 0.8, 'L15'], tr: 'dither', td: 1.0 },
@@ -53,7 +53,7 @@ AD.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L8', 0), 'wind', 2); ev(at(S, '
 AE.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L10', 4), 'excl'); ev(at(S, 'L11', 3), 'toll'); };
 AF.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'T5', 2), 'tick'); ev(at(S, 'T5', 3), 'tick'); ev(at(S, 'T5', 4), 'sting'); ev(at(S, 'L12', 2), 'stamp'); };
 AG.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'T7', 0), 'excl'); ev(at(S, 'L14', 0), 'siren'); ev(at(S, 'L14', 1), 'excl'); ev(at(S, 'L15', 1), 'tick'); };
-AH.sfx = (S, e) => { const ev = EV(e); for (let k = 0; k < 4; k++) ev(at(S, 'L17', 1) + k * 0.5, 'step'); ev(at(S, 'L18', 0) + 0.6, 'fall'); ev(at(S, 'L18', 1), 'thud'); };
+AH.sfx = (S, e) => { const ev = EV(e); for (let k = 0; k < 4; k++) ev(at(S, 'L17', 1) + k * 0.5, 'step'); ev(at(S, 'L18', 0) + 0.6, 'fall', 1.2); ev(at(S, 'L18', 1), 'thud'); };
 AI.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L19', 0), 'wind', 2); ev(at(S, 'L21', 0) + 0.8, 'splash'); ev(at(S, 'L22', 0) + 0.8, 'splash'); ev(at(S, 'L22', 1), 'drip'); ev(at(S, 'L23', 0), 'toll'); };
 AJ.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L24', 0), 'whoosh'); ev(at(S, 'L26', 2), 'thud'); ev(at(S, 'L27', 1), 'step', 6); ev(at(S, 'T13', 0), 'door'); ev(at(S, 'L28', 2), 'siren'); ev(at(S, 'T14', 0), 'stamp'); };
 AK.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L29', 0), 'tick'); ev(at(S, 'L30', 0), 'heart'); };

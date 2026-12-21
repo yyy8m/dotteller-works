@@ -58,10 +58,10 @@ YG.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L9', 0), 'crackle'); ev(at(S, '
 YH.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L11', 0), 'snap'); ev(at(S, 'L11', 3), 'drip'); ev(at(S, 'L12', 2), 'snap'); ev(at(S, 'L12', 4), 'heart'); ev(at(S, 'YO4', 0), 'toll'); };
 YI.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L13', 0), 'splash'); ev(at(S, 'KA2', 0), 'heart'); ev(at(S, 'YO8', 3), 'wind', 2); };
 YJ.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L14', 0), 'wind', 3); ev(at(S, 'L14', 3), 'excl'); ev(at(S, 'L14', 8), 'whoosh'); };
-YK.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L15', 0), 'shine'); ev(at(S, 'YO9', 0), 'sparkle'); ev(at(S, 'HI1', 0), 'toll'); ev(at(S, 'L17', 1), 'fall'); ev(at(S, 'L17', 3), 'thud'); };
-YL.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L18', 0), 'drip'); ev(at(S, 'L18', 6), 'whoosh'); ev(at(S, 'L19', 0), 'sparkle'); ev(at(S, 'L20', 1), 'fall'); };
-YM.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'OI1', 0), 'sting'); ev(at(S, 'L21', 0), 'fall'); ev(at(S, 'OK1', 4), 'splash'); };
-YN.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L22', 0), 'sparkle'); ev(at(S, 'WA1', 0), 'gavel'); ev(at(S, 'L23', 0), 'fall'); ev(at(S, 'L24', 0), 'heart'); };
+YK.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L15', 0), 'shine'); ev(at(S, 'YO9', 0), 'sparkle'); ev(at(S, 'HI1', 0), 'toll'); ev(at(S, 'L17', 1), 'fall', 1.2); ev(at(S, 'L17', 3), 'thud'); };
+YL.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L18', 0), 'drip'); ev(at(S, 'L18', 6), 'whoosh'); ev(at(S, 'L19', 0), 'sparkle'); ev(at(S, 'L20', 1), 'fall', 1.2); };
+YM.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'OI1', 0), 'sting'); ev(at(S, 'L21', 0), 'fall', 1.2); ev(at(S, 'OK1', 4), 'splash'); };
+YN.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L22', 0), 'sparkle'); ev(at(S, 'WA1', 0), 'gavel'); ev(at(S, 'L23', 0), 'fall', 1.2); ev(at(S, 'L24', 0), 'heart'); };
 YO.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L25', 0), 'whoosh'); ev(at(S, 'L25', 2), 'flash'); ev(at(S, 'L25', 4), 'siren'); ev(at(S, 'L26', 0), 'wind', 2); };
 YP.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L27', 0), 'wind', 4); ev(at(S, 'L28', 0), 'breath'); ev(at(S, 'L28', 4), 'snap'); ev(at(S, 'L29', 4), 'heart'); };
 YQ.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L30', 0), 'toll'); ev(at(S, 'L31', 4), 'shine'); };
@@ -70,7 +70,7 @@ YS.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L35', 0), 'whoosh'); ev(S.tEnd,
 YS.bgmTrack = (S, tr) => { tr.fin = 3; };
 YS.ending = true;
 SS1.sfx = (S, e) => { const ev = EV(e); ev(0.1, 'sting'); };
-SST.sfx = (S, e) => { const ev = EV(e); ev(0.1, 'fall'); };
+SST.sfx = (S, e) => { const ev = EV(e); ev(0.1, 'fall', 1.2); };
 SS2.sfx = (S, e) => { const ev = EV(e); ev(0.2, 'whoosh'); };
 const ALL = [YZ, YA, YB, YC, YD, YE, YF, YG, YH, YI, YJ, YK, YL, YM, YN, YO, YP, YQ, YR, YS, SS1, SST, SS2];
 ALL.forEach(sc => sc.wideDY = 30);

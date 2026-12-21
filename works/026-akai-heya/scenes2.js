@@ -59,7 +59,7 @@ const AC = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L6', 'T2', 'L7']);
     if (b === 'L6') { R(c, 0, 0, W, H, '#1c0c0c'); const items = ['芝居', '酒', '旅', '賭け事', '活動写真']; for (let i = 0; i < items.length; i++) { const x = 30 + (i % 3) * 96, y = 72 + Math.floor(i / 3) * 36; R(c, x, y, 84, 30, '#e8d8b8'); TX(c, items[i], x + 8, y + 7, '#3c2c1c', 16, null); if (t > at(S, 'L6', 1) + i * 0.4) { L(c, x + 2, y + 2, x + 82, y + 28, '#c81818', 3); L(c, x + 82, y + 2, x + 2, y + 28, '#c81818', 3); } } if (aft(S, t, 'L6', 3)) plate(c, 40, 46, 'なあに、大したことはない', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 96 }; }
-    if (b === 'T2') { TGR(c, t); if (aft(S, t, 'T2', 3)) stamp(c, t, at(S, 'T2', 3), 240, 60, '人殺し', 96); return { z: 1.04, fx: 160, fy: 100 }; }
+    if (b === 'T2') { TGR(c, t); if (aft(S, t, 'T2', 3)) stamp(c, t, at(S, 'T2', 3), 262, 118, '人殺し', 96); return { z: 1.04, fx: 160, fy: 100 }; }
     redRoom(c, t, { seat: [[60, 108, 1.0], [104, 100, 0.9], [216, 100, 0.9], [260, 108, 1.0]] }); tStand(c, t, 160, 128, { s: 1.1 }); plate(c, 40, 46, '七人は、動かない', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 100 };
   }
 }, [['T1', TCU]]);
@@ -72,7 +72,7 @@ const AD = withCuts({
     const b = beat(S, t, ['L8', 'L9', 'T3']);
     nightCorner(c, t);
     if (b === 'L8') { const k = sg(t, at(S, 'L8', 2), at(S, 'L8', 4)); tStand(c, t, lerp(40, 130, k), 160, { f: walk(t) }); person(c, UNTEN, lerp(300, 170, sg(t, at(S, 'L8', 3), at(S, 'L8', 4))), 160, { f: walk(t + 1), flip: true }); if (aft(S, t, 'L8', 4)) stamp(c, t, at(S, 'L8', 4), 150, 96, 'ドン', 60); plate(c, 40, 46, '夜中の一時', '#f8e8b0'); return { z: 1.03, fx: 140, fy: 110 }; }
-    car1920(c, 250, 160, 1, { lamp: true, flip: true }); lieDown(c, ROJIN, 196, 168, { blink: 2 }); if (b === 'L9') { person(c, UNTEN, 150, 160, { flip: true }); tStand(c, t, 110, 160); plate(c, 40, 46, '自動車の運転手', '#f8e8b0'); return { z: 1.04, fx: 190, fy: 120 }; }
+    car1920(c, 262, 138, 1, { lamp: true, flip: true }); lieDown(c, ROJIN, 214, 144, { blink: 2 }); if (b === 'L9') { person(c, UNTEN, 150, 160, { flip: true }); tStand(c, t, 110, 160); plate(c, 40, 46, '自動車の運転手', '#f8e8b0'); return { z: 1.04, fx: 190, fy: 120 }; }
     tStand(c, t, 110, 160, { arm: 'point', flip: true }); person(c, UNTEN, 150, 160, { flip: true }); signLamp(c, 22, 92, t, '#e83020'); L(c, 90, 112, 40, 112, '#f8c8c8', 2); PF(c, [40, 108, 32, 112, 40, 116], '#f8c8c8'); plate(c, 40, 46, '左へ、赤い軒燈の家', '#f8c8c8'); return { z: 1.04, fx: 120, fy: 110 };
   }
 }, [['UN1', UNC]]);
@@ -85,7 +85,7 @@ const AE = withCuts({
     const b = beat(S, t, ['L10', 'L11']);
     if (b === 'L10') { if (!aft(S, t, 'L10', 2)) { R(c, 0, 0, W, H, '#1c140c'); R(c, 60, 120, 200, 30, '#e8e0cc'); R(c, 60, 116, 60, 10, '#f0ece0'); E(c, 92, 112, 10, 8, '#e4d4c4'); E(c, 92, 107, 10, 4, '#0c0c10'); R(c, 0, 0, W, 60, '#c8b898'); for (let x = 0; x < W; x += 30) R(c, x, 0, 2, 60, '#a89878'); glow(c, 260, 30, 60, 40, '#f8f0d0', 0.3); plate(c, 40, 72, '次の朝', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 110 }; }
       townMap(c, t, { left: sg(t, at(S, 'L10', 2), at(S, 'L10', 3)) }); stamp(c, t, at(S, 'L10', 4), 248, 64, 'はっ', 64); return { z: 1.02, fx: 160, fy: 100 }; }
-    townMap(c, t, { left: 1, right: sg(t, at(S, 'L11', 1), at(S, 'L11', 2)) }); if (aft(S, t, 'L11', 0)) TX(c, 'やぶ医者', 34, 84, '#c81818', 12, null); if (aft(S, t, 'L11', 3)) { dim(c, 0.55); signLamp(c, 70, 96, t, '#5c1c1c'); plate(c, 40, 46, '老人は、M医院で亡くなった', '#d8d8e0'); } return { z: 1.03, fx: 160, fy: 100 };
+    townMap(c, t, { left: 1, right: sg(t, at(S, 'L11', 1), at(S, 'L11', 2)) }); if (aft(S, t, 'L11', 0)) TX(c, 'やぶ医者', 54, 100, '#c81818', 12, null); if (aft(S, t, 'L11', 3)) { dim(c, 0.55); signLamp(c, 22, 114, t, '#5c1c1c'); plate(c, 40, 46, '老人は、M医院で亡くなった', '#d8d8e0'); } return { z: 1.03, fx: 160, fy: 100 };
   }
 }, [['T4', TCU]]);
 
@@ -96,11 +96,11 @@ const AF = {
   draw(c, t, S) {
     const b = beat(S, t, ['T5', 'L12', 'T6']);
     R(c, 0, 0, W, H, '#140408'); glow(c, 160, 90, 140, 80, '#c83c2c', 0.15);
-    const card = (x, face, name, note, on) => { R(c, x - 40, 44, 80, 82, '#e8d8b8'); R(c, x - 36, 48, 72, 44, '#3c2c2c'); blit(c, face, x, 70, 24, 24, { s: 0.9 }); TX(c, name, x - 30, 94, '#2c1c1c', 12, null); if (on) TX(c, note, x - 30, 108, '#c81818', 12, null); };
+    const card = (x, face, name, note, on) => { R(c, x - 40, 68, 80, 60, '#e8d8b8'); R(c, x - 36, 71, 72, 28, '#3c2c2c'); blit(c, face, x, 86, 24, 24, { s: 0.62 }); TX(c, name, x - 30, 101, '#2c1c1c', 12, null); if (on) TX(c, note, x - 30, 113, '#c81818', 12, null); };
     card(70, untenFace({}), '運転手', 'けがをさせた', aft(S, t, 'T5', 2)); card(160, taishoFace('mdF', { sk: '#e8c8a8', sk2: '#c8a888', cloth: '#f0ece4', collar: 'tie', tie: '#3c3c44', hair: 'part', brow: 'worry', eye: 'small', glasses: true }), 'M医師', '腕が悪かった', aft(S, t, 'T5', 3)); card(250, tFace({ grin: aft(S, t, 'T5', 4) }), '私', '道を教えた', aft(S, t, 'T5', 4));
-    if (aft(S, t, 'T5', 5)) { c.save(); c.strokeStyle = '#f83030'; c.lineWidth = 3; c.strokeRect(206, 40, 88, 90); c.restore(); }
-    if (b === 'L12') { dim(c, 0.4); stamp(c, t, at(S, 'L12', 2), 160, 86, '法律は、疑えない', 170, '#3c3c8c'); }
-    if (b === 'T6') { dim(c, 0.3); plate(c, 92, 74, '心の中の問題', '#f8c8c8'); }
+    if (aft(S, t, 'T5', 5)) { c.save(); c.strokeStyle = '#f83030'; c.lineWidth = 3; c.strokeRect(206, 64, 88, 68); c.restore(); }
+    if (b === 'L12') { stamp(c, t, at(S, 'L12', 2), 160, 50, '法律は、疑えない', 170, '#3c3c8c'); }
+    if (b === 'T6') { plate(c, 100, 44, '心の中の問題', '#f8c8c8'); }
     return { z: 1.02, fx: 160, fy: 96 };
   }
 };
@@ -116,7 +116,7 @@ const AG = withCuts({
       const tk = sg(t, at(S, 'L14', 0), lastSe(S)); R(c, lerp(340, 220, tk), 112, 90, 40, '#c8a048'); R(c, lerp(340, 220, tk) + 6, 118, 70, 12, '#5c6c7c'); glow(c, lerp(340, 220, tk), 132, 30, 16, '#f8e8a0', 0.4);
       robe(c, OBAA, 150, 152, { f: aft(S, t, 'L14', 1) ? -1 : walk(t), arm: aft(S, t, 'L14', 1) ? 'up' : null }); if (aft(S, t, 'L14', 1)) { L(c, 140, 116, 146, 108, '#3c3c44', 2); L(c, 162, 116, 156, 108, '#3c3c44', 2); }
       tStand(c, t, 50, 152); if (aft(S, t, 'L14', 0)) stamp(c, t, at(S, 'L14', 0), 74, 60, '危ないッ', 96); if (aft(S, t, 'L14', 3)) plate(c, 150, 46, '親切が、凶器になる', '#f8c8c8'); return { z: 1.03, fx: 150, fy: 110 }; }
-    drapes(c, t); for (let i = 0; i < 100; i++) { const on = i < Math.floor(sg(t, at(S, 'L15', 1), lastSe(S)) * 10); R(c, 40 + (i % 20) * 12, 56 + Math.floor(i / 20) * 14, 8, 10, on ? '#f8e8b0' : DA('#f8e8b0', 0.15)); } plate(c, 40, 46, '百人まで、やめない', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 90 };
+    drapes(c, t); shadowsOn(c, t, 7, 0.35); tStand(c, t, 290, 166, { s: 0.9 }); for (let i = 0; i < 100; i++) { const on = i === 0, wv = Math.max(0, Math.sin(t * 2.4 - i * 0.12)); R(c, 40 + (i % 20) * 12, 64 + Math.floor(i / 20) * 14, 8, 10, on ? '#f8e8b0' : DA('#f8e8b0', 0.1 + 0.25 * wv * wv)); } plate(c, 40, 46, '百人まで、やめない', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 90 };
   }
 }, [['T7', (c, t, S) => { R(c, 0, 0, W, H, '#1c0c0c'); TX(c, '危ないッ', 92, 70, '#f8e8b0', 32, null); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; L(c, 160 + Math.cos(a) * 80, 84 + Math.sin(a) * 50, 160 + Math.cos(a) * 140, 84 + Math.sin(a) * 90, '#c83c2c', 2); } return { z: 1.04, fx: 160, fy: 90 }; }]]);
 
@@ -131,8 +131,8 @@ const AH = withCuts({
     const ax = b === 'L17' ? lerp(40, 170, sg(t, at(S, 'L17', 1), at(S, 'L17', 3))) : 170 + 40 * fall;
     if (fall < 0.6) { robe(c, AMMA, ax, 150 + fall * 60, { f: b === 'L17' ? walk(t) : -1 }); L(c, ax + 6, 120 + fall * 60, ax + 22, 104 + fall * 60, '#8c6c3c', 2); }
     if (b === 'L17') { for (let i = 0; i < 3; i++) TX(c, '♪', ax + 14 + i * 8, 100 - ((t * 20 + i * 8) % 20), '#f8f0d8', 12, null); plate(c, 40, 46, '下水工事の、深い穴', '#f8e8b0'); }
-    if (b === 'T8') { tStand(c, t, 60, 150, { arm: 'point' }); L(c, 150, 92, 110, 92, '#f8e8b0', 2); PF(c, [110, 88, 102, 92, 110, 96], '#f8e8b0'); TX(c, '左', 114, 74, '#f8e8b0', 16, null); }
-    if (b === 'L18') { if (fall >= 0.6) { dim(c, sg(t, at(S, 'L18', 1), at(S, 'L18', 2)) * 0.7); } L(c, 190, 92, 230, 92, '#c83c2c', 2); PF(c, [230, 88, 238, 92, 230, 96], '#c83c2c'); TX(c, '右', 200, 74, '#c83c2c', 16, null); if (aft(S, t, 'L18', 2)) plate(c, 40, 46, '一週間ののち', '#d8d8e0'); }
+    if (b === 'T8') { tStand(c, t, 60, 150, { arm: 'point' }); L(c, 150, 92, 110, 92, '#f8e8b0', 2); PF(c, [110, 88, 102, 92, 110, 96], '#f8e8b0'); TX(c, '左', 114, 68, '#f8e8b0', 16, null); }
+    if (b === 'L18') { if (fall >= 0.6) { dim(c, sg(t, at(S, 'L18', 1), at(S, 'L18', 2)) * 0.7); } L(c, 190, 92, 230, 92, '#c83c2c', 2); PF(c, [230, 88, 238, 92, 230, 96], '#c83c2c'); TX(c, '右', 200, 68, '#c83c2c', 16, null); if (aft(S, t, 'L18', 2)) plate(c, 40, 46, '一週間ののち', '#d8d8e0'); }
     if (b === 'T9') { dim(c, 0.6); tStand(c, t, 120, 150, { s: 1.1 }); plate(c, 40, 46, 'だれが、疑うだろう', '#f8c8c8'); }
     return { z: 1.03, fx: 160, fy: 110 };
   }
@@ -145,13 +145,13 @@ const AI = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L19', 'L20', 'L21', 'L22', 'L23']);
     if (b === 'L19') { seaCliff(c, t); for (let i = 0; i < 3; i++) R(c, 120 + i * 50, 92, 36, 20, '#6c5c48'); person(c, TSHI, 160, 112, { f: walk(t), s: 0.7 }); person(c, TOMO, 184, 112, { f: walk(t + 1), s: 0.7 }); plate(c, 40, 46, '房州の、さびしい漁師町', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 96 }; }
-    seaCliff(c, t, { cut: b === 'L22' });
-    if (b === 'L20') { person(c, TSHI, 60, 60, { s: 0.8, arm: 'up' }); person(c, TOMO, 30, 60, { s: 0.8 }); plate(c, 120, 46, 'がけの上', '#f8e8b0'); return { z: 0.98, fx: 120, fy: 20 }; }
-    if (b === 'L21') { const k = sg(t, at(S, 'L21', 0), at(S, 'L21', 1)); if (k < 1) { const x = lerp(70, 170, k), y = 50 + 70 * k * k - 40 * Math.sin(k * Math.PI); c.save(); c.translate(x, y); c.rotate(k * 2.6); R(c, -2, -10, 4, 20, '#e8c8a8'); c.restore(); } else { E(c, 230, 112, 6, 5, '#e8c8a8'); E(c, 230, 108, 5, 3, '#141418'); } person(c, TOMO, 30, 60, { s: 0.8 }); return { z: 0.98, fx: 140, fy: 20 }; }
-    if (b === 'L22') { const k = sg(t, at(S, 'L22', 0), at(S, 'L22', 1)); if (k < 1) { const x = lerp(70, 196, k), y = 50 + 120 * k; c.save(); c.translate(x, Math.min(y, 140)); c.rotate(k * 2.4); R(c, -2, -10, 4, 20, '#e8c8a8'); c.restore(); } for (let i = 0; i < 6; i++) { const u = fr(t * 0.7 + i / 6); c.save(); c.globalAlpha = 1 - u; E(c, 190 + (i % 3) * 6, 140 - u * 28, 2, 2, '#c8e0f0'); c.restore(); } E(c, 280, 112, 6, 5, '#e8c8a8'); plate(c, 40, 46, aft(S, t, 'L22', 3) ? 'T氏だけが、知っていた' : '浮かんでこない', '#f8c8c8'); return { z: 1.03, fx: 180, fy: 110 }; }
+    const lo = (b === 'L20' || b === 'L21') ? 26 : 0; seaCliff(c, t, { cut: b === 'L22' }); if (lo) { c.save(); c.translate(0, lo); seaCliff(c, t, { cut: b === 'L22' }); }
+    if (b === 'L20') { person(c, TSHI, 60, 60, { s: 0.8, arm: 'up' }); person(c, TOMO, 30, 60, { s: 0.8 }); if (lo) c.restore(); plate(c, 120, 46, 'がけの上', '#f8e8b0'); return { z: 0.98, fx: 120, fy: 20 }; }
+    if (b === 'L21') { const k = sg(t, at(S, 'L21', 0), at(S, 'L21', 1)); if (k < 1) { const x = lerp(70, 170, k), y = 50 + 70 * k * k - 40 * Math.sin(k * Math.PI); c.save(); c.translate(x, y); c.rotate(k * 2.6); R(c, -2, -10, 4, 20, '#e8c8a8'); c.restore(); } else { E(c, 230, 112, 6, 5, '#e8c8a8'); E(c, 230, 108, 5, 3, '#141418'); } person(c, TOMO, 30, 60, { s: 0.8 }); if (lo) c.restore(); return { z: 0.98, fx: 140, fy: 20 }; }
+    if (b === 'L22') { const k = sg(t, at(S, 'L22', 0), at(S, 'L22', 1)); if (k < 1) { const x = lerp(70, 196, k), y = 50 + 120 * k; c.save(); c.translate(x, Math.min(y, 140)); c.rotate(k * 2.4); R(c, -2, -10, 4, 20, '#e8c8a8'); c.restore(); } for (let i = 0; i < 6; i++) { const u = fr(t * 0.7 + i / 6); c.save(); c.globalAlpha = 1 - u; E(c, 190 + (i % 3) * 6, 140 - u * 28, 2, 2, '#c8e0f0'); c.restore(); } E(c, 280, 112, 6, 5, '#e8c8a8'); if (lo) c.restore(); plate(c, 40, 46, aft(S, t, 'L22', 3) ? 'T氏だけが、知っていた' : '浮かんでこない', '#f8c8c8'); return { z: 1.03, fx: 180, fy: 110 }; }
     R(c, 0, 0, W, H, '#2c2c34'); person(c, JUNSA, 200, 150, { flip: true }); tStand(c, t, 120, 150, { expr: 'sad' }); plate(c, 40, 46, 'お気の毒です', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 110 };
   }
-}, [['T10', TGR], ['T11', (c, t, S) => { seaCliff(c, t); person(c, TSHI, 60, 60, { s: 0.8, arm: 'up' }); const n = Math.min(3, 1 + Math.floor((t - at(S, 'T11', 0)) / 0.5)); TX(c, ['一', '二', '三'].slice(0, n).join('、'), 120, 48, '#f8f0d8', 32, null); return { z: 0.98, fx: 120, fy: 20 }; }], ['T12', (c, t, S) => { seaCliff(c, t); E(c, 230, 112, 6, 5, '#e8c8a8'); E(c, 230, 108, 5, 3, '#141418'); R(c, 236, 100, 2, 10, '#e8c8a8'); person(c, TOMO, 60, 60, { s: 0.8, arm: 'up' }); plate(c, 120, 46, 'おーい、飛び込んでみろ', '#f8e8b0'); return { z: 0.98, fx: 150, fy: 20 }; }]]);
+}, [['T10', TGR], ['T11', (c, t, S) => { seaCliff(c, t); c.save(); c.translate(0, 26); seaCliff(c, t); person(c, TSHI, 60, 60, { s: 0.8, arm: 'up' }); c.restore(); const n = Math.min(3, 1 + Math.floor((t - at(S, 'T11', 0)) / 0.5)); TX(c, ['いち', 'にの', 'さん'].slice(0, n).join('、'), 104, 48, '#f8f0d8', 32, null); return { z: 0.98, fx: 120, fy: 20 }; }], ['T12', (c, t, S) => { seaCliff(c, t); c.save(); c.translate(0, 26); seaCliff(c, t); E(c, 230, 112, 6, 5, '#e8c8a8'); E(c, 230, 108, 5, 3, '#141418'); R(c, 236, 100, 2, 10, '#e8c8a8'); person(c, TOMO, 60, 60, { s: 0.8, arm: 'up' }); c.restore(); plate(c, 120, 46, 'おーい、飛び込んでみろ', '#f8e8b0'); return { z: 0.98, fx: 150, fy: 20 }; }]]);
 
 /* ---- AJ: one stone on the Chuo line — the spa guest, the cliff, the rail, the run to the station, seventeen ---- */
 const AJ = withCuts({
@@ -161,11 +161,11 @@ const AJ = withCuts({
     const b = beat(S, t, ['L24', 'L25', 'L26', 'L27', 'T13', 'L28']);
     if (b === 'L24') { mountainRail(c, t); for (let i = 0; i < 5; i++) R(c, lerp(-200, 200, sg(t, at(S, 'L24', 0), lastSe(S))) + i * 34, 120, 30, 14, i ? '#3c3c44' : '#1c1c24'); plate(c, 40, 46, '中央線', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 110 }; }
     if (b === 'L25') { R(c, 0, 0, W, H, '#2c2420'); for (let i = 0; i < 8; i++) { const u = fr(t * 0.3 + i / 8); c.save(); c.globalAlpha = 0.3 * Math.sin(u * Math.PI); E(c, 80 + i * 22, 120 - u * 80, 10, 6, '#f0f0f0'); c.restore(); } E(c, 160, 140, 100, 20, '#5c7c8c'); E(c, 160, 138, 96, 17, '#7c9cac'); E(c, 160, 128, 10, 9, '#e4d4c4'); E(c, 160, 122, 10, 4, '#0c0c10'); plate(c, 40, 46, '湯治客のふり', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 110 }; }
-    if (b === 'L26' || b === 'L27') { const k = b === 'L27' ? 1 : sg(t, at(S, 'L26', 2), at(S, 'L26', 3) + 0.8); mountainRail(c, t, { stone: Math.max(0.001, k) }); tStand(c, t, 70, 70, { s: 0.7, f: b === 'L27' ? walk(t) : -1, flip: b === 'L27' }); if (b === 'L26' && aft(S, t, 'L26', 2)) plate(c, 150, 46, 'つまずいたふり', '#f8c8c8'); if (b === 'L27') plate(c, 150, 46, 'レールの上に', '#f8c8c8'); return { z: 1.04, fx: 150, fy: 100 }; }
+    if (b === 'L26' || b === 'L27') { const k = b === 'L27' ? 1 : sg(t, at(S, 'L26', 2), at(S, 'L26', 3) + 0.8); mountainRail(c, t, { stone: Math.max(0.001, k) }); c.save(); c.translate(0, 24); mountainRail(c, t, { stone: Math.max(0.001, k) }); tStand(c, t, 70, 70, { s: 0.7, f: b === 'L27' ? walk(t) : -1, flip: b === 'L27' }); c.restore(); if (true) { if (b === 'L26' && aft(S, t, 'L26', 2)) plate(c, 150, 46, 'つまずいたふり', '#f8c8c8'); if (b === 'L27') plate(c, 150, 46, 'レールの上に', '#f8c8c8'); return { z: 0.98, fx: 160, fy: 40 }; } if (b === 'L26' && aft(S, t, 'L26', 2)) plate(c, 150, 46, 'つまずいたふり', '#f8c8c8'); if (b === 'L27') plate(c, 150, 46, 'レールの上に', '#f8c8c8'); return { z: 1.04, fx: 150, fy: 100 }; }
     if (b === 'T13') { R(c, 0, 0, W, H, '#2c2c24'); R(c, 0, 0, W, 34, '#1c1c14'); R(c, 200, 50, 90, 60, '#3c3c34'); E(c, 245, 70, 14, 14, '#f0ece0'); L(c, 245, 70, 245, 60, '#1c1c1c'); L(c, 245, 70, 252, 74, '#1c1c1c'); R(c, 40, 120, 240, 8, '#5c4430'); person(c, EKICHO, 230, 150, { flip: true }); tStand(c, t, 120, 150, { arm: 'up' }); plate(c, 40, 46, '駅長室', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 110 }; }
     mountainRail(c, t, { night: true }); const hl = sg(t, at(S, 'L28', 0), at(S, 'L28', 1)); glow(c, lerp(130, 250, hl), 130, 30, 14, '#f8e8a0', 0.5); E(c, lerp(130, 250, hl), 132, 3, 3, '#f8f0d0'); if (aft(S, t, 'L28', 2)) { dim(c, 0.35); for (let i = 0; i < 5; i++) { c.save(); c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 8 + i); E(c, 120 + i * 20, 80, 3, 3, '#f83030'); c.restore(); } } plate(c, 40, 46, aft(S, t, 'L28', 2) ? '列車が、谷へ' : 'それが、ねらい', '#f8c8c8'); return { z: 1.03, fx: 180, fy: 120 };
   }
-}, [['EK1', EKC], ['T14', (c, t, S) => { TGR(c, t); counter(c, 200, 50, 17, '#f8c8c8'); return { z: 1.03, fx: 160, fy: 100 }; }]]);
+}, [['EK1', EKC], ['T14', (c, t, S) => { TGR(c, t); counter(c, 222, 108, 17, '#f8c8c8'); return { z: 1.03, fx: 160, fy: 100 }; }]]);
 
 /* ---- AK: ninety-nine; bored even of that; "am I mad?"; no one answers ---- */
 const AK = withCuts({
@@ -216,7 +216,7 @@ const AN = withCuts({
     redRoom(c, t, { seat: [[60, 108, 1.0], [260, 108, 1.0]] });
     if (b === 'L40') { lieP(c, TSHI, 140, 150, { blink: 2 }); E(c, 112, 144, 10, 4, '#a81818'); return { z: 1.08, fx: 120, fy: 130 }; }
     if (b === 'L41') { const k = sg(t, at(S, 'L41', 1), at(S, 'L41', 2) + 0.5); if (k < 1) { c.save(); c.translate(110, 150); c.rotate(-Math.PI / 2 * (1 - k)); person(c, TSHI, 0, 0, { f: -1 }); c.restore(); } else tStand(c, t, 120, 150); return { z: 1.05, fx: 130, fy: 110 }; }
-    tStand(c, t, 120, 150); robe(c, HANA, 220, 150, { pose: 'bow' }); for (let i = 0; i < 4; i++) TX(c, i % 2 ? 'ハハ' : 'フフ', 196 + i * 12, 70 - ((t * 16 + i * 9) % 30), '#f8e8b0', 12, null); plate(c, 40, 46, '笑いころげる', '#f8e8b0'); return { z: 1.04, fx: 170, fy: 100 };
+    tStand(c, t, 120, 150); robe(c, HANA, 220, 150, { pose: 'bow' }); for (let i = 0; i < 4; i++) TX(c, i % 2 ? 'ハハ' : 'ホホ', 196 + i * 12, 70 - ((t * 16 + i * 9) % 30), '#f8e8b0', 12, null); plate(c, 40, 46, '笑いころげる', '#f8e8b0'); return { z: 1.04, fx: 170, fy: 100 };
   }
 }, [['T19', (c, t, S) => { R(c, 0, 0, W, H, '#2c0a0e'); glow(c, 160, 84, 140, 60, '#c83c2c', 0.3); for (let i = 0; i < 5; i++) { c.save(); c.globalAlpha = 0.4 + i * 0.12; TX(c, 'ク', 90 + i * 30, 70 + Math.sin(t * 9 + i) * 4, '#f8e8b0', 32, null); c.restore(); } return { z: 1.03, fx: 160, fy: 90 }; }], ['T20', TLA],
   ['T21', (c, t, S) => { if (!aft(S, t, 'T21', 6)) { R(c, 0, 0, W, H, '#1c0c0c'); glow(c, 160, 90, 90, 60, '#f8d8c8', 0.3); E(c, 160, 90, 26, 12, '#e8d8c0'); E(c, 160, 90, 20, 8, '#f0e4d0'); E(c, 150, 90, 8, 5, '#c81818'); TX(c, '赤インキ', 132, 116, '#f8c8c8', 16, null); return { z: 1.05, fx: 160, fy: 90 }; } TLA(c, t); stamp(c, t, at(S, 'T21', 10), 240, 60, '作りごと', 110); return { z: 1.04, fx: 160, fy: 100 }; }], ['T22', TLA]]);
