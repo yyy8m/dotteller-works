@@ -37,7 +37,7 @@ function drawThumb(t = 0) {
 }
 
 /* ---- big-face thumbnail template ----
-   o = { face: 48x48 portrait sprite, s: face scale, eyes: [[x,y]...] in sprite px, title: ['line1','line2'], hook: 'one line',
+   o = { face: 48x48 portrait sprite, s: face scale, eyes: [[x,y]...] in sprite px, title: ['line1','line2'], hook: 'one line', hookT: shorter hook for the tall thumbnail (<= 9 chars),
          bg: [top, bottom], rim: color, light: true (lit from below), tcol: title color, hcol: hook color } */
 function thumbBigFace(c, o, t = 0) {
   window.__thumbOpt = o;
@@ -80,7 +80,7 @@ function drawThumbTall(t = 0) {
   // title, centred, each line as big as fits
   const tl = o.title || [WORK.title]; let y = TT_SAFE + 10;
   tl.forEach(line => { const sz = thumbFit(line, 150, 42); thumbText(c, line, TTW / 2 - thumbW(line, sz) / 2, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 6; });
-  if (o.hook) { const sz = thumbFit(o.hook, 148, 24), hw = thumbW(o.hook, sz), hx = TTW / 2 - hw / 2 - 5; R(c, hx, y + 2, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, hx + 5, y + 6, sz, o.hcol || '#ffffff', '#000000', 2); y += sz + 12; }
+  { const hk = o.hookT || o.hook; if (hk) { const sz = thumbFit(hk, 148, 24), hw = thumbW(hk, sz), hx = TTW / 2 - hw / 2 - 5; R(c, hx, y + 2, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, hk, hx + 5, y + 6, sz, o.hcol || '#ffffff', '#000000', 2); y += sz + 12; } }
   const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); // under the words (the Shorts UI covers the bottom corners)
   R(c, TTW / 2 - lw / 2 - 5, y + 4, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TTW / 2 - lw / 2, y + 6, BR.cream, 16, null);
   return tc;
