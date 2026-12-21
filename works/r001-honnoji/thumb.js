@@ -49,3 +49,31 @@ function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the
 }
 // B案（構図違い）: the traitor's face — Mitsuhide, cold blue rim
 function THUMB_B(c, t) { thumbBigFace(c, { face: mitsuFace({ grim: true }), s: 3.0, fy: 84, rim: '#4c7cf8', rimA: 0.45, title: ['本能寺の変'], hook: '敵は、家臣だった', bg: ['#02040c', '#0c1c3c'] }, t); }
+
+/* 連絡94（2026-12-22 CEO指摘「サムネイル、治ってないぞ」）: 膝上立ち姿は廃止。
+   歴史サムネイル基準どおり胸から上の大写し・下端接地（顔スプライトは本編と同一）。 */
+function THUMB(c, t) {
+  const f = nobuFace({ grim: true, fire: true }), s = 3.6, fx = 254, fy = TH - f.height * s / 2 + 2;
+  window.__thumbOpt = { face: f, rim: '#f86830', rimA: 0.5, title: ['織田信長', '本能寺の変'], hook: '光秀は、', bg: ['#0c0402', '#5c1808'] };
+  let g = c.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, '#0c0402'); g.addColorStop(1, '#5c1808'); c.fillStyle = g; c.fillRect(0, 0, TW, TH);
+  nobuFire(c, TW, TH, TH, 22, t);
+  g = c.createRadialGradient(fx, 70, 20, fx, 70, 120); g.addColorStop(0, '#f86830'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TW, TH); c.restore();
+  blit(c, f, fx, fy, f.width / 2, f.height / 2, { s });
+  g = c.createLinearGradient(0, 0, 196, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.8, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 196, TH);
+  thumbText(c, '織田信長', 12, 6, 42, '#ffffff', '#000000', 3, '#5c0c10');
+  thumbText(c, '本能寺の変', 14, 56, 30, '#f8d870', '#000000', 3, '#5c0c10');
+  [['光秀は、', 96], ['なぜ裏切った？', 126]].forEach(([s2, y]) => { const w = thumbW(s2, 23); R(c, 10, y, w + 12, 29, '#b01010'); thumbText(c, s2, 16, y + 4, 23, '#ffffff', '#000000', 2); });
+  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 12, TH - 20, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 17, TH - 19, BR.cream, 16, null);
+}
+function drawThumbTall(t = 0) {
+  window.__thumbOpt = null; drawThumb(t);
+  const [tc, c] = mk(TTW, TTH), f = nobuFace({ grim: true, fire: true }), s = 3.1, fh = f.height * s;
+  let g = c.createLinearGradient(0, 0, 0, TTH); g.addColorStop(0, '#0c0402'); g.addColorStop(1, '#5c1808'); c.fillStyle = g; c.fillRect(0, 0, TTW, TTH);
+  nobuFire(c, TTW, TTH, TTH, 14, t);
+  g = c.createRadialGradient(90, 230, 20, 90, 230, 110); g.addColorStop(0, '#f86830'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TTW, TTH); c.restore();
+  blit(c, f, TTW / 2, TTH - fh / 2 + 2, f.width / 2, f.height / 2, { s });
+  const ct = (str, y, sz, col) => thumbText(c, str, TTW / 2 - thumbW(str, sz) / 2, y, sz, col, '#000000', 3, '#5c0c10');
+  ct('織田信長', 38, 38, '#ffffff'); ct('本能寺の変', 84, 27, '#f8d870');
+  [['光秀は、', 120], ['なぜ裏切った？', 148]].forEach(([s2, y]) => { const w = thumbW(s2, 21), x = TTW / 2 - w / 2 - 6; R(c, x, y, w + 12, 27, '#b01010'); thumbText(c, s2, x + 6, y + 3, 21, '#ffffff', '#000000', 2); });
+  return tc;
+}
