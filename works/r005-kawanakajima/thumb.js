@@ -45,3 +45,31 @@ function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the
 }
 // B案（構図違い）: 信玄の顔、赤い縁
 function THUMB_B(c, t) { thumbBigFace(c, { face: shinFace({ grim: true }), s: 3.0, fy: 84, rim: '#f8704c', rimA: 0.45, title: ['川中島の戦い'], hook: '策はなぜ破れた', bg: ['#0c0404', '#4c1c14'] }, t); }
+
+/* 連絡94（2026-12-22 CEO指摘「サムネイル、治ってないぞ」）: 膝上立ち姿は廃止。
+   歴史サムネイル基準どおり胸から上の大写し・下端接地（顔スプライトは本編と同一）。 */
+function THUMB(c, t) {
+  const f = kenFace({ wrap: true, grim: true }), s = 3.6, fx = 254, fy = TH - f.height * s / 2 + 2;
+  window.__thumbOpt = { face: f, rim: '#9cc0f8', rimA: 0.5, title: ['上杉謙信', '川中島の戦い'], hook: '霧の向こうの敵', bg: ['#04060c', '#24344c'] };
+  let g = c.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, '#04060c'); g.addColorStop(1, '#24344c'); c.fillStyle = g; c.fillRect(0, 0, TW, TH);
+  kawaFog(c, TW, TH, t);
+  g = c.createRadialGradient(fx, 70, 20, fx, 70, 120); g.addColorStop(0, '#9cc0f8'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TW, TH); c.restore();
+  blit(c, f, fx, fy, f.width / 2, f.height / 2, { s });
+  g = c.createLinearGradient(0, 0, 196, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.8, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 196, TH);
+  thumbText(c, '上杉謙信', 12, 6, 42, '#ffffff', '#000000', 3, '#5c0c10');
+  thumbText(c, '川中島の戦い', 14, 56, 30, '#f8d870', '#000000', 3, '#5c0c10');
+  { const hk = '霧の向こうの敵', w = thumbW(hk, 25); R(c, 10, 100, w + 14, 33, '#b01010'); thumbText(c, hk, 17, 104, 25, '#ffffff', '#000000', 2); }
+  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 12, TH - 20, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 17, TH - 19, BR.cream, 16, null);
+}
+function drawThumbTall(t = 0) {
+  window.__thumbOpt = null; drawThumb(t);
+  const [tc, c] = mk(TTW, TTH), f = kenFace({ wrap: true, grim: true }), s = 3.1, fh = f.height * s;
+  let g = c.createLinearGradient(0, 0, 0, TTH); g.addColorStop(0, '#04060c'); g.addColorStop(1, '#24344c'); c.fillStyle = g; c.fillRect(0, 0, TTW, TTH);
+  kawaFog(c, TTW, TTH, t);
+  g = c.createRadialGradient(90, 230, 20, 90, 230, 110); g.addColorStop(0, '#9cc0f8'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TTW, TTH); c.restore();
+  blit(c, f, TTW / 2, TTH - fh / 2 + 2, f.width / 2, f.height / 2, { s });
+  const ct = (str, y, sz, col) => thumbText(c, str, TTW / 2 - thumbW(str, sz) / 2, y, sz, col, '#000000', 3, '#5c0c10');
+  ct('上杉謙信', 38, 38, '#ffffff'); ct('川中島の戦い', 84, 27, '#f8d870');
+  { const hk = '霧の向こうの敵', w = thumbW(hk, 22), x = TTW / 2 - w / 2 - 6; R(c, x, 122, w + 12, 30, '#b01010'); thumbText(c, hk, x + 6, 126, 22, '#ffffff', '#000000', 2); }
+  return tc;
+}
