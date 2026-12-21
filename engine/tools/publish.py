@@ -424,6 +424,11 @@ def replace_video(work, kind):
     meta = {'snippet': {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn},
             'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'embeddable': st.get('embeddable', True)}}
     if st.get('publishAt'): meta['status']['publishAt'] = st['publishAt']
+    else:  # the old one was already unscheduled (e.g. by Muse): fall back to publish.json's slot if it is still ahead
+        pa = pub.get('publish_at' if kind == 'main' else 'short_publish_at')
+        if pa and datetime.datetime.fromisoformat(pa) > datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=15):
+            meta['status']['publishAt'] = datetime.datetime.fromisoformat(pa).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        else: print('publishAt なし：予約されません（手で予約すること）', file=sys.stderr)
     size = os.path.getsize(path)
     _, hd = call('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', tok, meta,
                  {'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)})

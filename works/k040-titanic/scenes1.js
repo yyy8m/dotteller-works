@@ -54,7 +54,7 @@ function crowsNest(c, t, o = {}) {
   nightSea(c, t, { hz: 150 });
   R(c, 150, 60, 6, 160, '#2c2c30'); R(c, 118, 92, 70, 24, '#3c3c44'); R(c, 118, 92, 70, 4, '#5c5c64'); for (let i = 0; i < 6; i++) R(c, 122 + i * 11, 96, 2, 20, '#2c2c34');
   const sw = Math.sin(t * 1.2) * 1;
-  for (const [hx, col] of [[136, '#3c3428'], [168, '#5c4430']]) { E(c, hx, 84 + sw, 7, 8, '#e0c0a0'); R(c, hx - 7, 76 + sw, 14, 5, '#1c1c24'); R(c, hx - 8, 88 + sw, 16, 6, '#1c2434'); }
+  for (const [hx, col] of [[136, '#3c3428'], [168, '#5c4430']]) { R(c, hx - 9, 86 + sw, 18, 8, '#1c2434'); E(c, hx, 82 + sw, 7, 8, '#e0c0a0'); R(c, hx - 7, 73 + sw, 14, 6, '#1c1c24'); R(c, hx - 8, 78 + sw, 16, 2, '#1c1c24'); R(c, hx - 4, 81 + sw, 2, 2, '#1c1410'); R(c, hx + 2, 81 + sw, 2, 2, '#1c1410'); R(c, hx - 1, 86 + sw, 3, 1, '#a87c64'); R(c, hx - 9, 88 + sw, 18, 4, '#2c3444'); }
   const ring = o.ring || 0; E(c, 182, 72, 5, 6, '#c8a048'); R(c, 181, 64, 2, 4, '#8c7c4c'); if (ring > 0) for (let k = 0; k < 3; k++) { c.save(); c.globalAlpha = 0.5 * (1 - (ring + k * 0.3) % 1); c.strokeStyle = '#f8e8a0'; c.beginPath(); c.arc(182, 72, 8 + ((ring + k * 0.3) % 1) * 20, 0, TAU); c.stroke(); c.restore(); }
   if (o.phone) { R(c, 126, 100, 6, 8, '#141414'); L(c, 129, 100, 136, 90, '#141414', 1); }
   R(c, 0, 186, W, 54, '#06060a');
@@ -115,7 +115,7 @@ function boatDeck(c, t, o = {}) {
 }
 function corridor(c, t, o = {}) {
   bgF(c, '#2c2418', t); for (let i = 0; i < 5; i++) { const s = 1 - i * 0.18, w = 280 * s, h = 180 * s; c.save(); c.strokeStyle = '#5c4c34'; c.lineWidth = 2; c.strokeRect(160 - w / 2, 104 - h / 2, w, h); c.restore(); }
-  R(c, 150, 70, 20, 60, '#141008'); for (let i = 0; i < 3; i++) R(c, 30 + i * 100, 60, 4, 4, '#f8e0a0');
+  R(c, 146, 68, 28, 64, '#5c4c34'); R(c, 149, 71, 22, 61, '#4c3824'); R(c, 152, 75, 16, 22, '#3c2c1c'); R(c, 152, 102, 16, 24, '#3c2c1c'); R(c, 165, 100, 3, 3, '#c8a858'); for (const lx of [40, 280]) { glow(c, lx, 88, 16, 12, '#f8d080', 0.35); R(c, lx - 3, 84, 6, 8, '#c8a858'); R(c, lx - 2, 85, 4, 4, '#f8e8b0'); }
   if (o.gate) { for (let i = 0; i < 10; i++) R(c, 118 + i * 9, 46, 2, 110, '#5c5c64'); R(c, 116, 46, 90, 3, '#5c5c64'); R(c, 116, 100, 90, 2, '#5c5c64'); }
   if (o.water) { c.save(); c.globalAlpha = 0.7; R(c, 0, 240 - o.water * 90, W, o.water * 90, '#1c3c6c'); c.restore(); }
 }

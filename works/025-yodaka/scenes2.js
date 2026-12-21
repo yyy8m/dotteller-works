@@ -148,10 +148,10 @@ const YH = withCuts({
     if (b === 'L11') { VG(c, 0, 0, W, H, ['#0c0c14', '#2c1c24', '#5c2c24']); mountainFire(c, t, 0.9); const k = sg(t, at(S, 'L11', 0), at(S, 'L11', 1)); bird(c, 'yodaka', 140, 90, t, { glide: true, open: k < 1 ? 1 : 0, s: 2.4 }); if (k < 1) beetle(c, 230 - 70 * k, 92, t, 2); if (aft(S, t, 'L11', 3)) { dim(c, 0.25 * Math.abs(Math.sin(t * 8))); plate(c, 40, 48, '背中が、ぞっとした', '#c8d8f8'); } else plate(c, 40, 48, '一ぴきの甲虫', '#f8e8b0'); return { z: 1.05, fx: 160, fy: 96 }; }
     // L12: circling, crying
     VG(c, 0, 0, W, H, ['#0c0c14', '#2c1c24', '#7c2c24']); mountainFire(c, t, 1);
-    const cry = aft(S, t, 'L12', 4); const a = t * (cry ? 2.6 : 0.8); const x = 160 + Math.cos(a) * 80, y = 84 + Math.sin(a) * 26;
+    const cry = aft(S, t, 'L12', 8); const a = t * (cry ? 2.6 : 0.8); const x = 160 + Math.cos(a) * 80, y = 98 + Math.sin(a) * 16;
     bird(c, 'yodaka', x, y, t, { fly: true, rate: 8, flip: Math.sin(a) > 0, open: cry ? 1 : 0, s: 1.8 });
     if (cry) { for (let i = 0; i < 3; i++) { const u = fr(t * 0.8 + i / 3); c.save(); c.globalAlpha = 1 - u; for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; R(c, x + 10 + Math.cos(a) * (14 + u * 30), y + Math.sin(a) * (8 + u * 18), 2, 1, '#f8c8a8'); } c.restore(); } plate(c, 40, 48, '大声をあげて、泣き出した', '#f8c8c8'); }
-    else plate(c, 40, 48, 'また一ぴき', '#f8e8b0');
+    else plate(c, 40, 48, aft(S, t, 'L12', 2) ? 'のどを、ひっかいた' : 'また一ぴき', '#f8e8b0');
     return { z: 1.04, fx: 160, fy: 96 };
   }
 }, [['YO4', YCU({ seed: 3, tear: true, bg: ['#1c0c0c', '#5c2c24'], glow: '#f86830', after: (c, t) => { for (let i = 0; i < 6; i++) beetle(c, 40 + i * 48, 150 + Math.sin(t * 2 + i) * 3, t, 1.2); plate(c, 40, 48, 'ただ一つの僕が、殺される', '#f8c8c8'); } })],
@@ -200,7 +200,7 @@ const YK = withCuts({
     const k = eIn(sg(t, at(S, 'L17', 1), at(S, 'L17', 3))); sun(c, t, 220, 50, 1); meadow(c, t, { day: true }); bird(c, 'yodaka', 140 + 20 * k, 70 + 50 * k, t, { s: 1.6, rot: k * 0.7, shut: k > 0.5 }); plate(c, 40, 48, '野原の草の上に、落ちた', '#2c2018', '#f8f0d8');
     return { z: 1.02, fx: 160, fy: 100 };
   }
-}, [['YO9', (c, t, S) => { VG(c, 0, 0, W, H, ['#f8e8b0', '#f8d888', '#f8c860']); sun(c, t, 160, 70, 0.1); bird(c, 'yodaka', 160, 140, t, { s: 1.6, fly: true, rate: 9, spk: 'yodaka' }); c.save(); c.globalAlpha = 0.25; R(c, 0, 0, W, H, '#ffffff'); c.restore(); plate(c, 40, 48, '灼けて死んでもかまいません', '#5c2c14', '#f8f0d8'); return { z: 1.04 + 0.04 * pk(S, t, 'YO9'), fx: 160, fy: 100 }; }],
+}, [['YO9', (c, t, S) => { VG(c, 0, 0, W, H, ['#f8e8b0', '#f8d888', '#f8c860']); sun(c, t, 160, 70, 0.1); bird(c, 'yodaka', 160, 140, t, { s: 1.6, fly: true, rate: 9, spk: 'yodaka' }); c.save(); c.globalAlpha = 0.25; R(c, 0, 0, W, H, '#ffffff'); c.restore(); plate(c, 40, 48, '灼けて死んでもかまいません', '#f8e8b0'); return { z: 1.04 + 0.04 * pk(S, t, 'YO9'), fx: 160, fy: 100 }; }],
     ['HI1', (c, t, S) => { VG(c, 0, 0, W, H, ['#a8c8e8', '#e8ecd8', '#f8e8c0']); const k = pk(S, t, 'HI1'); sun(c, t, 160, 84, 0.2 + 0.5 * k); sunFace(c, 160, 84, 34 - 22 * (0.2 + 0.5 * k), t, talking('ohisama')); plate(c, 40, 48, aft(S, t, 'HI1', 2) ? '星に、たのんでごらん' : 'ずいぶんつらかろう', '#5c2c14', '#f8f0d8'); return { z: 1.03, fx: 160, fy: 90 }; }]]);
 
 /* ---- YL: night — the dew from the susuki leaf wakes him; west to Orion (Rigel). what moves = the dew drop falls; the stars twinkle; Orion's faint figure sings ---- */
@@ -224,11 +224,10 @@ const YM = {
   draw(c, t, S) {
     starSky(c, t, {});
     const b = beat(S, t, ['OI1', 'L21', 'OK1']);
-    if (b === 'OI1') { const ph = Math.floor(t * 4) % 3, col = ['#88b8ff', '#c8a8ff', '#f8e888'][ph]; CONST.ooinu.col = col; constellation(c, t, 'ooinu', 0, 0, 1.4, { figure: FIG.ooinu }); CONST.ooinu.col = '#a8d0ff'; bird(c, 'yodaka', 270, 150, t, { fly: true, flip: true, s: 1.0 }); plate(c, 40, 48, aft(S, t, 'OI1', 4) ? '億年兆年億兆年' : 'たかが鳥じゃないか', '#c8d0ff'); return { z: 1.03, fx: 160, fy: 90 }; }
+    if (b === 'OI1') { const ph = Math.floor(t * 4) % 3, col = ['#88b8ff', '#c8a8ff', '#f8e888'][ph]; CONST.ooinu.col = col; constellation(c, t, 'ooinu', 0, 0, 1.4, { figure: FIG.ooinu }); CONST.ooinu.col = '#a8d0ff'; bird(c, 'yodaka', 250, 100, t, { fly: true, flip: true, s: 1.4 }); plate(c, 40, 48, aft(S, t, 'OI1', 4) ? '億年兆年億兆年' : 'たかが鳥じゃないか', '#c8d0ff'); return { z: 1.03, fx: 160, fy: 90 }; }
     if (b === 'L21') { const f = sg(t, at(S, 'L21', 0), at(S, 'L21', 1) + 0.6); constellation(c, t, 'ooinu', -60, 0, 1.0, { a: 0.5 }); bird(c, 'yodaka', 180, 80 + 70 * Math.sin(f * Math.PI), t, { fly: f >= 1, s: 1.4, rot: f < 1 ? f * 2 : 0 }); plate(c, 40, 48, '北の大熊星へ', '#c8e8ff'); return { z: 1.02, fx: 160, fy: 90 }; }
     const rot = (t - at(S, 'OK1', 0)) * 0.03; c.save(); c.translate(160, 90); c.rotate(rot); c.translate(-160, -90); constellation(c, t, 'ookuma', 0, 0, 1.2, { figure: FIG.ookuma }); c.restore();
-    bird(c, 'yodaka', 280, 150, t, { fly: true, flip: true, s: 1.0 });
-    if (aft(S, t, 'OK1', 4)) { R(c, 228, 92, 30, 40, '#c8e0f0'); R(c, 230, 94, 26, 36, '#3c6c9c'); for (let i = 0; i < 3; i++) R(c, 234 + i * 7, 100 + i * 6, 6, 5, '#e8f8ff'); }
+    bird(c, 'yodaka', 256, 100, t, { fly: true, flip: true, s: 1.4 });
     plate(c, 40, 48, aft(S, t, 'OK1', 2) ? '頭をひやして来なさい' : '余計なことを考えるな', '#c8d0ff');
     return { z: 1.02, fx: 160, fy: 90 };
   }
@@ -257,11 +256,11 @@ const YO = {
   draw(c, t, S) {
     const b = beat(S, t, ['L25', 'L26']);
     if (b === 'L25') {
-      starSky(c, t, {}); const up = eOut(sg(t, at(S, 'L25', 0), at(S, 'L25', 1) + 0.6)), y = 170 - 90 * up;
+      starSky(c, t, {}); const up = eOut(sg(t, at(S, 'L25', 0), at(S, 'L25', 1) + 0.6)), y = 175 - 70 * up;
       for (let i = 0; i < 14; i++) { const u = fr(t * 2 + i / 14); c.save(); c.globalAlpha = 1 - u; R(c, 160 + (hash(i) - 0.5) * 10, y + 20 + u * 60, 2, 2, i % 2 ? '#f8c040' : '#f86830'); c.restore(); }
-      const bristle = aft(S, t, 'L25', 2); bird(c, 'yodaka', 160, y, t, { s: 2.2 * (bristle ? 1.15 : 1), rot: -0.8 + (bristle ? Math.sin(t * 30) * 0.08 : 0), open: aft(S, t, 'L25', 4) ? 1 : 0, fly: !bristle });
-      if (aft(S, t, 'L25', 4)) { for (let i = 0; i < 3; i++) { const u = fr(t * 1.2 + i / 3); c.save(); c.globalAlpha = 1 - u; for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; R(c, 160 + Math.cos(a) * (24 + u * 70), y + Math.sin(a) * (14 + u * 40), 2, 1, '#f8e8c8'); } c.restore(); } TX(c, 'キシキシキシキシキシッ', 70, 132, '#f8f0d8', 16, null); }
-      plate(c, 40, 48, aft(S, t, 'L25', 6) ? 'その声は、まるで鷹' : aft(S, t, 'L25', 2) ? '毛をさかだてて' : 'のろしのように', '#f8e8b0');
+      const bristle = aft(S, t, 'L25', 5); bird(c, 'yodaka', 190, y, t, { s: 2.2 * (bristle ? 1.15 : 1), rot: -0.8 + (bristle ? Math.sin(t * 30) * 0.08 : 0), open: aft(S, t, 'L25', 8) ? 1 : 0, fly: !bristle });
+      if (aft(S, t, 'L25', 8)) { for (let i = 0; i < 3; i++) { const u = fr(t * 1.2 + i / 3); c.save(); c.globalAlpha = 1 - u; for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; R(c, 160 + Math.cos(a) * (24 + u * 70), y + Math.sin(a) * (14 + u * 40), 2, 1, '#f8e8c8'); } c.restore(); } TX(c, 'キシキシキシキシキシッ', 70, 132, '#f8f0d8', 16, null); }
+      plate(c, 40, 48, aft(S, t, 'L25', 11) ? 'その声は、まるで鷹' : aft(S, t, 'L25', 5) ? '毛をさかだてて' : 'のろしのように', '#f8e8b0');
       return { z: 1.04 + 0.04 * pk(S, t, 'L25'), fx: 160, fy: y };
     }
     // L26: the birds below wake and tremble
@@ -323,7 +322,7 @@ const YS = {
     const b = beat(S, t, ['L35', 'L36']);
     if (b === 'L35') {
       if (!aft(S, t, 'L35', 6)) { R(c, 0, 0, W, H, '#2c2014'); glow(c, 160, 100, 140, 90, '#f8d888', 0.15); R(c, 92, 56, 136, 92, '#efe4c8'); R(c, 92, 56, 136, 3, '#8c6c44'); for (let i = 0; i < 10; i++) for (let k = 0; k < 7; k++) R(c, 210 - i * 12, 66 + k * 11, 6, 2, '#5c4c3c'); for (let k = 0; k < 7; k++) R(c, 222, 66 + k * 11, 2, 6, '#c83c2c');
-        plate(c, 40, 34, aft(S, t, 'L35', 3) ? '亡くなった翌年、全集で' : '一九二一年ごろの童話', '#f8e8b0'); return { z: 1.04 + 0.03 * pk(S, t, 'L35'), fx: 160, fy: 100 }; }
+        plate(c, 40, 54, aft(S, t, 'L35', 3) ? '亡くなった翌年、全集で' : '一九二一年ごろの童話', '#f8e8b0'); return { z: 1.04 + 0.03 * pk(S, t, 'L35'), fx: 160, fy: 100 }; }
       starSky(c, t, {}); constellation(c, t, 'orion', -70, 0, 0.9, {}); constellation(c, t, 'ooinu', 80, 0, 0.9, {}); tag(c, 90, 128, 'リゲル', '#c8d8ff'); tag(c, 240, 128, 'シリウス', '#a8d0ff'); plate(c, 40, 48, '西の星、南の星', '#c8e8ff'); return { z: 1.02, fx: 160, fy: 90 };
     }
     starSky(c, t, { milky: true }); constellation(c, t, 'cassio', -10, -6, 1.1, {}); blueStar(c, 236, 92, t, 1.1);
