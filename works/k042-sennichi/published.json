@@ -1,7 +1,13 @@
 {
- "youtube_main": "https://youtu.be/QiB6TwmPllI",
- "youtube_short": "https://youtu.be/dCvvinjXhQc",
+ "youtube_main": "https://youtu.be/xrxWeY0Xn0k",
+ "youtube_short": "https://youtu.be/pD-EkbFjM6s",
  "playlist_id": "PLB1Jw-JyKW5k",
  "blog_post_id": "252567552145647357",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-042-sennichi.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-042-sennichi.html",
+ "retired_mains": [
+  "https://youtu.be/QiB6TwmPllI"
+ ],
+ "retired_shorts": [
+  "https://youtu.be/dCvvinjXhQc"
+ ]
 }

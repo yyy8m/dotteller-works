@@ -1,7 +1,13 @@
 {
- "youtube_main": "https://youtu.be/9E8jV3qcWf8",
- "youtube_short": "https://youtu.be/XBBWtSnTjqo",
+ "youtube_main": "https://youtu.be/J8RQivddfP0",
+ "youtube_short": "https://youtu.be/m69kbqA07Ew",
  "playlist_id": "PLNhkGqYuSsA0",
  "blog_post_id": "708862924236024819",
- "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-024-shigo-no-koi.html"
+ "blog_url": "https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-024-shigo-no-koi.html",
+ "retired_mains": [
+  "https://youtu.be/9E8jV3qcWf8"
+ ],
+ "retired_shorts": [
+  "https://youtu.be/XBBWtSnTjqo"
+ ]
 }
