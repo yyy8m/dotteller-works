@@ -428,7 +428,9 @@ def replace_video(work, kind):
     path = os.path.join(work, [v for v in pub['youtube'] if v['kind'] == kind][0]['video'])
     meta = {'snippet': {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn},
             'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'embeddable': st.get('embeddable', True)}}
-    if st.get('publishAt'): meta['status']['publishAt'] = st['publishAt']
+    if os.environ.get('REPLACE_AT'):  # Muse 連絡102: the old slot has passed; publish the fix at this time (ISO, with offset)
+        meta['status']['publishAt'] = datetime.datetime.fromisoformat(os.environ['REPLACE_AT']).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    elif st.get('publishAt'): meta['status']['publishAt'] = st['publishAt']
     else:  # the old one was already unscheduled (e.g. by Muse): fall back to publish.json's slot if it is still ahead
         pa = pub.get('publish_at' if kind == 'main' else 'short_publish_at')
         if pa and datetime.datetime.fromisoformat(pa) > datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=15):
