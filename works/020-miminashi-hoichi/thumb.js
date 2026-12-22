@@ -1,1 +1,1 @@
-function THUMB(c, t) { thumbBigFace(c, { face: hoichiFace({ sutra: true, cloth: '#e8c8a4', collar: null }), s: 3.6, rim: '#78a8f8', rimA: 0.5, title: ['耳なし芳一'], hook: '呼ばれても、答えるな', bg: ['#02040c', '#14244c'] }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: hoichiFace({ sutra: true, cloth: '#e8c8a4', collar: null }), s: 3.6, rim: '#78a8f8', rimA: 0.5, tmax: 176, title: ['答える', 'な'], bg: ['#02040c', '#14244c'] }, t); }

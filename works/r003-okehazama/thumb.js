@@ -24,15 +24,14 @@ function nobuKnee() { return SPR('nobuKneeO', 64, 96, c => {
 function okeRain(c, w, h, t) { c.save(); c.globalAlpha = 0.35; for (let i = 0; i < 60; i++) { const x = hash(i * 3) * w, y = (hash(i * 5) * h + t * 90) % h; L(c, x, y, x - 3, y + 10, '#a8c0e0', 1); } c.restore(); }
 function THUMB(c, t) {
   const f = nobuKnee(), s = 1.86, fh = f.height * s, fx = 254, fy = TH - fh / 2;
-  window.__thumbOpt = { face: nobuFace({ grim: true }), rim: '#7ca8f8', rimA: 0.5, title: ['織田信長', '桶狭間の戦い'], hook: '奇襲の真相', bg: ['#04060c', '#1c2c4c'] };
+  window.__thumbOpt = { face: nobuFace({ grim: true }), rim: '#7ca8f8', rimA: 0.5, tmax: 176, title: ['たった', '2千'], bg: ['#04060c', '#1c2c4c'] };
   let g = c.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, '#04060c'); g.addColorStop(1, '#1c2c4c'); c.fillStyle = g; c.fillRect(0, 0, TW, TH);
   okeRain(c, TW, TH, t);
   g = c.createRadialGradient(fx, 70, 20, fx, 70, 120); g.addColorStop(0, '#7ca8f8'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TW, TH); c.restore();
   blit(c, f, fx, fy, f.width / 2, f.height / 2, { s });
   g = c.createLinearGradient(0, 0, 196, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.8, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 196, TH);
-  thumbText(c, '織田信長', 14, 6, 44, '#ffffff', '#000000', 3, '#0c1c3c');
-  thumbText(c, '桶狭間の戦い', 16, 58, 30, '#f8d870', '#000000', 3, '#0c1c3c');
-  const hk = '奇襲の真相', w = thumbW(hk, 28); R(c, 12, 102, w + 14, 36, '#b01010'); thumbText(c, hk, 19, 106, 28, '#ffffff', '#000000', 2);
+  thumbText(c, 'たった', 14, 12, 48, '#ffffff', '#000000', 3, '#0c1c3c');
+  thumbText(c, '2千', 14, 68, 48, '#ffffff', '#000000', 3, '#0c1c3c');
   const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 14, TH - 18, lw + 10, 18, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 17, BR.cream, 16, null);
 }
 function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the knee-up figure standing on the bottom edge

@@ -1,1 +1,1 @@
-function THUMB(c, t) { thumbBigFace(c, { face: planeIcon(), s: 3.6, rim: '#2c6cc8', rimA: 0.4, title: ['よど号事件'], hook: '行き先は、北朝鮮', bg: ['#0c1424', '#2c3c5c'] }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: planeIcon(), s: 3.6, rim: '#2c6cc8', rimA: 0.4, tmax: 176, title: ['ソウル', 'だった'], bg: ['#0c1424', '#2c3c5c'] }, t); }
