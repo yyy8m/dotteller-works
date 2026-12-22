@@ -22,29 +22,10 @@ function nobuKnee() { return SPR('nobuKneeO', 64, 96, c => {
   c.save(); c.beginPath(); c.rect(0, 0, 64, 37); c.clip(); c.imageSmoothingEnabled = false; c.drawImage(fc, 32 - dw / 2 + 0.5, 0, dw, dh); c.restore();
 }); }
 function okeRain(c, w, h, t) { c.save(); c.globalAlpha = 0.35; for (let i = 0; i < 60; i++) { const x = hash(i * 3) * w, y = (hash(i * 5) * h + t * 90) % h; L(c, x, y, x - 3, y + 10, '#a8c0e0', 1); } c.restore(); }
-function THUMB(c, t) {
-  const f = nobuKnee(), s = 1.86, fh = f.height * s, fx = 254, fy = TH - fh / 2;
-  window.__thumbOpt = { face: nobuFace({ grim: true }), rim: '#7ca8f8', rimA: 0.5, tmax: 176, title: ['たった', '2千'], bg: ['#04060c', '#1c2c4c'] };
-  let g = c.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, '#04060c'); g.addColorStop(1, '#1c2c4c'); c.fillStyle = g; c.fillRect(0, 0, TW, TH);
-  okeRain(c, TW, TH, t);
-  g = c.createRadialGradient(fx, 70, 20, fx, 70, 120); g.addColorStop(0, '#7ca8f8'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TW, TH); c.restore();
-  blit(c, f, fx, fy, f.width / 2, f.height / 2, { s });
-  g = c.createLinearGradient(0, 0, 196, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.8, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 196, TH);
-  thumbText(c, 'たった', 14, 12, 48, '#ffffff', '#000000', 3, '#0c1c3c');
-  thumbText(c, '2千', 14, 68, 48, '#ffffff', '#000000', 3, '#0c1c3c');
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 14, TH - 18, lw + 10, 18, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 17, BR.cream, 16, null);
-}
-function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the knee-up figure standing on the bottom edge
-  window.__thumbOpt = null; drawThumb(t);
-  const [tc, c] = mk(TTW, TTH), f = nobuKnee(), s = 1.48, fh = f.height * s;
-  let g = c.createLinearGradient(0, 0, 0, TTH); g.addColorStop(0, '#04060c'); g.addColorStop(1, '#1c2c4c'); c.fillStyle = g; c.fillRect(0, 0, TTW, TTH);
-  okeRain(c, TTW, TTH, t);
-  g = c.createRadialGradient(90, 230, 20, 90, 230, 110); g.addColorStop(0, '#7ca8f8'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = 0.45; c.fillStyle = g; c.fillRect(0, 0, TTW, TTH); c.restore();
-  blit(c, f, 96, TTH - fh / 2, f.width / 2, f.height / 2, { s });
-  const ct = (str, y, sz, col) => thumbText(c, str, TTW / 2 - thumbW(str, sz) / 2, y, sz, col, '#000000', 3, '#0c1c3c');
-  ct('織田信長', 36, 40, '#ffffff'); ct('桶狭間の戦い', 84, 26, '#f8d870');
-  const hk = '奇襲の真相', w = thumbW(hk, 24), x = TTW / 2 - w / 2 - 6; R(c, x, 124, w + 12, 32, '#b01010'); thumbText(c, hk, x + 6, 128, 24, '#ffffff', '#000000', 2);
-  return tc;
+function padFace(f, dy = 6) { const [cv, x] = mk(48, 48); x.drawImage(f, 0, dy); return cv; } // room above the head for the tall label
+function THUMB(c, t) { // 連絡98: chest-up big face like the other history thumbnails (same face as the video)
+  const o = { face: nobuFace({ grim: true }), rim: '#7ca8f8', rimA: 0.5, tmax: 176, title: ['たった', '2千'], bg: ['#04060c', '#1c2c4c'] };
+  thumbBigFace(c, o, t); window.__thumbOpt = Object.assign({}, o, { face: padFace(o.face) }); // the tall one: topknot clear of the label
 }
 // B案（構図違い）: Yoshimoto, warm purple rim
 function THUMB_B(c, t) { thumbBigFace(c, { face: yoshiFace({ grim: true }), s: 3.0, fy: 84, rim: '#f88c4c', rimA: 0.45, title: ['桶狭間の戦い'], hook: '2万5千が負けた日', bg: ['#0c040c', '#3c1c3c'] }, t); }
