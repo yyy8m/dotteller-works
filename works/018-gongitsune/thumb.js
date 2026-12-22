@@ -1,1 +1,2 @@
-function THUMB(c, t) { thumbBigFace(c, { face: gonFace({ sad: true }), s: 3.6, rim: '#d8782c', rimA: 0.4, tmax: 176, title: ['栗は', '誰から'], bg: ['#1c0c08', '#5c2c14'] }, t); }
+function THUMB(c, t) { // 連絡100: the earthen floor, a big pile of chestnuts left by the door; Gon's face cut-in
+  thumbScene(c, { scene: (c, t) => { doma(c, 2, { chest: 18 }); for (let i = 0; i < 9; i++) { const x = 104 + (i % 5) * 16 + (i >= 5 ? 8 : 0), y = 194 - (i >= 5 ? 11 : 0); E(c, x, y, 8, 7, '#6c3418'); E(c, x - 2, y - 3, 4, 2, '#a86438'); PF(c, [x - 3, y - 6, x, y - 10, x + 3, y - 6], '#5c2c14'); E(c, x, y + 4, 6, 2, '#c8a878'); } }, title: ['栗は', '誰から'], tside: 'left', face: gonFace({ sad: true }), s: 2.7, fx: 262, rim: '#f8a040', rimA: 0.5, mid: '#5c1c0c' }, t); }

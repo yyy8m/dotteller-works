@@ -23,9 +23,8 @@ function nobuKnee() { return SPR('nobuKneeO', 64, 96, c => {
 }); }
 function okeRain(c, w, h, t) { c.save(); c.globalAlpha = 0.35; for (let i = 0; i < 60; i++) { const x = hash(i * 3) * w, y = (hash(i * 5) * h + t * 90) % h; L(c, x, y, x - 3, y + 10, '#a8c0e0', 1); } c.restore(); }
 function padFace(f, dy = 6) { const [cv, x] = mk(48, 48); x.drawImage(f, 0, dy); return cv; } // room above the head for the tall label
-function THUMB(c, t) { // 連絡98: chest-up big face like the other history thumbnails (same face as the video)
-  const o = { face: nobuFace({ grim: true }), rim: '#7ca8f8', rimA: 0.5, tmax: 176, title: ['たった', '2千'], bg: ['#04060c', '#1c2c4c'] };
-  thumbBigFace(c, o, t); window.__thumbOpt = Object.assign({}, o, { face: padFace(o.face) }); // the tall one: topknot clear of the label
+function THUMB(c, t) { // 連絡100: the two armies as bars — 2 thousand against 25 thousand; Nobunaga's face cut-in (chest-up, 連絡98)
+  thumbScene(c, { scene: (c, t) => { c.save(); c.translate(-34, 36); forceBars(c, 2, 2500, 25000, { lbl: ['2千ほど', '2万5千'] }); c.restore(); rainF(c, 2, 60); }, title: ['たった2千'], tside: 'left', ty: 6, tmax: 200, gw: 0, face: nobuFace({ grim: true }), s: 2.6, fx: 262, rim: '#7ca8f8', rimA: 0.5, mid: '#0c1c3c' }, t);
+  window.__thumbOpt = { face: padFace(nobuFace({ grim: true })), rim: '#7ca8f8', rimA: 0.5, tmax: 176, title: ['たった', '2千'], bg: ['#04060c', '#1c2c4c'] }; // the Short keeps the chest-up tall cover
 }
-// B案（構図違い）: Yoshimoto, warm purple rim
 function THUMB_B(c, t) { thumbBigFace(c, { face: yoshiFace({ grim: true }), s: 3.0, fy: 84, rim: '#f88c4c', rimA: 0.45, title: ['桶狭間の戦い'], hook: '2万5千が負けた日', bg: ['#0c040c', '#3c1c3c'] }, t); }
