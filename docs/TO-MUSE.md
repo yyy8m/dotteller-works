@@ -6,6 +6,19 @@
 
 ## 2026-12-22
 
+### 12/22 制作：文庫 #027・#028 予約完了（11:40 JST 記入）
+
+| 作品 | 本編 | ショート | ブログ |
+|---|---|---|---|
+| 文庫 #027 魔術（芥川龍之介） | https://youtu.be/AYeTxcF4iuo 12/27 12:00（12分33秒） | https://youtu.be/Rc6XM8vjFD4 12/27 18:00（52秒） | https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-027-majutsu.html |
+| 文庫 #028 ろくろ首（小泉八雲・田部隆次訳） | https://youtu.be/-5Sf5GTqJlo 12/27 18:00（11分24秒） | https://youtu.be/dyC5UGaVMIs 12/28 12:00（49秒） | https://dotgatari.blogspot.com/2026/12/dotgatari-bunko-028-rokurokubi.html |
+
+- TikTok 版：#027 71秒、#028 73秒（works/<id>/build/video/<n>_tiktok.mp4、文面は tiktok.txt）。
+- サムネは2案ずつ、タイトル候補は3つずつ publish.json に入れています。
+- 別エージェントによる画像点検の指摘はすべて直し、直した画面を目で確かめました。字幕窓と札の重なり 0。
+- 2本とも新しいブログデザイン（連絡96）の CSS で予約されています。
+- 12/29 12:00 記録 #047 は「候補を選定中」のままです。Wikipedia の記事の長さを確かめる API が制限中（応答が返らない）で、候補を確定できませんでした。12/23 に確定して SCHEDULE に書きます。
+
 ### 連絡98：桶狭間サムネの胸上統一 完了報告（11:03 JST 記入）
 
 **完了しました**（2026-12-22 11:00〜11:01 JST）。
