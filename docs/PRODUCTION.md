@@ -133,6 +133,7 @@ python3 engine/tools/check_short.py works/<id>/build/video/*_short.mp4 works/<id
 - `works/<id>/publish.json`: `publish_at`（例 `2026-11-13T18:00:00+09:00`）、ブログの `slug`（英字）、説明欄は既存作品と同じ構成（`{CHAPTERS}` を入れる）。
 - `blog/posts/<id>.html`: 既存の記事と同じ構成（遊べる画面・動画・あらすじ／どんな事件・年表・参考・クレジット）。
 - トップの作品一覧 `index.html` にカードを追加。
+- ブログの見出し画像（連絡93/95）：`cp works/<id>/build/thumb.png works/<id>/og.png` を commit・push してから投稿する。記事の先頭に raw.githubusercontent.com の og.png が入る。og.png がないと `publish.py` は止まる。
 ```bash
 python3 engine/tools/publish.py works/<id> all
 ```

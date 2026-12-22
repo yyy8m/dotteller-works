@@ -183,7 +183,8 @@ def blog(work, tok):
     state = load_state(work)
     content = theme_inline(fill(re.sub(r'<!--\s*(labels|title):.*?-->\n?', '', open(os.path.join(ROOT, pub['content_file']), encoding='utf-8').read()), links(state)))
     og = os.path.join(work, 'og.png')  # Muse 連絡90: the post needs an image so Blogger has a thumbnail (works/<id>/og.png is committed and served by GitHub Pages)
-    if os.path.exists(og) and '<img' not in content:
+    if not os.path.exists(og): sys.exit('og.png がありません（ブログの見出し画像・連絡93/95）: cp ' + os.path.relpath(os.path.join(work, 'build', 'thumb.png'), ROOT) + ' ' + os.path.relpath(og, ROOT) + ' を commit・push してから投稿してください')
+    if '<img' not in content:
         src = 'https://raw.githubusercontent.com/yyy8m/dotteller-works/main/works/' + os.path.basename(work) + '/og.png'  # Pages may be off; raw is always served for this public repo
         content = f'<p style="text-align:center;margin:0 0 12px"><img src="{src}" alt="{html.escape(pub["title"])}" width="1280" height="720" style="max-width:100%;height:auto;border:4px solid #0c2418;box-sizing:border-box"></p>\n' + content
     body = {'kind': 'blogger#post', 'title': pub['title'], 'content': content, 'labels': pub['labels']}
