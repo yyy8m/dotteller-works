@@ -1,1 +1,2 @@
-function THUMB(c, t) { thumbBigFace(c, { face: rasFace({ glare: 1 }), s: 3.6, rim: '#3c6cc8', rimA: 0.4, tmax: 176, title: ['祈りで', '治す'], bg: ['#06040a', '#1c1430'] }, t); }
+function THUMB(c, t) { // 連絡100: the sick heir in bed, the healer's face at his side
+  thumbScene(c, { dy: 0, scene: (c, t) => { R(c, 0, 0, W, H, '#3c3444'); R(c, 0, 132, W, H - 132, '#2c2430'); c.save(); c.translate(-70, 0); sickroom(c, 2); heir(c); c.restore(); }, title: ['祈りで', '治す'], tside: 'left', tsz: 44, tmax: 140, gw: 150, face: rasFace({ glare: 1 }), s: 2.8, fx: 256, rim: '#f8d888', rimA: 0.5, mid: '#3c1c0c' }, t); }
