@@ -85,3 +85,27 @@ function drawThumbTall(t = 0) {
   R(c, TTW / 2 - lw / 2 - 5, y + 4, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TTW / 2 - lw / 2, y + 6, BR.cream, 16, null);
   return tc;
 }
+
+/* ---- 連絡100: scene thumbnail — the event itself fills the frame (drawn with the work's own scene helpers), one big phrase,
+   an optional chest-up face cut-in standing on the bottom edge. o = { scene(c, t) in 320x240 scene coords, dy: scene rows hidden
+   above (default 30), title: ['line1','line2'], tx, ty, tsz (max size, default 56), tmax, tcol, tside: 'left'|'right',
+   face, s, fx (face centre x), rim } */
+function thumbScene(c, o, t = 0) {
+  window.__thumbOpt = null;
+  c.save(); c.translate(0, -(o.dy == null ? 30 : o.dy)); o.scene(c, t); c.restore();
+  const right = o.tside === 'right', gw = o.gw || 190;
+  let g = right ? c.createLinearGradient(TW, 0, TW - gw, 0) : c.createLinearGradient(0, 0, gw, 0);
+  g.addColorStop(0, 'rgba(0,0,0,0.62)'); g.addColorStop(0.7, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(right ? TW - gw : 0, 0, gw, TH);
+  if (o.face) {
+    const f = o.face, s = o.s || 2.4, fw = f.width * s, fh = f.height * s, fx = o.fx || (right ? 60 : TW - 64), fy = TH - fh / 2 + 2;
+    g = c.createRadialGradient(fx, fy - fh * 0.1, fw * 0.12, fx, fy - fh * 0.1, fw * 0.6); g.addColorStop(0, o.rim || '#c8e0f8'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.save(); c.globalAlpha = o.rimA || 0.45; c.fillStyle = g; c.fillRect(fx - fw, fy - fh, fw * 2, fh * 2); c.restore();
+    blit(c, f, fx, fy, f.width / 2, f.height / 2, { s });
+  }
+  const tl = o.title || [WORK.title], tmax = o.tmax || 176; let y = o.ty == null ? 10 : o.ty;
+  tl.forEach(line => { const sz = thumbFit(line, tmax, o.tsz || 56), w = thumbW(line, sz), x = o.tx != null ? o.tx : right ? TW - 14 - w : 14;
+    thumbText(c, line, x, y, sz, o.tcol || '#ffffff', '#000000', 3, o.mid || '#5c0c10'); y += sz + 6; });
+  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
+  R(c, 14, TH - 28, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 26, BR.cream, 16, null);
+}
