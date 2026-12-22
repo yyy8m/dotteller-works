@@ -51,7 +51,7 @@ function controlRoom(c, t, o = {}) {
   E(c, 160, 70, 40, 40, '#2c3430'); for (let i = -6; i <= 6; i++) for (let k = -6; k <= 6; k++) { if (i * i + k * k > 38) continue; const on = hash(i * 31 + k * 7 + Math.floor(t * (o.alarm ? 4 : 0.5))) > 0.5; R(c, 160 + i * 6 - 2, 70 + k * 6 - 2, 4, 4, on ? (o.alarm ? '#f86c4c' : '#f8e8a0') : '#4c5c50'); }
   R(c, 0, 150, W, 90, '#3c4840'); PF(c, [0, 150, W, 150, W, 132, 0, 132], '#5c6c60'); for (let i = 0; i < 18; i++) R(c, 10 + i * 17, 136, 8, 5, ['#e8e0c0', '#5c7c5c', '#c8c0a0'][i % 3]);
   // AZ-5: a red button under a cover at the right of the desk
-  R(c, 248, 134, 22, 12, '#2c2c2c'); E(c, 259, 140, 7, 4, o.pressed ? '#a81c14' : RED); TX(c, 'AZ-5', 248, 120, '#f8e8b0', 12, null);
+  R(c, 248, 134, 22, 12, '#2c2c2c'); E(c, 259, 140, 7, 4, o.pressed ? '#a81c14' : RED); TX(c, 'AZ-5', 270, 132, '#f8e8b0', 16, null); // 連絡102: right of the button, clear of the operator, 16px
   if (o.alarm) { c.save(); c.globalAlpha = 0.18 + 0.14 * Math.sin(t * 12); R(c, 0, 0, W, H, '#c81818'); c.restore(); }
 }
 

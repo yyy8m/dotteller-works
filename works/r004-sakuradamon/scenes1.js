@@ -151,12 +151,13 @@ function swordBag(c, cx, cy, o = {}) { const s = o.s || 1; c.save(); c.translate
 // a gravestone with a date (vertical)
 function grave(c, x, y, cols, o = {}) { R(c, x - 26, y + 100, 52, 10, '#6c6c68'); R(c, x - 20, y + 4, 40, 98, '#4c4c4c'); R(c, x - 18, y, 36, 98, '#8c8c88'); PF(c, [x - 20, y + 2, x, y - 10, x + 20, y + 2], '#7c7c78'); cols.forEach((col, i) => { const cx = x + (cols.length - 1) * 7 - i * 14 - 6; [...col].forEach((ch, k) => TX(c, ch, cx, y + 6 + k * 13, o.ink || '#2c2c2c', 12, null)); }); }
 // a wooden board count (a tally): label, n, col
-function counter(c, x, y, lbl, n, col = '#f8e070') { R(c, x, y, 112, 40, '#141008'); R(c, x + 2, y + 2, 108, 36, '#2c2418'); TX(c, lbl, x + 8, y + 4, '#f4ecd8', 12, null); const s = textSpr(n, 16, col); c.save(); c.translate(x + 104 - s.width * 1.5, y + 14); c.scale(1.5, 1.5); c.drawImage(s, 0, 0); c.restore(); }
+function counter(c, x, y, lbl, n, col = '#f8e070') { const w = Math.max(112, lbl.length * 16 + 18); R(c, x, y, w, 48, '#141008'); R(c, x + 2, y + 2, w - 4, 44, '#2c2418'); TX(c, lbl, x + 8, y + 3, '#f4ecd8', 16, null); const s = textSpr(n, 16, col); c.save(); c.translate(x + w - 8 - s.width * 1.5, y + 21); c.scale(1.5, 1.5); c.drawImage(s, 0, 0); c.restore(); } // 連絡102: label 16px, box fits the words
 
 /* ---- cast ---- */
 const NAO = { id: 'no', robe: '#3c2c2c', robe2: '#2c1c1c', trim: '#e8e0c8', sash: '#1c1c24', skin: '#f0c8a0', hair: '#1c1c24', hat: 'mage' };
 const NARI = { id: 'nr', robe: '#2c3c4c', robe2: '#1c2c3c', trim: '#d8d0c0', sash: '#1c1c24', skin: '#e8c4a0', hair: '#d8d8d0', hat: 'mage' };
 const RONIN = { id: 'rn', robe: '#2c2c34', robe2: '#1c1c24', trim: '#8c8c98', sash: '#5c4c3c', skin: '#e8c098', hair: '#1c1c24', hat: 'mage' };
+const MITO_R = { id: 'mr', robe: '#2c4c7c', robe2: '#1c3458', trim: '#a8b8d0', sash: '#5c4c3c', skin: '#e8c098', hair: '#1c1c24', hat: 'mage' };
 const RONIN_S = { id: 'rs', robe: '#3c3428', robe2: '#2c2418', trim: '#a8987c', sash: '#1c1c24', skin: '#d8b088', hair: '#1c1c24', hat: 'mage' };
 const GUARD = { id: 'gd', robe: '#7c7458', robe2: '#6c6448', trim: '#4c4434', sash: '#3c3424', skin: '#e8c098', hair: '#1c1c24', hat: 'jingasa', hatCol: '#2c2c30' };
 const BEARER = { id: 'br', robe: '#4c5c6c', robe2: '#3c4c5c', trim: '#e8e0d0', sash: '#1c1c24', skin: '#d8b088', hair: '#1c1c24', hat: 'mage' };

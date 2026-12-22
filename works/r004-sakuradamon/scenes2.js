@@ -43,7 +43,7 @@ const OA = {
     const b = beat(S, t, ['L1', 'L2', 'L3']);
     if (b === 'L1') {
       if (!after(S, t, 'L1', 2)) { mapJP(c, t, { marks: [[150, 108, '彦根', HIK], [226, 96, '江戸', '#5c1c14']] }); yearFlash(c, t, at(S, 'L1', 0), '1858年', 210, 44, '安政5年4月'); return { z: 1.1, fx: 180, fy: 100 }; }
-      NaC(c, t); plate(c, 40, 44, '彦根藩主　井伊直弼', '#f8c8a8'); if (after(S, t, 'L1', 4)) stamp(c, t, at(S, 'L1', 4) - 0.1, 236, 70, '大老', 64, HIK);
+      NaC(c, t); plate(c, 10, 60, '彦根藩主', '#f8c8a8'); plate(c, 10, 84, '井伊直弼', '#f8c8a8'); // 連絡102: left of the face, clear of the topknot if (after(S, t, 'L1', 4)) stamp(c, t, at(S, 'L1', 4) - 0.1, 236, 70, '大老', 64, HIK);
       return { z: 1.03 + 0.03 * sg(t, at(S, 'L1', 2), lastSe(S)), fx: 160, fy: 96 };
     }
     if (b === 'L2') {
@@ -320,9 +320,13 @@ const OM = {
     const b = beat(S, t, ['L27', 'L28', 'L29', 'L29x']);
     if (b === 'L27') {
       if (!after(S, t, 'L27', 4)) { bgF(c, '#1c140c'); faceRow(c, t, [[ariFace({ blink: blinkOf(t, 4), eyes: 'shut' }), '有村次左衛門', '#5c4c2c', at(S, 'L27', 2) - 0.2]], { y: 100 }); plate(c, 40, 44, '襲った側も', '#c8d8f8'); if (after(S, t, 'L27', 3)) plate(c, 40, 132, '深い傷を負い、自決', '#f8c8a8'); return { z: 1.04, fx: 160, fy: 96 }; }
-      bgF(c, '#1c140c'); for (let i = 0; i < 16; i++) { const x = 52 + (i % 8) * 30, y = 82 + Math.floor(i / 8) * 34, gone = i < 5 && after(S, t, 'L27', 6); R(c, x, y, 18, 26, gone ? '#3c3428' : MITO); R(c, x + 5, y - 8, 8, 8, gone ? '#3c3428' : '#e8c098'); }
-      counter(c, 40, 32, '斬り合いに加わった', '16人');
-      if (after(S, t, 'L27', 6)) plate(c, 196, 44, 'うち5人', '#f8c8a8');
+      bgF(c, '#1c140c'); R(c, 0, 118, W, 40, '#3c3428'); R(c, 0, 118, W, 2, '#5c5040'); // snow-trodden ground the men stand on
+      const goneT = after(S, t, 'L27', 6);
+      for (const [row, n, x0, y0, sc] of [[0, 8, 52, 128, 0.72], [1, 8, 37, 152, 0.82]]) for (let k = 0; k < n; k++) { // 連絡102: whole figures (head, feet, ground), back row then front
+        const i = row * 8 + k, x = x0 + k * 30, gone = i < 5 && goneT;
+        if (gone) robeSil(c, MITO_R, x, y0, { s: sc, rim: '#6c6048', dark: '#2c2418' }); else robe(c, MITO_R, x, y0, { s: sc, pose: 'stand' }); }
+      counter(c, 40, 34, '斬り合いに加わった', '16人');
+      if (after(S, t, 'L27', 6)) plate(c, 216, 48, 'うち5人', '#f8c8a8');
       return { z: 1.02, fx: 160, fy: 100 };
     }
     if (b === 'L28') {
