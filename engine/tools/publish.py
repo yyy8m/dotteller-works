@@ -184,7 +184,7 @@ def blog(work, tok):
     content = theme_inline(fill(re.sub(r'<!--\s*(labels|title):.*?-->\n?', '', open(os.path.join(ROOT, pub['content_file']), encoding='utf-8').read()), links(state)))
     og = os.path.join(work, 'og.png')  # Muse 連絡90: the post needs an image so Blogger has a thumbnail (works/<id>/og.png is committed and served by GitHub Pages)
     if os.path.exists(og) and '<img' not in content:
-        src = 'https://yyy8m.github.io/dotteller-works/works/' + os.path.basename(work) + '/og.png'
+        src = 'https://raw.githubusercontent.com/yyy8m/dotteller-works/main/works/' + os.path.basename(work) + '/og.png'  # Pages may be off; raw is always served for this public repo
         content = f'<p style="text-align:center;margin:0 0 12px"><img src="{src}" alt="{html.escape(pub["title"])}" width="1280" height="720" style="max-width:100%;height:auto;border:4px solid #0c2418;box-sizing:border-box"></p>\n' + content
     body = {'kind': 'blogger#post', 'title': pub['title'], 'content': content, 'labels': pub['labels']}
     base = f'https://www.googleapis.com/blogger/v3/blogs/{BLOG_ID}/posts'
