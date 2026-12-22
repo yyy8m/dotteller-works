@@ -1,1 +1,2 @@
-function THUMB(c, t) { thumbBigFace(c, { face: onnaFace({}), s: 3.6, rim: '#8cacf0', rimA: 0.4, tmax: 176, title: ['獣は', '元人間'], bg: ['#060810', '#1c2c4c'] }, t); }
+function THUMB(c, t) { // 連絡100: the deep mountain forest at night, many beasts' eyes glowing; the woman's face cut-in
+  thumbScene(c, { scene: (c, t) => { forest(c, 2, { leech: 20, red: 0.2 }); dim(c, 0.45, '#06080c'); for (let i = 0; i < 9; i++) { const x = 20 + hash(i * 3) * 190, y = 110 + hash(i * 7) * 70; glow(c, x + 4, y, 16, 10, '#f8e048', 0.35); E(c, x, y, 2, 2, '#f8f070'); E(c, x + 8, y, 2, 2, '#f8f070'); } }, title: ['峠の', '一軒家'], tside: 'left', face: onnaFace({}), s: 2.7, fx: 258, rim: '#a8c8f8', rimA: 0.45, mid: '#0c1c3c' }, t); }

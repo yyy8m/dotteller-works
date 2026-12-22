@@ -1,1 +1,2 @@
-function THUMB(c, t) { thumbBigFace(c, { face: merosFace({ rag: true }), s: 3.6, rim: '#f88c40', rimA: 0.35, tmax: 176, title: ['友を', '信じる'], bg: ['#2c0c14', '#a83c2c'] }, t); }
+function THUMB(c, t) { // 連絡100: running across the plain against the setting sun; his face cut-in
+  thumbScene(c, { scene: (c, t) => { plains(c, 2, { sunY: 92, speed: 0, drift: 0 }); c.save(); c.translate(162, 178); c.scale(1.7, 1.7); runner(c, MEROS, 0, 0, 2, { dir: -1, k: 'r', dustCol: '#5c6c4c' }); c.restore(); }, title: ['友を', '信じる'], tside: 'left', face: merosFace({ rag: true }), s: 2.6, fx: 262, rim: '#f8a040', rimA: 0.5, mid: '#5c1c0c' }, t); }
