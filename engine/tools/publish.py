@@ -155,7 +155,8 @@ def theme_inline(content):
     p = os.path.join(ROOT, 'blog', 'inline.css')
     if not os.path.exists(p): return content
     css = css_ascii(open(p, encoding='utf-8').read().strip())
-    return ('<div class="dt-wrap">\n' + content.strip() + '\n</div>\n'
+    return ('<div class="dt-wrap" style="background:#06140c;color:#f4ecd8;padding:14px 16px">\n'  # 連絡111: inline dark box so the cream text is readable whatever the theme puts behind it
+            + content.strip() + '\n</div>\n'
             "<link href='https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap' rel='stylesheet'/>\n"
             '<style>' + css + '</style>\n')
 

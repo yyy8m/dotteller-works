@@ -1,6 +1,11 @@
 <!-- ▼▼ ドット語り ドット調デザイン ここから（Blogger テーマ → HTMLを編集 → </head> の直前に貼り付け）▼▼ -->
+<!-- 2026-12-23 更新：blog/inline.css の最新版（連絡99 プロフィール非表示・連絡111 本文の文字色を含む）＋トップ・一覧用の追加。記事ごとの埋め込みと同じ見た目になります -->
 <link href='https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap' rel='stylesheet'/>
 <style>/*<![CDATA[*/
+/* ドット語り - ブログ全体のドット調デザイン（連絡86・87・96、2026-12-22）
+   Blogger API ではテーマを変えられないため、publish.py が記事・固定ページの本文末尾にこの CSS を埋め込む。
+   ブログのトップは記事本文をそのまま並べて表示するので、本文の <style> がページ全体（背景・ヘッダー・メニュー・記事カード）に効く。
+   元に戻すときは git の前の版の blog/inline.css に戻して `python3 engine/tools/blog_restyle.py` を流す。 */
 /* =====================================================
    ドット語り - Blogger 用ドット調デザイン
    Notable / Essential / Contempo / Soho / Emporio（2017年以降の標準テーマ）向け
@@ -110,14 +115,57 @@ a:hover{color:#f4ecd8!important;text-decoration:underline!important;}
 .footer,.footer *,.footer-outer,.blogger,.copydate,.footer .blogger a{color:#c8bc9c!important;}
 .footer .blogger svg,.blogger-logo{fill:#c8bc9c!important;}
 
-/* ---------- 記事内パーツ（blog/posts/*.html が使う） ---------- */
-.dt-box{background:#0f2c1e;border:4px solid #f4ecd8;box-shadow:6px 6px 0 #f49a1c;padding:12px 16px;margin:20px 8px 24px 0;}
-.dt-box h4{margin:0 0 8px!important;color:#f49a1c!important;}
-.dt-box p{margin:6px 0!important;}
-.dt-bar{height:8px;margin:16px 0;background:repeating-linear-gradient(90deg,#f4ecd8 0 8px,transparent 8px 16px);}
-
 /* スクロールバー */
 ::-webkit-scrollbar{width:12px;background:#06140c;}
 ::-webkit-scrollbar-thumb{background:#f49a1c;border:2px solid #06140c;}
+
+/* ---------- 記事本文（dt-wrap：暗いカードの上の本文） ---------- */
+.dt-wrap{font-family:"DotGothic16","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#f4ecd8;line-height:1.9;font-size:16px;}
+.dt-wrap p,.dt-wrap li{color:#f4ecd8!important;}
+.dt-wrap a,.dt-wrap a:visited{color:#f49a1c!important;text-decoration:underline!important;text-decoration-style:dotted!important;text-underline-offset:3px;}
+.dt-wrap a:hover{background:#f49a1c;color:#06140c!important;text-decoration:none!important;}
+.dt-wrap b,.dt-wrap strong{color:#ffe08a!important;}
+.dt-wrap h2,.dt-wrap h3{font-family:"DotGothic16",sans-serif;font-weight:normal;color:#f49a1c!important;font-size:20px;border-left:8px solid #f49a1c;padding:2px 0 2px 10px;margin:32px 0 12px;background:none;}
+.dt-wrap ul{padding-left:1.4em;margin:8px 0;}
+.dt-wrap li{margin:6px 0;}
+.dt-box{background:#0f2c1e;border:4px solid #f4ecd8;box-shadow:6px 6px 0 #f49a1c;padding:12px 16px;margin:24px 10px 28px 0;color:#f4ecd8;}
+.dt-box h4{font-family:"DotGothic16",sans-serif;font-weight:normal;margin:0 0 8px!important;color:#f49a1c!important;font-size:18px;}
+.dt-box p{margin:6px 0!important;}
+.dt-bar{height:8px;margin:20px 0;background:repeating-linear-gradient(90deg,#f4ecd8 0 8px,transparent 8px 16px);}
+.dt-wrap a.dt-btn,.dt-wrap a.dt-btn:visited{display:inline-block;background:#0c2418!important;color:#f4ecd8!important;border:3px solid #f4ecd8!important;box-shadow:4px 4px 0 #f49a1c!important;padding:4px 18px!important;text-decoration:none!important;letter-spacing:1px;}
+.dt-wrap a.dt-btn:hover{background:#1c4430!important;}
+.dt-wrap a.dt-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #f49a1c!important;}
+.dt-wrap img{max-width:100%;height:auto;image-rendering:pixelated;}
+.dt-play,.dt-yt{box-shadow:6px 6px 0 #f49a1c!important;border-color:#f4ecd8!important;}
+/* スマホ：カードの余白を詰め、横はみ出しを防ぐ */
+@media (max-width:600px){
+  .post-outer-container,.date-outer{padding:10px!important;margin:0 6px 28px 0!important;box-shadow:5px 5px 0 #f49a1c!important;}
+  .dt-box{padding:10px 12px;margin:18px 6px 22px 0;}
+  .dt-wrap{font-size:15px;}
+  .Header h1,.Header h1 a,.header-widget h1,.header-widget h1 a{letter-spacing:2px!important;}
+  .dt-play,.dt-yt{margin-right:6px!important;}
+}
+/* 本文は読みやすさ優先（連絡86）：見出し・メニュー・ボタンはドットフォント、本文の段落と箇条書きは普通のゴシック */
+.post-body p,.post-body li,.dt-wrap p,.dt-wrap li,.dt-box p,.post-snippet,.snippet-item,.comments .comment-content{
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif!important;letter-spacing:.02em;}
+/* 著者表示（連絡85）：Blogger プロフィール名が古いままでも、画面上は「ドット語り.」と出す。プロフィール名そのものはオーナーが管理画面で変更する */
+.byline.post-author .fn,.post-author .fn{font-size:0!important;}
+.byline.post-author .fn *,.post-author .fn *{font-size:0!important;}
+.byline.post-author .fn:after,.post-author .fn:after{content:"ドット語り.";font-size:14px!important;color:#c8bc9c;}
+/* 連絡99：サイドバーのプロフィール欄（旧表示名「そもそも帖」）を隠す。Blogger の表示名が変わるまでの間の対策 */
+.widget.Profile,#Profile1,.sidebar .Profile,aside .Profile{display:none!important;}
+
+/* 連絡111：本文の文字が白地にクリーム色で読めない問題。本文の箱そのものを暗くし、文字色を固定する */
+.dt-wrap{background:#06140c!important;color:#f4ecd8!important;padding:14px 16px!important;box-sizing:border-box!important;}
+.dt-wrap p,.dt-wrap li,.dt-wrap span,.dt-wrap td{color:#f4ecd8!important;}
+.post-body{background:#06140c!important;}
+
+/* ---- テーマ用の追加（連絡109）：トップ・一覧・固定ページ・404 にも効かせる ---- */
+.PageList li a,.tabs li a{display:inline-block!important;background:#06140c!important;border:3px solid #f4ecd8!important;box-shadow:3px 3px 0 #f49a1c!important;padding:4px 10px!important;margin:2px 4px!important;color:#f4ecd8!important;text-decoration:none!important;}
+.PageList li.selected a,.tabs li.selected a{background:#f49a1c!important;color:#06140c!important;}
+.sidebar-container input,.sidebar-container textarea,.BlogSearch input,.search input,.ContactForm input,.ContactForm textarea{max-width:100%!important;width:100%!important;box-sizing:border-box!important;background:#f4ecd8!important;color:#06140c!important;border:3px solid #06140c!important;}
+.sidebar-container .widget,.sidebar-container .widget-content{overflow:visible!important;max-width:100%!important;box-sizing:border-box!important;}
+.status-msg-wrap,.status-msg-body,.status-msg-border{background:#06140c!important;color:#f4ecd8!important;border-color:#f4ecd8!important;}
+.blog-pager a,.blog-pager-older-link,.blog-pager-newer-link,.home-link{background:#06140c!important;border:3px solid #f4ecd8!important;box-shadow:3px 3px 0 #f49a1c!important;padding:6px 12px!important;color:#f4ecd8!important;}
 /*]]>*/</style>
 <!-- ▲▲ ドット語り ドット調デザイン ここまで ▲▲ -->

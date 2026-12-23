@@ -25,7 +25,10 @@ def restyle(content):
     if i < 0:  # Blogger may have normalised the quotes
         i = content.rfind('<link href="https://fonts.googleapis.com/css2?family=DotGothic16')
     if i < 0: return None
-    return content[:i] + new_tail()
+    head = content[:i]
+    if 'class="dt-wrap" style=' not in head:  # 連絡111: inline dark box behind the cream text (beats any theme rule)
+        head = head.replace('<div class="dt-wrap">', '<div class="dt-wrap" style="background:#06140c;color:#f4ecd8;padding:14px 16px">', 1)
+    return head + new_tail()
 
 
 def listall(tok, kind):

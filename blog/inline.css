@@ -150,3 +150,8 @@ a:hover{color:#f4ecd8!important;text-decoration:underline!important;}
 .byline.post-author .fn:after,.post-author .fn:after{content:"ドット語り.";font-size:14px!important;color:#c8bc9c;}
 /* 連絡99：サイドバーのプロフィール欄（旧表示名「そもそも帖」）を隠す。Blogger の表示名が変わるまでの間の対策 */
 .widget.Profile,#Profile1,.sidebar .Profile,aside .Profile{display:none!important;}
+
+/* 連絡111：本文の文字が白地にクリーム色で読めない問題。本文の箱そのものを暗くし、文字色を固定する */
+.dt-wrap{background:#06140c!important;color:#f4ecd8!important;padding:14px 16px!important;box-sizing:border-box!important;}
+.dt-wrap p,.dt-wrap li,.dt-wrap span,.dt-wrap td{color:#f4ecd8!important;}
+.post-body{background:#06140c!important;}
