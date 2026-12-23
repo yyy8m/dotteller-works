@@ -57,7 +57,7 @@ function thumbBigFace(c, o, t = 0) {
   const tmax = o.tmax || 160; tl.forEach(line => { const sz = thumbFit(line, tmax, 48); thumbText(c, line, 20, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 8; });
   if (o.hook) { const sz = thumbFit(o.hook, tmax, 24), hw = thumbW(o.hook, sz); R(c, 14, y + 1, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, y + 5, sz, o.hcol || '#ffffff', '#000000', 2); }
   const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
-  R(c, 14, TH - 28, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 26, BR.cream, 16, null); // bottom-left: YouTube's duration badge covers the bottom-right
+  R(c, TW - lw - 20, TH - 28, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TW - lw - 15, TH - 26, BR.cream, 16, null); // 連絡104: bottom-right (the base type)
 }
 
 /* ---- vertical thumbnail for Shorts: 180x320 (x6 = 1080x1920) built from the same options as the big-face thumbnail ---- */
