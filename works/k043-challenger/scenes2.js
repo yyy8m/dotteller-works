@@ -165,7 +165,7 @@ const NK = withCuts({
   init(S) { S.dur = lastSe(S) + D; },
   draw(c, t, S) {
     const b = beat(S, t, ['L26', 'L27', 'L28']);
-    if (b === 'L26') { const lk = after(S, t, 'L26', 2) ? 1 : sg(t, at(S, 'L26', 1), at(S, 'L26', 1) + 0.8) * 0.6; ascent(c, t, 160, 70, { leak: lk, s: 2 }); plate(c, 40, 44, after(S, t, 'L26', 2) ? '60秒　炎' : '58秒　煙', after(S, t, 'L26', 2) ? '#f8a870' : '#f8e8b0'); return { z: 1.05, fx: 170, fy: 70 }; }
+    if (b === 'L26') { const lk = after(S, t, 'L26', 2) ? 1 : sg(t, at(S, 'L26', 1), at(S, 'L26', 1) + 0.8) * 0.6; ascent(c, t, 176, 148, { leak: lk, s: 1.2 }); /* 連絡121: the orbiter's top inside the frame */ plate(c, 40, 44, after(S, t, 'L26', 2) ? '60秒　炎' : '58秒　煙', after(S, t, 'L26', 2) ? '#f8a870' : '#f8e8b0'); return { z: 1.03, fx: 176, fy: 110 }; }
     if (b === 'L27') { control(c, t, { screen: (cc, x, y, w, h) => { R(cc, x, y, w, h, '#4c8cd8'); for (let i = 0; i < 8; i++) E(cc, x + w / 2 + i, y + h - 4 - i * 5, 2, 2, '#f4f4f0'); R(cc, x + w / 2 + 8, y + 8, 2, 6, '#f4f4f0'); } }); plate(c, 40, 44, '状況は　正常', '#a8e8a8'); if (after(S, t, 'L27', 2)) plate(c, 40, 68, '68秒', '#f8e8b0'); return { z: 1.06, fx: 160, fy: 90 }; }
     ascent(c, t, 168, 60, { leak: 1 }); dim(c, 0.35); plate(c, 40, 44, '最後の交信', '#f8e8b0'); return { z: 1.04, fx: 168, fy: 80 };
   }

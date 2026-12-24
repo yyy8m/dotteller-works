@@ -1,6 +1,6 @@
 /* ================= 記録 #043 チャレンジャー号爆発事故: story plan ================= */
 const EXPR = {};
-const SPEAKERS_EXTRA = { scobee: { name: 'スコビー船長', bg: BG_CTRL }, smith: { name: 'スミス飛行士', bg: BG_CTRL }, fido: { name: '飛行力学担当官', bg: BG_CTRL }, nesbitt: { name: '広報担当官', bg: BG_CTRL }, overmyer: { name: 'NASA主任調査官', bg: BG_OFF }, reagan: { name: 'レーガン大統領', bg: BG_OFF }, feynman: { name: 'ファインマン', bg: BG_OFF } };
+const SPEAKERS_EXTRA = { capcom: { name: 'ヒューストン通信担当', bg: BG_CTRL }, scobee: { name: 'スコビー船長', bg: BG_CTRL }, smith: { name: 'スミス飛行士', bg: BG_CTRL }, fido: { name: '飛行力学担当官', bg: BG_CTRL }, nesbitt: { name: '広報担当官', bg: BG_CTRL }, overmyer: { name: 'NASA主任調査官', bg: BG_OFF }, reagan: { name: 'レーガン大統領', bg: BG_OFF }, feynman: { name: 'ファインマン', bg: BG_OFF } };
 const HOOK = ['チャレンジャー号爆発事故', '止めようとした声'];
 const PLAN_FULL = [
   { sc: CA, pre: 0, items: [], tr: 'fromBlack', td: 0.25 },
@@ -17,7 +17,7 @@ const PLAN_FULL = [
   { sc: CB, pre: 0, items: [], tr: 'fromBlack', td: 0.25 },
   { sc: NI, pre: 0.8, items: ['L21', 1.0, 'L22', 1.2, 'L23'], tr: 'fromBlack', td: 0.25 },
   { sc: NJ, pre: 1.2, items: ['L24', 1.0, 'L25'], tr: 'dither', td: 1.0 },
-  { sc: NK, pre: 1.2, items: ['L26', 1.0, 'L27', 0.6, 'SC1', 0.8, 'L28'], tr: 'dither', td: 1.0 },
+  { sc: NK, pre: 1.2, items: ['L26', 1.0, 'L27', 0.6, 'CC1', 0.5, 'SC1', 0.8, 'L28'], tr: 'dither', td: 1.0 },
   { sc: NL, pre: 1.0, items: ['L29', 0.6, 'SM1', 1.0, 'L30'], tr: 'dither', td: 0.8 },
   { sc: NM, pre: 1.0, items: ['L31'], tr: 'white', td: 1.0 },
   { sc: CC, pre: 0, items: [], tr: 'fromBlack', td: 0.25 },

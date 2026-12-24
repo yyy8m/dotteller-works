@@ -169,12 +169,12 @@ const ENGR2 = { id: 'eg2', top: 'jacket', coat: '#d8dce4', shirt: '#e8e8e0', tie
 const MGR = { id: 'mg', top: 'jacket', coat: '#2c3040', shirt: '#e8e8e0', tie: '#8c2c2c', pants: '#2c3040', shoes: '#141414', skin: '#e8c8ac', hair: '#8c8c8c', hairStyle: 'short' };
 const MGR2 = { id: 'mg2', top: 'jacket', coat: '#3c3428', shirt: '#e8e8e0', tie: '#2c4c2c', pants: '#3c3428', shoes: '#141414', skin: '#e0c0a0', hair: '#3c2c1c', hairStyle: 'short' };
 function conference(c, t, o = {}) {
-  for (const [x0, col, lb] of [[0, '#3c3c4c', 'ユタ州'], [162, '#2c3c4c', 'NASA']]) { R(c, x0, 0, 158, H, col); R(c, x0, 132, 158, H - 132, shadeCol(col, 0.7)); R(c, x0 + 10, 108, 138, 10, '#6c4c34'); tag(c, x0 + 12, 122, lb, '#1c1c1c', '#e8e0c8'); }
+  for (const [x0, col, lb] of [[0, '#3c3c4c', 'ユタ州'], [162, '#2c3c4c', 'NASA']]) { R(c, x0, 0, 158, H, col); R(c, x0, 132, 158, H - 132, shadeCol(col, 0.7)); } // 連絡121: no floating desk band; the room names go on the front of the low table (below)
   R(c, 158, 0, 4, H, '#06060a');
   if (o.chart) { R(c, 70, 40, 80, 54, '#f0ece0'); L(c, 76, 88, 144, 88, '#2c2c2c'); for (let i = 0; i < 7; i++) E(c, 84 + i * 9, 84 - (6 - i) * 6 * (i > 4 ? 0.2 : 1), 2, 2, i > 4 ? '#c82c2c' : '#2c2c2c'); }
   const L0 = [[ENGR, 36], [ENGR2, 66], [ENGR, 96], [MGR2, 126]]; L0.forEach(([st, x], i) => { const g = o.mute && i < 3 ? o.mute : 0; if (g > 0.5) shadow(c, st, x, 132, { col: '#5c5c68' }); else person(c, st, x, 132, { arm: o.talk === 'L' && i === 0 ? 'up' : null, f: -1 }); });
   [[MGR, 200], [MGR2, 236], [MGR, 272]].forEach(([st, x], i) => person(c, st, x, 132, { flip: true, arm: o.talk === 'R' && i === 1 ? 'fwd' : null }));
-  for (const x of [80, 240]) { R(c, x - 8, 104, 16, 6, '#1c1c1c'); E(c, x, 104, 4, 2, '#3c3c3c'); if (Math.sin(t * 6) > 0) P(c, x + 6, 105, '#3cf86c'); }
+  for (const [x, lb] of [[80, 'ユタ州'], [240, 'NASA']]) { R(c, x - 32, 122, 64, 20, '#6c4c34'); R(c, x - 32, 122, 64, 2, '#8c6c4c'); R(c, x - 8, 116, 16, 6, '#1c1c1c'); E(c, x, 116, 4, 2, '#3c3c3c'); if (Math.sin(t * 6) > 0) P(c, x + 6, 117, '#3cf86c'); tag(c, x - 23, 126, lb, '#1c1c1c', '#e8e0c8'); } // the speakerphone on a low table in front, the room's name card on its front
 }
 
 /* ---- the hearing: a long table, name cards, a glass of ice water; o.dip 0..1 (a piece of O-ring in a clamp goes into the glass) ---- */
