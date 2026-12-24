@@ -6,5 +6,5 @@ function shuttleIcon(o = {}) { return SPR('tbSh' + (o.k || ''), 48, 48, c => {
   R(c, 18, 8, 6, 36, '#c8702c'); PF(c, [18, 8, 21, 3, 24, 8], '#c8702c'); R(c, 24, 12, 3, 30, '#ecece6'); PF(c, [24, 12, 25.5, 8, 27, 12], '#ecece6'); R(c, 11, 18, 7, 24, '#f4f4f0'); PF(c, [11, 18, 14.5, 12, 18, 18], '#f4f4f0'); PF(c, [12.5, 14, 14.5, 12, 16.5, 14], '#1c1c1c'); PF(c, [11, 32, 6, 42, 11, 42], '#3c3c40');
   R(c, 0, 44, 48, 4, '#8c8c84');
 }); }
-function THUMB(c, t) { thumbBigFace(c, { face: shuttleIcon(), s: 3.4, rim: '#8cc8f8', rimA: 0.5, title: ['チャレンジャー号', '爆発事故'], hook: '止めようとした声', bg: ['#04060c', '#142440'] }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: shuttleIcon(), s: 3.4, rim: '#8cc8f8', rimA: 0.5, title: ['チャレンジャー号', '爆発事故'], hook: '止めようとした技術者の声', bg: ['#04060c', '#142440'] }, t); }
 function THUMB_B(c, t) { thumbBigFace(c, { face: shuttleIcon({ cloud: true, k: 'c' }), s: 3.2, rim: '#f8c870', rimA: 0.4, title: ['チャレンジャー号', '爆発事故'], hook: '最後の73秒', bg: ['#06080c', '#1c2c48'] }, t); }
