@@ -159,7 +159,18 @@ a:hover{color:#f4ecd8!important;text-decoration:underline!important;}
 .dt-wrap{background:#06140c!important;color:#f4ecd8!important;padding:14px 16px!important;box-sizing:border-box!important;}
 .dt-wrap p,.dt-wrap li,.dt-wrap span,.dt-wrap td{color:#f4ecd8!important;}
 .post-body{background:#06140c!important;}
-
+/* 連絡118：記事・固定ページのメニュー（灰色の素テキスト）、キャッチコピー（灰色）、記事タイトル帯（白地に黒）、日付（白地に薄い金色）を、
+   どのテーマの書き方でも読める色・ボタン風にそろえる（クラス名の違う旧テーマ Simple / Picture Window なども対象） */
+.PageList a,.widget.PageList ul li a,#PageList1 a,.tabs-inner a,.tabs-inner .widget ul li a,.tabs a,.LinkList a,nav a,.centered-top .PageList a{
+  display:inline-block!important;background:#06140c!important;color:#f4ecd8!important;border:3px solid #f4ecd8!important;box-shadow:3px 3px 0 #f49a1c!important;
+  padding:4px 10px!important;margin:3px 6px 3px 0!important;text-decoration:none!important;font-family:"DotGothic16",sans-serif!important;}
+.PageList a:hover,.tabs-inner a:hover,.LinkList a:hover,nav a:hover{background:#f49a1c!important;color:#06140c!important;}
+.tabs-inner,.tabs-outer,.tabs-cap-top,.tabs-cap-bottom,.PageList,.widget.PageList ul,.widget.PageList li{background:transparent!important;border:none!important;}
+.description,.Header .description,.header-widget p,.blog-description,.descriptionwrapper,.descriptionwrapper p,.header-inner .description{color:#f4ecd8!important;opacity:1!important;}
+.post-title,.post-title a,h3.post-title,h1.post-title,h3.post-title a,.entry-title,.entry-title a,.post h3,.post h1,.post-header h3{
+  background:#06140c!important;color:#f49a1c!important;font-family:"DotGothic16",sans-serif!important;text-shadow:none!important;}
+.date-header,.date-header span,.date-outer h2,.post-timestamp,.post-timestamp a,.published,abbr.published,.byline time,time.published{
+  background:transparent!important;color:#f4ecd8!important;opacity:1!important;font-family:"DotGothic16",sans-serif!important;}
 /* ---- テーマ用の追加（連絡109）：トップ・一覧・固定ページ・404 にも効かせる ---- */
 .PageList li a,.tabs li a{display:inline-block!important;background:#06140c!important;border:3px solid #f4ecd8!important;box-shadow:3px 3px 0 #f49a1c!important;padding:4px 10px!important;margin:2px 4px!important;color:#f4ecd8!important;text-decoration:none!important;}
 .PageList li.selected a,.tabs li.selected a{background:#f49a1c!important;color:#06140c!important;}
