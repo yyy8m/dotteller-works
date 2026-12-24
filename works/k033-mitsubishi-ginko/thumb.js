@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: the shuttered bank at night ringed by police; the gunman's face cut-in
-  thumbScene(c, { scene: (c, t) => { bankOut(c, 2, { time: 'night', shut: 1, gap: 6, holes: 7, lit: true, police: true }); }, title: ['行員を', '盾に'], tside: 'left', face: robFace({}), s: 2.6, fx: 258, rim: '#c83030', rimA: 0.5, mid: '#0c1c3c' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: robFace({}), s: 3.6, rim: '#c83c1c', rimA: 0.4, title: ['三菱銀行', '人質事件'], hook: '42時間の籠城', bg: ['#140c0c', '#3c1c1c'] }, t); }

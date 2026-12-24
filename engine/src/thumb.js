@@ -55,9 +55,14 @@ function thumbBigFace(c, o, t = 0) {
   g = c.createLinearGradient(0, 0, 200, 0); g.addColorStop(0, 'rgba(0,0,0,0.7)'); g.addColorStop(0.75, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 200, TH);
   const tl = o.title || [WORK.title]; let y = 12;
   const tmax = o.tmax || 160; tl.forEach(line => { const sz = thumbFit(line, tmax, 48); thumbText(c, line, 20, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 8; });
-  if (o.hook) { const sz = thumbFit(o.hook, tmax, 24), hw = thumbW(o.hook, sz); R(c, 14, y + 1, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, y + 5, sz, o.hcol || '#ffffff', '#000000', 2); }
-  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
-  R(c, TW - lw - 20, TH - 28, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, TW - lw - 15, TH - 26, BR.cream, 16, null); // 連絡104: bottom-right (the base type)
+  // 連絡104/113: the red hook band sits at the bottom-left (fixed, not right under the title)
+  if (o.hook) { const sz = thumbFit(o.hook, o.hmax || Math.max(tmax, 176), 24), hw = thumbW(o.hook, sz), hy = TH - sz - 8 - 14; R(c, 14, hy, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, hy + 4, sz, o.hcol || '#ffffff', '#000000', 2); }
+  thumbSeries(c);
+}
+/* 連絡104/113: the series number at the bottom-right, raised and pulled in so YouTube's duration badge (bottom-right corner) never covers it */
+function thumbSeries(c) {
+  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16), x = TW - lw - 18, y = TH - 50;
+  R(c, x - 5, y - 2, lw + 10, 20, 'rgba(0,0,0,0.7)'); TX(c, lbl, x, y, BR.cream, 16, null);
 }
 
 /* ---- vertical thumbnail for Shorts: 180x320 (x6 = 1080x1920) built from the same options as the big-face thumbnail ---- */

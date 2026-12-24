@@ -1,2 +1,2 @@
-function THUMB(c, t) { thumbBigFace(c, { face: birdFace('yodaka', { tear: true }), s: 3.6, fy: 114, rim: '#88d8ff', rimA: 0.5, title: ['よだかの星'], hook: 'みにくい鳥は、星になった', hookT: '星になった鳥', bg: ['#040818', '#1c2c5c'] }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: birdFace('yodaka', { tear: true }), s: 3.6, fy: 114, rim: '#88d8ff', rimA: 0.5, title: ['よだか', 'の星'], hook: 'みにくい鳥は、星になった', hookT: '星になった鳥', bg: ['#040818', '#1c2c5c'] }, t); }
 function THUMB_B(c, t) { thumbBigFace(c, { face: birdFace('yodaka', { smile: true, shut: true }), s: 3.6, fy: 114, rim: '#f8f0c8', rimA: 0.45, title: ['よだかの星'], hook: '今も、燃えている', bg: ['#02040c', '#0c1c44'] }, t); }

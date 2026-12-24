@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: a thin line of soldiers swallowed by the white storm on the mountain
-  thumbScene(c, { scene: (c, t) => { mountains(c, 0, { storm: true }); column(c, 0.3, 136, 168, 7, { s: 0.85, dx: 25, dy: 3 }); blizzard(c, 1.7, 1.6); }, title: ['吹雪の', '山へ'], tside: 'left', ty: 8, mid: '#0c1c3c' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: kanFace({ sad: 1, snow: 1 }), s: 3.3, rim: '#8cb8f0', rimA: 0.4, title: ['八甲田山'], hook: '雪中行軍の210人', bg: ['#0c1020', '#3c4c6c'] }, t); }

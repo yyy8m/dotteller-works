@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: dusk on the mountain road, big-headed figures rising from the grass
-  thumbScene(c, { scene: (c, t) => { mountainRoad(c, 2, { v: 0, day: false }); headsInGrass(c, 2, 3, 1, { xs: [206, 252, 298], y: 178, s: 1.15 }); }, title: ['村へ', '行くな'], tside: 'left', mid: '#0c1c3c' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: kyotoHead('blank'), s: 3.4, rim: '#c8a868', rimA: 0.4, title: ['巨頭オ'], hook: '看板の先に、大きな頭', bg: ['#1c1814', '#4c3c34'] }, t); }

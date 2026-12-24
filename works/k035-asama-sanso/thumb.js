@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: the lodge on the snowy slope surrounded, the water jets
-  thumbScene(c, { scene: (c, t) => { siege(c, 2, { broken: 1 }); waterJet(c, 40, 150, 180, 110, 2); waterJet(c, 300, 156, 230, 112, 2.4); }, title: ['人質は1人'], tside: 'left', ty: 6, tmax: 292, gw: 0, mid: '#0c1c3c' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: riotFace({}), s: 3.6, rim: '#5c8cc8', rimA: 0.4, title: ['あさま山荘', '事件'], hook: '218時間の籠城', bg: ['#0c1018', '#24303c'] }, t); }

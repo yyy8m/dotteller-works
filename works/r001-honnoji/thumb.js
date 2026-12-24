@@ -33,7 +33,7 @@ function THUMB(c, t) {
   thumbText(c, '織田信長', 14, 6, 44, '#ffffff', '#000000', 3, '#5c0c10');
   thumbText(c, '本能寺の変', 16, 58, 32, '#f8d870', '#000000', 3, '#5c0c10');
   [['光秀は、', 98], ['なぜ裏切った？', 128]].forEach(([s2, y]) => { const w = thumbW(s2, 24); R(c, 12, y, w + 12, 30, '#b01010'); thumbText(c, s2, 18, y + 4, 24, '#ffffff', '#000000', 2); });
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 14, TH - 18, lw + 10, 18, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 17, BR.cream, 16, null);
+  thumbSeries(c); // 連絡104/113
 }
 function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the knee-up figure standing on the bottom edge
   window.__thumbOpt = null; drawThumb(t);
@@ -62,8 +62,8 @@ function THUMB(c, t) {
   g = c.createLinearGradient(0, 0, 196, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.8, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 196, TH);
   thumbText(c, '織田信長', 12, 6, 42, '#ffffff', '#000000', 3, '#5c0c10');
   thumbText(c, '本能寺の変', 14, 56, 30, '#f8d870', '#000000', 3, '#5c0c10');
-  [['光秀は、', 96], ['なぜ裏切った？', 126]].forEach(([s2, y]) => { const w = thumbW(s2, 23); R(c, 10, y, w + 12, 29, '#b01010'); thumbText(c, s2, 16, y + 4, 23, '#ffffff', '#000000', 2); });
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 12, TH - 20, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 17, TH - 19, BR.cream, 16, null);
+  [['光秀は、', TH - 78], ['なぜ裏切った？', TH - 47]].forEach(([s2, y]) => { const w = thumbW(s2, 23); R(c, 10, y, w + 12, 29, '#b01010'); thumbText(c, s2, 16, y + 4, 23, '#ffffff', '#000000', 2); });
+  thumbSeries(c); // 連絡104/113
 }
 function drawThumbTall(t = 0) {
   window.__thumbOpt = null; drawThumb(t);

@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: the graveyard at night full of will-o'-the-wisps; Hoichi's face with the sutra cut-in
-  thumbScene(c, { scene: (c, t) => { graveyard(c, 2, { wisps: 1 }); onibiField(c, 2, 16, [6, 70, 200, 100], 1.2, 1); }, title: ['答える', 'な'], tside: 'left', face: hoichiFace({ sutra: true, cloth: '#e8c8a4', collar: null }), s: 2.7, fx: 258, rim: '#60c8f8', rimA: 0.5, mid: '#0c1c3c' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: hoichiFace({ sutra: true, cloth: '#e8c8a4', collar: null }), s: 3.6, rim: '#78a8f8', rimA: 0.5, title: ['耳なし', '芳一'], hook: '呼ばれても、答えるな', bg: ['#02040c', '#14244c'] }, t); }

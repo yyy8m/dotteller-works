@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: the carriage on fire in the night garden, the painter's face cut-in lit by the flames
-  thumbScene(c, { scene: (c, t) => { villa(c, 2, {}); gissha(c, 150, 170, 2, { blind: 0, burn: 0.9 }); embers(c, 2, 40, 11, [60, 0, 200, 170], ['#f8e848', '#f8a030', '#c83018']); }, title: ['車に', '火を'], tside: 'left', face: yoshiFace({}), s: 2.6, fx: 262, rim: '#f8a040', rimA: 0.6, mid: '#5c0c10' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: yoshiFace({}), s: 3.6, rim: '#f86830', rimA: 0.45, title: ['地獄変'], hook: '燃える牛車を描け', bg: ['#1c0404', '#7c1c0c'] }, t); }

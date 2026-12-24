@@ -29,7 +29,7 @@ function THUMB(c, t) {
   thumbText(c, '上杉謙信', 14, 6, 44, '#ffffff', '#000000', 3, '#0c1c3c');
   thumbText(c, '川中島の戦い', 16, 58, 30, '#f8d870', '#000000', 3, '#0c1c3c');
   const hk = '霧の向こうの敵', w = thumbW(hk, 28); R(c, 12, 102, w + 14, 36, '#b01010'); thumbText(c, hk, 19, 106, 28, '#ffffff', '#000000', 2);
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 14, TH - 18, lw + 10, 18, 'rgba(0,0,0,0.6)'); TX(c, lbl, 19, TH - 17, BR.cream, 16, null);
+  thumbSeries(c); // 連絡104/113
 }
 function drawThumbTall(t = 0) { // the Short's vertical cover: words on top, the knee-up figure standing on the bottom edge
   window.__thumbOpt = null; drawThumb(t);
@@ -58,8 +58,8 @@ function THUMB(c, t) {
   g = c.createLinearGradient(0, 0, 196, 0); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.8, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 196, TH);
   thumbText(c, '上杉謙信', 12, 6, 42, '#ffffff', '#000000', 3, '#5c0c10');
   thumbText(c, '川中島の戦い', 14, 56, 30, '#f8d870', '#000000', 3, '#5c0c10');
-  { const hk = '霧の向こうの敵', w = thumbW(hk, 25); R(c, 10, 100, w + 14, 33, '#b01010'); thumbText(c, hk, 17, 104, 25, '#ffffff', '#000000', 2); }
-  const lbl = SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); R(c, 12, TH - 20, lw + 10, 20, 'rgba(0,0,0,0.6)'); TX(c, lbl, 17, TH - 19, BR.cream, 16, null);
+  { const hk = '霧の向こうの敵', w = thumbW(hk, 25); R(c, 10, TH - 47, w + 14, 33, '#b01010'); thumbText(c, hk, 17, TH - 43, 25, '#ffffff', '#000000', 2); }
+  thumbSeries(c); // 連絡104/113
 }
 function drawThumbTall(t = 0) {
   window.__thumbOpt = null; drawThumb(t);

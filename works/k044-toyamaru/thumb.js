@@ -10,5 +10,5 @@ function ferryIcon(o = {}) { return SPR('tbFe' + (o.storm ? 's' : 'c'), 48, 48, 
   if (o.storm) { for (let r = 0; r < 3; r++) { c.fillStyle = ['#1c3038', '#16262c', '#0c1a20'][r]; c.beginPath(); c.moveTo(0, 48); for (let x = 0; x <= 48; x += 2) c.lineTo(x, 30 + r * 5 - Math.max(0, Math.sin(x / 6 + r * 2)) * (4 + r * 2)); c.lineTo(48, 48); c.fill(); } for (let i = 0; i < 6; i++) R(c, 4 + i * 8, 30 + (i % 3) * 4, 3, 1, '#c8d8e0'); }
   else { R(c, 0, 34, 48, 14, '#2c4450'); for (let i = 0; i < 5; i++) R(c, 4 + i * 9, 38 + (i % 2) * 4, 5, 1, '#8ca0a8'); }
 }); }
-function THUMB(c, t) { thumbBigFace(c, { face: ferryIcon({ storm: true }), s: 3.4, rim: '#8cb8d8', rimA: 0.4, title: ['洞爺丸事故'], hook: '晴れ間を信じた出航', bg: ['#02040a', '#14202c'] }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: ferryIcon({ storm: true }), s: 3.4, rim: '#8cb8d8', rimA: 0.4, title: ['洞爺丸', '事故'], hook: '晴れ間を信じた出航', bg: ['#02040a', '#14202c'] }, t); }
 function THUMB_B(c, t) { thumbBigFace(c, { face: ferryIcon({}), s: 3.4, rim: '#f8b878', rimA: 0.45, title: ['洞爺丸事故'], hook: '嵐は過ぎていない', bg: ['#1c2438', '#6c5050'] }, t); }

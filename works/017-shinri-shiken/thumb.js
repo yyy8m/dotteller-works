@@ -1,2 +1,1 @@
-function THUMB(c, t) { // 連絡100: the word-association record and the pulse jumping; the student's face cut-in
-  thumbScene(c, { dy: 20, scene: (c, t) => { study(c, 2, {}); dim(c, 0.35, '#1c140c'); wordCard(c, 12, 102, '植木鉢', '松', '0.6秒', { mark: true }); pulseChart(c, 12, 128, 176, 40, 3, 1); }, title: ['言葉の罠'], tside: 'left', ty: 6, tmax: 184, gw: 0, face: fukiyaFace({ grin: true }), s: 2.9, fx: 256, rim: '#f8c860', rimA: 0.45, mid: '#3c1c0c' }, t); }
+function THUMB(c, t) { thumbBigFace(c, { face: fukiyaFace({ grin: true }), s: 3.6, rim: '#c84c4c', rimA: 0.4, title: ['心理試験'], hook: '嘘は見抜けるか', bg: ['#0c0c14', '#3c1c2c'] }, t); }
