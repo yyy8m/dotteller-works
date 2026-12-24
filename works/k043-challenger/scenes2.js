@@ -264,7 +264,7 @@ const NT = withCuts({
   init(S) { S.dur = lastSe(S) + D; },
   draw(c, t, S) {
     if (beat(S, t, ['L43', 'L44']) === 'L43') { hearing(c, t, {}); plate(c, 40, 44, 'ロジャース委員会', '#f8e8b0'); if (after(S, t, 'L43', 2)) plate(c, 40, 68, '副委員長　アームストロング', '#c8e8f8'); return { z: 1.03, fx: 160, fy: 100 }; }
-    if (!after(S, t, 'L44', 2)) { hearing(c, t, { dip: sg(t, at(S, 'L44', 1), at(S, 'L44', 2)) }); plate(c, 80, 44, 'リチャード　ファインマン', '#f8e8b0'); return { z: 1.3, fx: 190, fy: 100 }; }
+    if (!after(S, t, 'L44', 2)) { hearing(c, t, { dip: sg(t, at(S, 'L44', 1), at(S, 'L44', 2)) }); plate(c, 80, 60, 'リチャード　ファインマン', '#f8e8b0'); return { z: 1.3, fx: 190, fy: 100 }; }
     bgF(c, '#1c1410', t); iceGlass(c, t, 160, 150, 3, { dip: 1 }); plate(c, 40, 44, '冷えたゴムは　弾力を失う', '#c8e8f8');
     return { z: 1.02, fx: 160, fy: 100 };
   }

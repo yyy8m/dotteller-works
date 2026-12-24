@@ -105,7 +105,7 @@ function joint(c, t, o = {}) {
 
 /* ---- a thermometer in degrees Celsius, -5..15. marks [[deg, label, col, k]] ---- */
 function thermo(c, t, marks, o = {}) {
-  bgF(c, o.bg || '#0c1220', t); const x = 96, y0 = 40, y1 = 140, Y = d => lerp(y1, y0, (d + 5) / 20);
+  bgF(c, o.bg || '#0c1220', t); const x = 96, y0 = 48, y1 = 136, /* 連絡121 QC: the top label clear of the top edge */ Y = d => lerp(y1, y0, (d + 5) / 20);
   R(c, x - 5, y0 - 4, 10, y1 - y0 + 8, '#e8ecf0'); E(c, x, y1 + 8, 9, 9, '#e8ecf0'); E(c, x, y1 + 8, 6, 6, '#d83c2c');
   const lv = o.level == null ? 10 : o.level; R(c, x - 2, Y(lv), 4, y1 + 4 - Y(lv), '#d83c2c');
   for (let d = -5; d <= 15; d += 5) { R(c, x + 6, Y(d), 6, 1, '#8c8c94'); TX(c, String(d), x - 34 + (d < 0 ? -4 : d < 10 ? 8 : 0), Y(d) - 8, '#a8b0c0', 16, null); }
