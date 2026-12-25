@@ -1714,7 +1714,7 @@ function junction(c, t, o = {}) {
   if (st >= 2) { R(c, 230, yD - 5, 40, 10, '#c88c5c'); R(c, 232, yD + 5, 18, 14, '#c88c5c'); } // 2117H: two cars knocked over onto the up line
   if (st >= 3) { const k = o.k3 == null ? 1 : o.k3; R(c, lerp(W + 10, 262, k), yU - 5, 60, 10, '#c8c8a8'); }
   c.restore();
-  if (o.dist) { L(c, 150, 66, 300, 66, '#f8e8b0'); TX(c, '約475m', 220, 46, '#f8e8b0', 16, null); }
+  if (o.dist) { L(c, 150, 40, 300, 40, '#f8e8b0'); TX(c, '駅から約475m', 196, 20, '#f8e8b0', 16, null); }
 }
 function signalDot(c, x, y, col) { E(c, x, y, 5, 5, '#0a0a0a'); E(c, x, y, 3.5, 3.5, ({ R: '#f83030', Y: '#f8c030', G: '#40e8a0' })[col]); }
 function sparksTop(c, t, x, y) { for (let i = 0; i < 8; i++) { const a = hash(i) * 6.28, r = ((t * 2 + hash(i + 3)) % 1) * 10; P(c, x + Math.cos(a) * r, y + Math.sin(a) * r, '#f8d060'); } }
@@ -1811,7 +1811,7 @@ function unknownMan(c, t) {
 // a stage microphone and a curtain (the manzai pair)
 function manzaiStage(c, t) {
   VG(c, 0, 0, W, H, ['#3c0c10', '#1c0608']); for (let i = 0; i < 10; i++) R(c, i * 32, 0, 16, 170, '#4c1014'); R(c, 0, 160, W, 80, '#3c2818'); R(c, 0, 160, W, 3, '#5c4028');
-  R(c, 158, 96, 4, 64, '#8c8c8c'); E(c, 160, 92, 6, 8, '#3c3c3c'); E(c, 160, 92, 4, 6, '#5c5c5c'); glow(c, 160, 60, 80, 70, '#f8e8b0', 0.2);
+  R(c, 158, 96, 4, 64, '#8c8c8c'); E(c, 160, 92, 6, 8, '#3c3c3c'); E(c, 160, 92, 4, 6, '#5c5c5c'); c.save(); c.globalAlpha = 0.18; PF(c, [140, 0, 180, 0, 230, 160, 90, 160], '#f8f0d0'); c.restore();
 }
 
 /* ---- cast (1962) ---- */
@@ -1952,7 +1952,7 @@ const NF = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L17', 'L18', 'L19']);
-    if (b === 'L19') { bgF(c, '#06060a', t); R(c, 70, 60, 180, 90, '#14141a'); R(c, 74, 64, 172, 50, '#04060c'); R(c, 100, 120, 120, 20, '#1c1c22'); E(c, 160, 104, 10, 11, '#2c2c34'); R(c, 146, 112, 28, 20, '#1c2434'); dim(c, 0.3 + 0.2 * Math.sin(t * 2)); plate(c, 40, 44, '運転士は、一時、気を失っていた', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
+    if (b === 'L19') { bgF(c, '#0c0c12', t); R(c, 70, 50, 180, 110, '#3c2c28'); R(c, 76, 56, 168, 46, '#0c1424'); R(c, 76, 56, 168, 2, '#5c4c44'); R(c, 96, 124, 128, 22, '#5c5c64'); R(c, 110, 128, 10, 6, '#c8a830'); R(c, 200, 128, 10, 6, '#40a860'); person(c, RAIL, 160, 150, { f: -1, s: 0.8 }); dim(c, 0.15 + 0.1 * Math.sin(t * 1.5)); plate(c, 40, 44, '運転士は、一時、気を失っていた', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
     if (b === 'L18') { nightBank(c, t, {}); emu(c, 300, BANK_Y - 10, { cars: 4, lit: true, darkFirst: true }); const k = sg(t, at(S, 'L18', 2), lastSe(S)); person(c, RAIL, lerp(40, 200, k), BANK_Y + 4, { f: k > 0 && k < 1 ? Math.floor(t * 6) % 2 : -1, s: 0.55 }); if (t < at(S, 'L18', 2)) plate(c, 40, 44, '車内電話 ― 応答なし', '#f8c8c8'); else plate(c, 40, 44, '車掌は、1両目へ', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 104 }; }
     nightBank(c, t, {}); emu(c, 330, BANK_Y - 10, { cars: 5, lit: true, darkFirst: true }); const n = Math.round(lerp(0, 10, sg(t, at(S, 'L17', 1), at(S, 'L17', 3)))); walkers(c, t, n, BANK_Y + 2, 10, 280, { shirt: true });
     plate(c, 40, 44, '車掌がドアを開ける', '#f8e8b0'); if (after(S, t, 'L17', 2)) plate(c, 40, 120, '上りの線路の上へ', '#f8c8c8');
@@ -1969,7 +1969,7 @@ const NG = {
     const b = beat(S, t, ['L20', 'L21', 'L22', 'L23', 'L24']);
     if (b === 'L24') { nightBank(c, t, {}); freightOnBank(c, t, 300, { derail: 1, spin: 0 }); const k = sg(t, at(S, 'L24', 0), at(S, 'L24', 1) + 1); person(c, RAIL2, lerp(220, 60, k), BANK_Y + 4, { f: Math.floor(t * 6) % 2, flip: true, s: 0.55 }); plate(c, 40, 44, '機関士は、駅へ', '#f8e8b0'); if (after(S, t, 'L24', 2)) plate(c, 40, 120, '機関助士は、足をけがして', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 104 }; }
     if (b === 'L23') { nightBank(c, t, { lit: false }); freightOnBank(c, t, 300, { derail: 1, spin: 0 }); dim(c, 0.5); glow(c, 300, 100, 30, 16, '#f8c060', 0.25); plate(c, 40, 44, '現場まで行くしかない', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
-    if (b === 'L22') { junction(c, t, { stage: 2, dist: true }); if (after(S, t, 'L22', 2)) { dim(c, 0.35); plate(c, 40, 44, '新月の前の夜', '#c8d0e8'); } else if (after(S, t, 'L22', 1)) plate(c, 40, 44, '信号扱所からも 約250m', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
+    if (b === 'L22') { junction(c, t, { stage: 2 }); if (after(S, t, 'L22', 5)) { dim(c, 0.35); plate(c, 40, 44, '新月の前の夜', '#c8d0e8'); } else if (after(S, t, 'L22', 3)) plate(c, 40, 44, '信号扱所からも 約250m', '#f8e8b0'); else plate(c, 40, 44, '駅のはずれから 約475m', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
     if (b === 'L21') { junction(c, t, { stage: 2 }); const bl = Math.sin(t * 5) > 0; if (bl) { c.save(); c.strokeStyle = '#f8e060'; c.lineWidth = 2; c.strokeRect(200, 112, 100, 16); c.restore(); } if (after(S, t, 'L21', 1)) plate(c, 40, 44, '「事故が起きた」とだけ', '#f8e8b0'); else plate(c, 40, 44, '上りの線路は、未確認', '#f8c8c8'); return { z: 1.03, fx: 200, fy: 110 }; }
     signalBox(c, t, { man: RAIL, manX: 120, f: 0, arm: after(S, t, 'L20', 1) ? 'up' : null }); plate(c, 40, 44, '三河島駅の信号扱所', '#f8e8b0'); if (after(S, t, 'L20', 1)) plate(c, 40, 68, '下りの信号を赤に', '#f8c8c8'); if (after(S, t, 'L20', 4)) plate(c, 40, 104, '下りの後続列車を止める', '#f8e8b0');
     return { z: 1.03, fx: 160, fy: 104 };
@@ -1982,8 +1982,8 @@ const NH = {
   init(S) { S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
     if (after(S, t, 'L26', 0)) { const k = sg(t, at(S, 'L26', 0), lastSe(S)); sixMinutes(c, t, 0.8 + 0.2 * k); return { z: 1.02 + 0.02 * k, fx: 160, fy: 100 }; }
-    nightBank(c, t, { ladder: after(S, t, 'L25', 2) ? [70, 200] : null }); emu(c, 340, BANK_Y - 10, { cars: 4, lit: true, darkFirst: true }); walkers(c, t, 11, BANK_Y + 2, 10, 300, { shirt: true });
-    if (after(S, t, 'L25', 2)) { person(c, RAIL2, 92, 164, { f: 0, s: 0.6 }); walkers(c, t * 0.3, 2, 164, 190, 230); } plate(c, 40, 44, '線路の上を、乗客たちが', '#f8e8b0'); if (after(S, t, 'L25', 2)) plate(c, 40, 120, '住民たちが、はしごを', '#f8e8b0');
+    nightBank(c, t, { ladder: after(S, t, 'L25', 2) ? [250, 292] : null }); emu(c, 340, BANK_Y - 10, { cars: 4, lit: true, darkFirst: true }); walkers(c, t, 11, BANK_Y + 2, 10, 300, { shirt: true });
+    if (after(S, t, 'L25', 2)) { person(c, RAIL2, 272, 164, { f: 0, s: 0.6 }); } plate(c, 40, 44, '線路の上を、乗客たちが', '#f8e8b0'); if (after(S, t, 'L25', 2)) plate(c, 40, 120, '住民たちが、はしごを', '#f8e8b0');
     return { z: 1.03, fx: 160, fy: 110 };
   }
 };
@@ -1997,7 +1997,7 @@ const NI = withCuts({
     const b = beat(S, t, ['L27', 'L28', 'PH1', 'L29']);
     if (b === 'L29') { const k = sg(t, at(S, 'L29', 0), lastSe(S)); bgF(c, '#04060c', t); R(c, 0, 150, W, 90, '#0c0c0c'); R(c, 0, 148, W, 3, '#5c5c58'); R(c, 20, 80, 90, 70, '#2c2820'); R(c, 30, 90, 70, 30, '#c8a860'); person(c, RAIL2, 64, 146, { f: -1, s: 0.7, arm: 'up' }); emu(c, lerp(400, 30, k), 148, { cars: 3, lit: true, head: true, flip: true }); signalPost(c, 150, 150, k > 0.6 ? 'R' : 'G', 0.8, t); plate(c, 40, 44, '出発信号機を赤に', '#f8c8c8'); if (after(S, t, 'L29', 2)) plate(c, 150, 68, 'もう通り過ぎていた', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 110 }; }
     if (b === 'L28') { signalBox(c, t, { man: RAIL2, manX: 210, phone: true }); plate(c, 40, 44, '南千住の信号扱所に、電話', '#f8e8b0'); return { z: 1.04, fx: 250, fy: 104 }; }
-    const k = sg(t, at(S, 'L27', 0), lastSe(S)); nightBank(c, t, {}); emu(c, lerp(360, 200, k), BANK_Y + 2, { cars: 4, lit: true, head: true, flip: true });
+    const k = sg(t, at(S, 'L27', 0), lastSe(S)); nightBank(c, t, {}); emu(c, lerp(300, 120, k), BANK_Y + 2, { cars: 4, lit: true, head: true, flip: true });
     plate(c, 40, 44, '上り電車 2000H', '#f8e8b0'); if (after(S, t, 'L27', 2)) plate(c, 40, 68, '9両編成', '#c8d0e0'); if (after(S, t, 'L27', 3)) plate(c, 40, 120, '2分ほど遅れて南千住を出る', '#f8e8b0');
     return { z: 1.03, fx: 220, fy: 100 };
   }
@@ -2012,10 +2012,10 @@ const NJ = {
   draw(c, t, S) {
     const b = beat(S, t, ['L30', 'L31', 'L32', 'L33', 'L34']);
     if (b === 'L34') { bgF(c, '#06060a', t); c.save(); c.strokeStyle = '#8c8c9c'; c.setLineDash([3, 3]); c.strokeRect(80, 70, 160, 50); c.restore(); R(c, 80, 70, 4, 50, '#8c5c48'); R(c, 80, 70, 160, 2, '#8c5c48'); plate(c, 40, 44, '残ったのは、左側の外板だけ', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
-    if (b === 'L33') { junction(c, t, { stage: 3 }); R(c, 258, 88, 10, 44, '#c8c8a8'); for (let i = 0; i < 3; i++) { R(c, 200 - i * 34, 126 + i * 4, 28, 10, '#a8a890'); } R(c, 120, 134, 24, 18, '#5c4c3c'); TX(c, '倉庫', 86, 136, '#c8b890', 16, null); if (after(S, t, 'L33', 2)) plate(c, 40, 44, '2両目から4両目は土手の下へ', '#f8e8b0'); else plate(c, 40, 44, '先頭車は横倒しに', '#f8c8c8'); return { z: 1.03, fx: 200, fy: 110 }; }
+    if (b === 'L33') { junction(c, t, { stage: 3 }); R(c, 258, 88, 10, 44, '#c8c8a8'); for (let i = 0; i < 3; i++) { R(c, 200 - i * 34, 126 + i * 4, 28, 10, '#a8a890'); } R(c, 232, 136, 24, 18, '#5c4c3c'); TX(c, '倉庫', 262, 136, '#c8b890', 16, '#000000'); if (after(S, t, 'L33', 2)) plate(c, 40, 44, '2両目から4両目は土手の下へ', '#f8e8b0'); else plate(c, 40, 44, '先頭車は横倒しに', '#f8c8c8'); return { z: 1.03, fx: 200, fy: 110 }; }
     if (b === 'L32') { const u = sg(t, at(S, 'L32', 0), at(S, 'L32', 0) + 0.9); nightBank(c, t, {}); if (u < 1) { emu(c, lerp(380, 300, u), BANK_Y + 2, { cars: 3, lit: true, head: true, flip: true }); emu(c, 300, BANK_Y + 2, { cars: 2, lit: false, tilt: 0.04 }); }
       flashScreen(c, u >= 1 ? 0.9 * (1 - sg(t, at(S, 'L32', 0) + 0.9, at(S, 'L32', 0) + 2.4)) : 0); if (u >= 1) dim(c, 0.6); if (after(S, t, 'L32', 1)) plate(c, 40, 120, '大勢の乗客を巻きこんだ', '#f8c8c8'); return { z: 1.03, fx: 220, fy: 100 }; }
-    if (b === 'L31') { const k = sg(t, at(S, 'L31', 0), lastSe(S)); bgF(c, '#02030a', t); R(c, 0, 120, W, 120, '#08090a'); const s = 0.6 + k * 1.2; emu(c, 160 + 40 * s, 140, { cars: 1, lit: false }); glow(c, 160, 110, 160, 60, '#f8f0c8', 0.15 + 0.2 * k); flashScreen(c, 0.2 * Math.max(0, Math.sin(t * 20)) * sg(t, at(S, 'L31', 1), at(S, 'L31', 2)), '#f83030'); yearFlash(c, t, at(S, 'L31', 0), '21:43', 216, 10, 'ごろ'); if (after(S, t, 'L31', 2)) plate(c, 40, 120, '非常ブレーキ ― 間に合わない', '#f8c8c8'); return { z: 1.03 + 0.05 * k, fx: 160, fy: 110 }; }
+    if (b === 'L31') { const k = sg(t, at(S, 'L31', 0), lastSe(S)); bgF(c, '#02030a', t); R(c, 0, 120, W, 120, '#08090a'); const s = 0.6 + k * 1.2; emu(c, 160 + 40 * s, 140, { cars: 1, lit: false }); glow(c, 160, 110, 160, 60, '#f8f0c8', 0.15 + 0.2 * k); flashScreen(c, 0.12 * (0.5 + 0.5 * Math.sin(t * 4)) * sg(t, at(S, 'L31', 1), at(S, 'L31', 2)), '#f83030'); yearFlash(c, t, at(S, 'L31', 0), '21:43', 216, 10, 'ごろ'); if (after(S, t, 'L31', 2)) plate(c, 40, 120, '非常ブレーキ ― 間に合わない', '#f8c8c8'); return { z: 1.03 + 0.05 * k, fx: 160, fy: 110 }; }
     const k = sg(t, at(S, 'L30', 0), lastSe(S)); nightBank(c, t, {}); emu(c, lerp(400, 260, k), BANK_Y + 2, { cars: 4, lit: true, head: true, flip: true }); walkers(c, t, 6, BANK_Y + 2, 10, 200, { shirt: true });
     plate(c, 40, 44, '事故を知らないまま', '#f8e8b0'); if (after(S, t, 'L30', 2)) plate(c, 40, 120, '時速およそ80キロ', '#f8c8c8');
     return { z: 1.03, fx: 200, fy: 100 };
@@ -2543,7 +2543,7 @@ function bgmStart(tracks, T0) {
 /* ================= 記録 #045 三河島事故: story plan ================= */
 const EXPR = {};
 const SPEAKERS_EXTRA = { phone: { name: '三河島の信号扱所（電話）', bg: BG_BOX } };
-const HOOK = ['三河島事故', '6分間、上りの線路は止まらなかった'];
+const HOOK = ['三河島事故', '6分間、上りは止められなかった'];
 const PLAN_FULL = [
   { sc: NZ, pre: 0.8, items: ['C0', 1.2, 'C1', 1.4, 'C2', 1.0, 'C3'], tr: 'fromBlack', td: 0.6 },
   { sc: S0, pre: 0.8, items: ['L0'], tr: 'white', td: 1.0 },
@@ -2565,9 +2565,12 @@ const PLAN_FULL = [
 // Short: S1 derailed freight, the local hits it, people walk on the rails → T2 the phone came just too late → T3 six minutes, 80 km/h → S2 "no moonlight… people were walking" loops into S1
 const PLAN_SHORT = [
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.3 },
+  { sc: NC, pre: 0.1, items: ['L8'], tr: 'dither', td: 0.3 },
   { sc: NF, pre: 0.1, items: ['L17'], tr: 'dither', td: 0.3 },
   { sc: NG, pre: 0.1, items: ['L21'], tr: 'dither', td: 0.3 },
-  { sc: SST, pre: 0.1, items: ['T2', 0.2, 'T3'], tr: 'dither', td: 0.3 },
+  { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.3 },
+  { sc: NH, pre: 0.1, items: ['L26'], tr: 'dither', td: 0.3 },
+  { sc: SST, pre: 0.1, items: ['T3'], tr: 'dither', td: 0.3 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
 // TikTok (60-75 s): the short plus the red signal and the conductor's unanswered phone

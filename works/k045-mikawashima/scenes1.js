@@ -107,7 +107,7 @@ function junction(c, t, o = {}) {
   if (st >= 2) { R(c, 230, yD - 5, 40, 10, '#c88c5c'); R(c, 232, yD + 5, 18, 14, '#c88c5c'); } // 2117H: two cars knocked over onto the up line
   if (st >= 3) { const k = o.k3 == null ? 1 : o.k3; R(c, lerp(W + 10, 262, k), yU - 5, 60, 10, '#c8c8a8'); }
   c.restore();
-  if (o.dist) { L(c, 150, 66, 300, 66, '#f8e8b0'); TX(c, '約475m', 220, 46, '#f8e8b0', 16, null); }
+  if (o.dist) { L(c, 150, 40, 300, 40, '#f8e8b0'); TX(c, '駅から約475m', 196, 20, '#f8e8b0', 16, null); }
 }
 function signalDot(c, x, y, col) { E(c, x, y, 5, 5, '#0a0a0a'); E(c, x, y, 3.5, 3.5, ({ R: '#f83030', Y: '#f8c030', G: '#40e8a0' })[col]); }
 function sparksTop(c, t, x, y) { for (let i = 0; i < 8; i++) { const a = hash(i) * 6.28, r = ((t * 2 + hash(i + 3)) % 1) * 10; P(c, x + Math.cos(a) * r, y + Math.sin(a) * r, '#f8d060'); } }
@@ -204,7 +204,7 @@ function unknownMan(c, t) {
 // a stage microphone and a curtain (the manzai pair)
 function manzaiStage(c, t) {
   VG(c, 0, 0, W, H, ['#3c0c10', '#1c0608']); for (let i = 0; i < 10; i++) R(c, i * 32, 0, 16, 170, '#4c1014'); R(c, 0, 160, W, 80, '#3c2818'); R(c, 0, 160, W, 3, '#5c4028');
-  R(c, 158, 96, 4, 64, '#8c8c8c'); E(c, 160, 92, 6, 8, '#3c3c3c'); E(c, 160, 92, 4, 6, '#5c5c5c'); glow(c, 160, 60, 80, 70, '#f8e8b0', 0.2);
+  R(c, 158, 96, 4, 64, '#8c8c8c'); E(c, 160, 92, 6, 8, '#3c3c3c'); E(c, 160, 92, 4, 6, '#5c5c5c'); c.save(); c.globalAlpha = 0.18; PF(c, [140, 0, 180, 0, 230, 160, 90, 160], '#f8f0d0'); c.restore();
 }
 
 /* ---- cast (1962) ---- */

@@ -1,7 +1,7 @@
 /* ================= 記録 #045 三河島事故: story plan ================= */
 const EXPR = {};
 const SPEAKERS_EXTRA = { phone: { name: '三河島の信号扱所（電話）', bg: BG_BOX } };
-const HOOK = ['三河島事故', '6分間、上りの線路は止まらなかった'];
+const HOOK = ['三河島事故', '6分間、上りは止められなかった'];
 const PLAN_FULL = [
   { sc: NZ, pre: 0.8, items: ['C0', 1.2, 'C1', 1.4, 'C2', 1.0, 'C3'], tr: 'fromBlack', td: 0.6 },
   { sc: S0, pre: 0.8, items: ['L0'], tr: 'white', td: 1.0 },
