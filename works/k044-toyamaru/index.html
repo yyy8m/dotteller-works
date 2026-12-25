@@ -1614,7 +1614,7 @@ function yearFlash(c, t, t0, year, x = 216, y = 10, sub) { if (t > t0) { const k
 function dim(c, a, col = '#06040a') { if (a <= 0) return; c.save(); c.globalAlpha = Math.min(1, a); c.fillStyle = col; c.fillRect(0, 0, W, H); c.restore(); }
 function stamp(c, t, t0, x, y, txt, w = 80, col = '#c81818') { const k = eOut(sg(t, t0, t0 + 0.25)); if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(-0.14); c.scale(2 - k, 2 - k); c.globalAlpha = k; R(c, -w / 2, -16, w, 32, col); R(c, -w / 2 + 3, -13, w - 6, 26, '#f4f0e8'); const s = textSpr(txt, 16, col); c.drawImage(s, Math.round(-s.width / 2), -9); c.restore(); }
 function person(c, st, x, y, o = {}) { blit(c, modFig(st, { f: o.f == null ? -1 : o.f, arm: o.arm || null, expr: o.expr || 'normal', blink: o.blink || 0, k: o.k || '' }), x, y, FIG_AX2, FIG_AY2, { flip: !!o.flip, s: o.s || 1 }); }
-function plate(c, x, y, txt, col = '#f8e8b0', bg = '#000000') { x = Math.max(x, 40); y = Math.max(y, 44); const s = textSpr(txt, 16, col); x = Math.min(x, 284 - s.width); R(c, x - 4, y - 3, s.width + 8, 22, bg); TX(c, txt, x, y, col, 16, null); }
+function plate(c, x, y, txt, col = '#f8e8b0', bg = '#000000') { x = Math.max(x, 40); y = Math.max(y, 44); const s = textSpr(txt, 16, col); x = Math.min(x, 284 - s.width); if (y < 100 && x + s.width > 204) { if (204 - s.width >= 40) x = 204 - s.width; else y = 104; } /* 連絡124: keep plates out of the date card (x 216.., y ..76) */ R(c, x - 4, y - 3, s.width + 8, 22, bg); TX(c, txt, x, y, col, 16, null); }
 function bgF(c, col, t = 0) { c.drawImage(cached('bgF' + col, () => { const [cv, x] = mk(W, H); R(x, 0, 0, W, H, col); const [r0, g0, b0] = hex(col), c2 = 'rgb(' + Math.min(255, r0 + 10) + ',' + Math.min(255, g0 + 10) + ',' + Math.min(255, b0 + 13) + ')'; for (let y = 0; y < H; y += 2) for (let xx = (y >> 1 & 1) * 2; xx < W; xx += 4) R(x, xx, y, 2, 2, c2); return cv; }), 0, 0); glow(c, 160 + Math.sin(t * 0.4) * 40, 100, 150, 90, '#f8e8b0', 0.06); }
 const beat = (S, t, ids) => { let cur = ids[0]; for (const id of ids) if (t > at(S, id, 0) - 0.3) cur = id; return cur; };
 const after = (S, t, id, k = 0) => t > at(S, id, k) - 0.3;
@@ -1880,7 +1880,7 @@ const NB = {
   draw(c, t, S) {
     const b = beat(S, t, ['L3', 'L4']);
     if (b === 'L4') { const k = 0.55 + 0.3 * sg(t, at(S, 'L4', 1), at(S, 'L4', 6)); japanMap(c, t, { k }); plate(c, 40, 34, '函館の気象台の予想', '#f8e8b0'); if (after(S, t, 'L4', 1)) plate(c, 40, 68, '午後3時 青森県の西 約100キロ', '#f8f0c8'); if (after(S, t, 'L4', 4)) plate(c, 40, 120, '夕方5時ごろ 海峡にいちばん近づく', '#f8c8c8'); return { z: 1.03, fx: 200, fy: 100 }; }
-    const k = 0.5 * sg(t, at(S, 'L3', 1), lastSe(S)); japanMap(c, t, { k }); yearFlash(c, t, at(S, 'L3', 0), '9月26日', 216, 10, '1954'); if (after(S, t, 'L3', 3)) plate(c, 40, 102, '未明 九州の南に上陸', '#f8e8b0') /* 連絡124: below the date card */; if (after(S, t, 'L3', 4)) plate(c, 40, 130, '時速110キロで北東へ', '#f8c8c8');
+    const k = 0.5 * sg(t, at(S, 'L3', 1), lastSe(S)); japanMap(c, t, { k }); yearFlash(c, t, at(S, 'L3', 0), '9月26日', 216, 10, '1954'); if (after(S, t, 'L3', 3)) plate(c, 40, 106, '未明 九州の南に上陸', '#f8e8b0') /* 連絡124: below the date card */; if (after(S, t, 'L3', 4)) plate(c, 40, 130, '時速110キロで北東へ', '#f8c8c8');
     return { z: 1.03, fx: 160, fy: 130 };
   }
 };
@@ -1911,7 +1911,7 @@ const ND = {
     if (b === 'L11') { const dk = after(S, t, 'L11', 1); pier(c, t, { up: dk ? 0.15 : 0.3, dark: dk }); if (dk && after(S, t, 'L11', 2)) plate(c, 40, 34, '橋が、上がらない', '#f8c8c8'); if (after(S, t, 'L11', 4)) plate(c, 40, 108, '出航は、見合わせ', '#f8e8b0'); if (dk) plate(c, 200, 68, '停電', '#f8f0c8'); return { z: 1.03, fx: 160, fy: 104 }; }
     if (b === 'L10') { const up = sg(t, at(S, 'L10', 6), at(S, 'L10', 7) + 0.8) * 0.3; pier(c, t, { car: 0.5 + Math.sin(t * 0.8) * 0.03, up }); plate(c, 40, 34, '荷物車の積みこみ', '#f8e8b0'); if (after(S, t, 'L10', 2)) plate(c, 40, 68, '陸奥湾へ逃げこめない', '#f8c8c8'); if (after(S, t, 'L10', 5)) plate(c, 150, 108, '橋を、上げる', '#f8f0c8'); return { z: 1.03, fx: 160, fy: 110 }; }
     pier(c, t, { car: 0.8 }); for (let i = 0; i < 5; i++) person(c, i % 2 ? GI : PAXM[i % 3], 200 + i * 22 - (t * 6 % 22), 160, { f: Math.floor(t * 4 + i) % 4, flip: true, s: 0.8 }); yearFlash(c, t, at(S, 'L9', 0), '15:10', 216, 10, '午後');
-    if (after(S, t, 'L9', 1)) plate(c, 40, 34, '第十一青函丸から', '#f8e8b0'); if (after(S, t, 'L9', 4)) plate(c, 40, 68, 'アメリカ軍の関係者 57人', '#f8f0c8'); if (after(S, t, 'L9', 5)) plate(c, 40, 92, '日本人 119人', '#f8f0c8');
+    if (after(S, t, 'L9', 1)) plate(c, 40, 34, '第十一青函丸から', '#f8e8b0'); if (after(S, t, 'L9', 4)) plate(c, 40, 68, 'アメリカ軍 57人', '#f8f0c8'); if (after(S, t, 'L9', 5)) plate(c, 40, 92, '日本人 119人', '#f8f0c8');
     return { z: 1.03, fx: 160, fy: 110 };
   }
 };
@@ -1937,7 +1937,7 @@ const NF = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L18', 'L19', 'L20']);
-    if (b === 'L20') { if (t < at(S, 'L20', 2) - 0.3) { ferrySea(c, t, { hz: 112, wave: 1, night: true, rain: 1, gust: 1 }); plate(c, 40, 34, '猛烈な風と波', '#f8c8c8'); return { z: 1.04, fx: 160, fy: 110 }; } bayMap(c, t, { wind: true, anchor: [212, 140], drift: 0 }); yearFlash(c, t, at(S, 'L20', 5), '19:01', 216, 10, '錨を下ろす'); plate(c, 40, 34, '錨を下ろして、待つ', '#f8e8b0'); return { z: 1.03, fx: 200, fy: 120 }; }
+    if (b === 'L20') { if (t < at(S, 'L20', 2) - 0.3) { ferrySea(c, t, { hz: 112, wave: 1, night: true, rain: 1, gust: 1 }); plate(c, 40, 34, '猛烈な風と波', '#f8c8c8'); return { z: 1.04, fx: 160, fy: 110 }; } bayMap(c, t, { wind: true, anchor: [212, 140], drift: 0 }); if (t < S.t1 - 0.3) yearFlash(c, t, at(S, 'L20', 5), '19:01', 24, 10, '錨を下ろす'); plate(c, 40, 118, '錨を下ろして、待つ', '#f8e8b0'); return { z: 1.03, fx: 200, fy: 120 }; }
     if (b === 'L19') { const k = sg(t, at(S, 'L19', 3), lastSe(S)); bayMap(c, t, { wind: after(S, t, 'L19', 1), ship: [lerp(268, 236, k), lerp(90, 124, k)] }); plate(c, 40, 34, '南南西の風が、急に', '#f8c8c8'); if (after(S, t, 'L19', 3)) plate(c, 40, 120, '18:55 防波堤を抜ける', '#f8e8b0'); return { z: 1.03, fx: 220, fy: 110 }; }
     const k = sg(t, at(S, 'L18', 0), lastSe(S)); ferrySea(c, t, { hz: 112, wave: 0.3, night: true, x: lerp(140, 200, k) }); yearFlash(c, t, at(S, 'L18', 0), '18:39', 216, 10, '出航'); if (after(S, t, 'L18', 2)) plate(c, 40, 34, '遅れ4便', '#f8e8b0'); if (after(S, t, 'L18', 4)) counterBig(c, t, at(S, 'L18', 4), 40, 60, 1314, '人', '#f8e8b0');
     return { z: 1.03, fx: 160, fy: 110 };
@@ -2245,6 +2245,13 @@ function composeFrame(mode, T) {
       const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; drawHud(f, T, 632, 4); return fc;
     }
     window.__hiddenTxt = S && S.sc.noWin ? [] : (window.__txtScreen || []).filter(r => r[3] > 1 && r[1] < H - 1 && ((st && r[3] > dy + 137) || r[3] > dy + 180 || r[1] < dy - 1)); // scene text hidden by the dialog window or cut at the top (qc.js reports it)
+    window.__uiOverTxt = []; // 連絡124: scene text behind a year card / caption plate drawn on top (qc.js reports it)
+    if (!(S && S.sc.noWin)) for (const u of ui) {
+      let bx = null;
+      if (u[0] === 'year') { const sw = textSpr(String(u[1]), 32, K.ink).width, w2s = u[2] ? textSpr(u[2], 16, K.ink).width : 0, w = Math.max(96, sw + 12, w2s + 12), h = u[2] ? 66 : 50; let x = u[3]; if (w > 96) x -= (w - 96) / 2; x = Math.round(clamp(x, 8, W - 8 - w)); bx = [x, u[4] - 3, x + w, u[4] + h]; }
+      else if (u[0] === 'cap' && u[1] >= u[2] + 0.45) { const w = Math.max(...u[3].map(q => textSpr(q, 16, BR.cream).width)) + 18; bx = [6, u[4], 6 + w, u[4] + u[3].length * 18 + 8]; }
+      if (bx) for (const r of window.__txtScreen || []) { const y1 = r[1] - dy, y2 = r[3] - dy, ox = Math.min(r[2], bx[2]) - Math.max(r[0], bx[0]), oy = Math.min(y2, bx[3]) - Math.max(y1, bx[1]); if (ox > 2 && oy > 2 && y2 > 0) window.__uiOverTxt.push([r[0], y1 + dy, r[2], y2 + dy]); }
+    }
     f.save(); f.scale(2, 2);
     for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], u[4]); else if (u[0] === 'big') bigCap(f, u[1], u[2], u[3], u[4], u[5]); else yearCard(f, u[3], u[4], u[1], u[2]); }
     f.restore();

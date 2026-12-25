@@ -19,7 +19,7 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
       const hist = new Map(); let lum = 0;
       for (let i = 0; i < d.length; i += 4) { const k = (d[i] >> 5) * 64 + (d[i + 1] >> 5) * 8 + (d[i + 2] >> 5); hist.set(k, (hist.get(k) || 0) + 1); lum += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; }
       const n = d.length / 4, top = Math.max(...hist.values()) / n;
-      out.push({ T: +T.toFixed(1), sc: TL.scenes[sceneAt(T)].sc.name, px: Array.from(d.filter((_, i) => i % 16 === 0)), top, lum: lum / n, hid: (window.__hiddenTxt || []).length });
+      out.push({ T: +T.toFixed(1), sc: TL.scenes[sceneAt(T)].sc.name, px: Array.from(d.filter((_, i) => i % 16 === 0)), top, lum: lum / n, hid: (window.__hiddenTxt || []).length, uo: (window.__uiOverTxt || []).length });
     }
     // end card (Muse 連絡35): the final scene must carry the おわり card, and the source line must keep the 4% side margins of 連絡20
     let endc = null; if (typeof SHORT === 'undefined' || !SHORT) { const cr = workCredit(), w16 = textSpr(cr, 16, C.uiB).width, w12 = textSpr(cr, 12, C.uiB).width, k = Math.max(cr.indexOf('「'), 1); const mw = w16 + 24 <= W - 8 ? w16 : w12 + 16 <= W - 8 ? w12 : Math.max(textSpr(cr.slice(0, k), 12, C.uiB).width, textSpr(cr.slice(k), 12, C.uiB).width); endc = { ending: TL.scenes.some(s => s.sc.ending), cr, mw, lim: Math.floor(W * 0.92) }; }
@@ -40,9 +40,10 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
   flag(x => x.top > 0.55 && x.lum >= 12, '同じ色が大半', 6);
   flag(x => x.lum < 12, 'ほぼ真っ黒', 4);
   flag(x => x.hid > 0, '文字が字幕の窓に隠れる／上で切れる', 1);
+  flag(x => x.uo > 0, '文字が日付カード・札の裏に隠れる', 0.5); // 連絡124
   for (const [k, a, z, s] of issues) console.log(`${k}\t${a}〜${z}秒\t${s}`);
   if (outDir) for (const [k, a, , s] of issues) { // hidden text is outlined in red on the saved frame
-    const u = await p.evaluate(T => { const f = composeFrame('wide', T), x = f.getContext('2d'), S = TL.scenes[sceneAt(T)], wd = S.sc.wideDY, dy = wd == null ? WIDE_DY : Math.round(typeof wd === 'function' ? wd(T - S.start, S) : wd); x.strokeStyle = '#ff2020'; x.lineWidth = 3; for (const r of window.__hiddenTxt || []) x.strokeRect(r[0] * 2, (r[1] - dy) * 2, (r[2] - r[0]) * 2, (r[3] - r[1]) * 2); return f.toDataURL(); }, a);
+    const u = await p.evaluate(T => { const f = composeFrame('wide', T), x = f.getContext('2d'), S = TL.scenes[sceneAt(T)], wd = S.sc.wideDY, dy = wd == null ? WIDE_DY : Math.round(typeof wd === 'function' ? wd(T - S.start, S) : wd); x.strokeStyle = '#ff2020'; x.lineWidth = 3; for (const r of [...(window.__hiddenTxt || []), ...(window.__uiOverTxt || [])]) x.strokeRect(r[0] * 2, (r[1] - dy) * 2, (r[2] - r[0]) * 2, (r[3] - r[1]) * 2); return f.toDataURL(); }, a);
     fs.writeFileSync(path.join(outDir, `${k.startsWith('文字') ? 'hid' : 'qc'}_${a}.png`), Buffer.from(u.split(',')[1], 'base64')); }
   console.log(issues.length ? `QC: ${issues.length} 件（画像で確かめ、意図どおりなら OK、そうでなければ直す）` : 'QC: OK');
   await b.close();

@@ -170,6 +170,13 @@ function composeFrame(mode, T) {
       const sub = cineSub(S, tl, st); if (sub && b >= 46) cineText(f, sub, 320, 337, 24); window.__hiddenTxt = []; drawHud(f, T, 632, 4); return fc;
     }
     window.__hiddenTxt = S && S.sc.noWin ? [] : (window.__txtScreen || []).filter(r => r[3] > 1 && r[1] < H - 1 && ((st && r[3] > dy + 137) || r[3] > dy + 180 || r[1] < dy - 1)); // scene text hidden by the dialog window or cut at the top (qc.js reports it)
+    window.__uiOverTxt = []; // 連絡124: scene text behind a year card / caption plate drawn on top (qc.js reports it)
+    if (!(S && S.sc.noWin)) for (const u of ui) {
+      let bx = null;
+      if (u[0] === 'year') { const sw = textSpr(String(u[1]), 32, K.ink).width, w2s = u[2] ? textSpr(u[2], 16, K.ink).width : 0, w = Math.max(96, sw + 12, w2s + 12), h = u[2] ? 66 : 50; let x = u[3]; if (w > 96) x -= (w - 96) / 2; x = Math.round(clamp(x, 8, W - 8 - w)); bx = [x, u[4] - 3, x + w, u[4] + h]; }
+      else if (u[0] === 'cap' && u[1] >= u[2] + 0.45) { const w = Math.max(...u[3].map(q => textSpr(q, 16, BR.cream).width)) + 18; bx = [6, u[4], 6 + w, u[4] + u[3].length * 18 + 8]; }
+      if (bx) for (const r of window.__txtScreen || []) { const y1 = r[1] - dy, y2 = r[3] - dy, ox = Math.min(r[2], bx[2]) - Math.max(r[0], bx[0]), oy = Math.min(y2, bx[3]) - Math.max(y1, bx[1]); if (ox > 2 && oy > 2 && y2 > 0) window.__uiOverTxt.push([r[0], y1 + dy, r[2], y2 + dy]); }
+    }
     f.save(); f.scale(2, 2);
     for (const u of ui) { if (u[0] === 'cap') capPlate(f, u[1], u[2], u[3], u[4]); else if (u[0] === 'big') bigCap(f, u[1], u[2], u[3], u[4], u[5]); else yearCard(f, u[3], u[4], u[1], u[2]); }
     f.restore();

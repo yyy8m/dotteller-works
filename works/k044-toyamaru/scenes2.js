@@ -42,7 +42,7 @@ const NB = {
   draw(c, t, S) {
     const b = beat(S, t, ['L3', 'L4']);
     if (b === 'L4') { const k = 0.55 + 0.3 * sg(t, at(S, 'L4', 1), at(S, 'L4', 6)); japanMap(c, t, { k }); plate(c, 40, 34, '函館の気象台の予想', '#f8e8b0'); if (after(S, t, 'L4', 1)) plate(c, 40, 68, '午後3時 青森県の西 約100キロ', '#f8f0c8'); if (after(S, t, 'L4', 4)) plate(c, 40, 120, '夕方5時ごろ 海峡にいちばん近づく', '#f8c8c8'); return { z: 1.03, fx: 200, fy: 100 }; }
-    const k = 0.5 * sg(t, at(S, 'L3', 1), lastSe(S)); japanMap(c, t, { k }); yearFlash(c, t, at(S, 'L3', 0), '9月26日', 216, 10, '1954'); if (after(S, t, 'L3', 3)) plate(c, 40, 102, '未明 九州の南に上陸', '#f8e8b0') /* 連絡124: below the date card */; if (after(S, t, 'L3', 4)) plate(c, 40, 130, '時速110キロで北東へ', '#f8c8c8');
+    const k = 0.5 * sg(t, at(S, 'L3', 1), lastSe(S)); japanMap(c, t, { k }); yearFlash(c, t, at(S, 'L3', 0), '9月26日', 216, 10, '1954'); if (after(S, t, 'L3', 3)) plate(c, 40, 106, '未明 九州の南に上陸', '#f8e8b0') /* 連絡124: below the date card */; if (after(S, t, 'L3', 4)) plate(c, 40, 130, '時速110キロで北東へ', '#f8c8c8');
     return { z: 1.03, fx: 160, fy: 130 };
   }
 };
@@ -73,7 +73,7 @@ const ND = {
     if (b === 'L11') { const dk = after(S, t, 'L11', 1); pier(c, t, { up: dk ? 0.15 : 0.3, dark: dk }); if (dk && after(S, t, 'L11', 2)) plate(c, 40, 34, '橋が、上がらない', '#f8c8c8'); if (after(S, t, 'L11', 4)) plate(c, 40, 108, '出航は、見合わせ', '#f8e8b0'); if (dk) plate(c, 200, 68, '停電', '#f8f0c8'); return { z: 1.03, fx: 160, fy: 104 }; }
     if (b === 'L10') { const up = sg(t, at(S, 'L10', 6), at(S, 'L10', 7) + 0.8) * 0.3; pier(c, t, { car: 0.5 + Math.sin(t * 0.8) * 0.03, up }); plate(c, 40, 34, '荷物車の積みこみ', '#f8e8b0'); if (after(S, t, 'L10', 2)) plate(c, 40, 68, '陸奥湾へ逃げこめない', '#f8c8c8'); if (after(S, t, 'L10', 5)) plate(c, 150, 108, '橋を、上げる', '#f8f0c8'); return { z: 1.03, fx: 160, fy: 110 }; }
     pier(c, t, { car: 0.8 }); for (let i = 0; i < 5; i++) person(c, i % 2 ? GI : PAXM[i % 3], 200 + i * 22 - (t * 6 % 22), 160, { f: Math.floor(t * 4 + i) % 4, flip: true, s: 0.8 }); yearFlash(c, t, at(S, 'L9', 0), '15:10', 216, 10, '午後');
-    if (after(S, t, 'L9', 1)) plate(c, 40, 34, '第十一青函丸から', '#f8e8b0'); if (after(S, t, 'L9', 4)) plate(c, 40, 68, 'アメリカ軍の関係者 57人', '#f8f0c8'); if (after(S, t, 'L9', 5)) plate(c, 40, 92, '日本人 119人', '#f8f0c8');
+    if (after(S, t, 'L9', 1)) plate(c, 40, 34, '第十一青函丸から', '#f8e8b0'); if (after(S, t, 'L9', 4)) plate(c, 40, 68, 'アメリカ軍 57人', '#f8f0c8'); if (after(S, t, 'L9', 5)) plate(c, 40, 92, '日本人 119人', '#f8f0c8');
     return { z: 1.03, fx: 160, fy: 110 };
   }
 };
@@ -99,7 +99,7 @@ const NF = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L18', 'L19', 'L20']);
-    if (b === 'L20') { if (t < at(S, 'L20', 2) - 0.3) { ferrySea(c, t, { hz: 112, wave: 1, night: true, rain: 1, gust: 1 }); plate(c, 40, 34, '猛烈な風と波', '#f8c8c8'); return { z: 1.04, fx: 160, fy: 110 }; } bayMap(c, t, { wind: true, anchor: [212, 140], drift: 0 }); yearFlash(c, t, at(S, 'L20', 5), '19:01', 216, 10, '錨を下ろす'); plate(c, 40, 34, '錨を下ろして、待つ', '#f8e8b0'); return { z: 1.03, fx: 200, fy: 120 }; }
+    if (b === 'L20') { if (t < at(S, 'L20', 2) - 0.3) { ferrySea(c, t, { hz: 112, wave: 1, night: true, rain: 1, gust: 1 }); plate(c, 40, 34, '猛烈な風と波', '#f8c8c8'); return { z: 1.04, fx: 160, fy: 110 }; } bayMap(c, t, { wind: true, anchor: [212, 140], drift: 0 }); if (t < S.t1 - 0.3) yearFlash(c, t, at(S, 'L20', 5), '19:01', 24, 10, '錨を下ろす'); plate(c, 40, 118, '錨を下ろして、待つ', '#f8e8b0'); return { z: 1.03, fx: 200, fy: 120 }; }
     if (b === 'L19') { const k = sg(t, at(S, 'L19', 3), lastSe(S)); bayMap(c, t, { wind: after(S, t, 'L19', 1), ship: [lerp(268, 236, k), lerp(90, 124, k)] }); plate(c, 40, 34, '南南西の風が、急に', '#f8c8c8'); if (after(S, t, 'L19', 3)) plate(c, 40, 120, '18:55 防波堤を抜ける', '#f8e8b0'); return { z: 1.03, fx: 220, fy: 110 }; }
     const k = sg(t, at(S, 'L18', 0), lastSe(S)); ferrySea(c, t, { hz: 112, wave: 0.3, night: true, x: lerp(140, 200, k) }); yearFlash(c, t, at(S, 'L18', 0), '18:39', 216, 10, '出航'); if (after(S, t, 'L18', 2)) plate(c, 40, 34, '遅れ4便', '#f8e8b0'); if (after(S, t, 'L18', 4)) counterBig(c, t, at(S, 'L18', 4), 40, 60, 1314, '人', '#f8e8b0');
     return { z: 1.03, fx: 160, fy: 110 };
