@@ -42,7 +42,7 @@ const NB = {
   draw(c, t, S) {
     const b = beat(S, t, ['L3', 'L4']);
     if (b === 'L4') { const k = 0.55 + 0.3 * sg(t, at(S, 'L4', 1), at(S, 'L4', 6)); japanMap(c, t, { k }); plate(c, 40, 34, '函館の気象台の予想', '#f8e8b0'); if (after(S, t, 'L4', 1)) plate(c, 40, 68, '午後3時 青森県の西 約100キロ', '#f8f0c8'); if (after(S, t, 'L4', 4)) plate(c, 40, 120, '夕方5時ごろ 海峡にいちばん近づく', '#f8c8c8'); return { z: 1.03, fx: 200, fy: 100 }; }
-    const k = 0.5 * sg(t, at(S, 'L3', 1), lastSe(S)); japanMap(c, t, { k }); yearFlash(c, t, at(S, 'L3', 0), '9月26日', 216, 10, '1954'); if (after(S, t, 'L3', 3)) plate(c, 40, 34, '未明 九州の南に上陸', '#f8e8b0'); if (after(S, t, 'L3', 4)) plate(c, 40, 120, '時速110キロで北東へ', '#f8c8c8');
+    const k = 0.5 * sg(t, at(S, 'L3', 1), lastSe(S)); japanMap(c, t, { k }); yearFlash(c, t, at(S, 'L3', 0), '9月26日', 216, 10, '1954'); if (after(S, t, 'L3', 3)) plate(c, 40, 102, '未明 九州の南に上陸', '#f8e8b0') /* 連絡124: below the date card */; if (after(S, t, 'L3', 4)) plate(c, 40, 130, '時速110キロで北東へ', '#f8c8c8');
     return { z: 1.03, fx: 160, fy: 130 };
   }
 };
