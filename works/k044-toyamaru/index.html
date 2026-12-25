@@ -239,6 +239,7 @@ function glyphA(ch, size) { // alpha (0..255) of one glyph on the pixel grid, w 
 function textSpr(str, size, col) {
   const k = str + '|' + size + '|' + col; let s = _tc.get(k); if (s) return s;
   if (_tc.size > 400) _tc.clear();
+  if (size !== 16 && size !== 32 && size !== 24 && window.__sizeLog) window.__sizeLog.add(size + 'px「' + String(str).slice(0, 14) + '」'); // 連絡92: DotGothic16 keeps its shape only at 16 / 32 px (qc.js lists the rest; 24 = the dialog window text on the 640 frame)
   const [mc, mx] = mk(2, 2); mx.font = size + 'px ' + FONT;
   const h = size + 4; let w = Math.max(1, Math.ceil(mx.measureText(str).width) + 2);
   { let px = 0; for (const ch of str) { const gA = glyphA(ch, size); w = Math.max(w, Math.round(px) + gA.w); px += gA.adv; } }

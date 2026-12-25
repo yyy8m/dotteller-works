@@ -7,6 +7,11 @@ const fs = require('fs'), path = require('path');
 (async () => {
   const [html, mode, out, fpsArg, tailArg] = process.argv.slice(2);
   const fps = +(fpsArg || 30), tail = +(tailArg || 8), lead = 0.5;
+  if (mode === 'wide' && !process.env.QC_SKIP) { // 連絡92: no wide export without a passing qc.js on this exact index.html
+    const ok = path.join(path.dirname(html), 'build', 'qc_ok.json'), h = require('crypto').createHash('sha1').update(fs.readFileSync(html)).digest('hex');
+    let j = null; try { j = JSON.parse(fs.readFileSync(ok, 'utf8')); } catch (e) {}
+    if (!j || j.sha1 !== h) { console.error('qc.js が未実行か、その後に index.html が変わっています。先に node engine/tools/qc.js ' + html + ' を実行し、文字の問題を0件にしてください（緊急時のみ QC_SKIP=1）'); process.exit(2); }
+  }
   const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
   const b = await chromium.launch({ proxy });
   const p = await b.newPage();
