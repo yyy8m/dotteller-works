@@ -1672,7 +1672,7 @@ function tohokuMap(c, t, o = {}) {
     PF(x, [120, 40, 150, 34, 176, 44, 214, 40, 236, 60, 246, 100, 244, 140, 232, 176, 220, 200, 180, 220, 160, 196, 150, 160, 140, 120, 130, 80], '#2c4c34');
     PF(x, [110, 0, 170, 0, 176, 30, 150, 38, 118, 30], '#2c4c34');
     for (let i = 0; i < 40; i++) P(x, 130 + hash(i) * 110, 50 + hash(i + 4) * 150, '#3c5c40'); return cv; }), 0, 0);
-  if (o.route) { c.save(); c.globalAlpha = 0.35; PF(c, [166, -10, 182, -10, 190, 240, 174, 240], '#c8d0e0'); c.restore(); L(c, 174, -10, 182, 240, '#e8ecf4'); TX(c, 'J11L', 128, 96, '#e8ecf4', 16, '#000000'); }
+  if (o.route) { c.save(); c.globalAlpha = 0.35; PF(c, [166, -10, 182, -10, 190, 240, 174, 240], '#c8d0e0'); c.restore(); L(c, 174, -10, 182, 240, '#e8ecf4'); TX(c, 'J11L', 64, 96, '#e8ecf4', 16, '#000000'); }
   if (o.belief) { c.save(); c.setLineDash([4, 4]); c.strokeStyle = '#f8c060'; c.lineWidth = 2; c.beginPath(); c.moveTo(200, 50); c.lineTo(206, 150); c.stroke(); c.restore(); }
   if (o.area) { c.save(); c.strokeStyle = '#f86040'; c.lineWidth = 2; c.globalAlpha = 0.8 + 0.2 * Math.sin(t * 4); c.strokeRect(150, 70, 44, 40); c.restore(); }
   for (const [nm, [px, py]] of Object.entries(MAPP)) { if (py < 0 || (o.only && !o.only.includes(nm))) continue; E(c, px, py, 2.5, 2.5, nm === '岩手山' ? '#c8c0b0' : '#f8f0d8'); }
@@ -1715,7 +1715,7 @@ function cockpit(c, t, o = {}) {
   PF(c, [0, 0, 320, 0, 320, 30, 250, 40, 160, 34, 70, 40, 0, 30], '#2c2c30'); PF(c, [0, 120, 70, 96, 250, 96, 320, 120, 320, 240, 0, 240], '#3c3c40');
   R(c, 60, 34, 6, 70, '#2c2c30'); R(c, 254, 34, 6, 70, '#2c2c30'); R(c, 157, 34, 6, 64, '#2c2c30');
   for (let i = 0; i < 10; i++) { E(c, 90 + i * 16, 110, 5, 5, '#141414'); E(c, 90 + i * 16, 110, 3, 3, '#e8e8d8'); }
-  R(c, 100, 130, 40, 6, '#1c1c1c'); R(c, 116, 124, 8, 30, '#1c1c1c'); R(c, 180, 130, 40, 6, '#1c1c1c'); R(c, 196, 124, 8, 30, '#1c1c1c');
+  for (const yx of [120, 200]) { c.save(); c.strokeStyle = '#1c1c1c'; c.lineWidth = 5; c.beginPath(); c.arc(yx, 136, 14, Math.PI * 0.9, Math.PI * 2.1); c.stroke(); c.restore(); R(c, yx - 3, 136, 6, 30, '#1c1c1c'); }
   if (o.key) { const on = o.key; R(c, 104, 128, 6, 4, on ? '#f84040' : '#5c1c1c'); if (on) glow(c, 107, 130, 16, 10, '#f86060', 0.5); }
 }
 /* ---- radio waves spreading from (x, y) ---- */
@@ -1724,7 +1724,7 @@ function waves(c, t, x, y, col = '#f8e060', n = 4) { for (let i = 0; i < n; i++)
 function paddy(c, t, k) {
   VG(c, 0, 0, W, 130, ['#4c84c8', '#a8c8e0']); PF(c, [0, 120, 80, 104, 160, 112, 240, 100, 320, 110, 320, 130, 0, 130], '#3c5c44');
   for (let i = 0; i < 6; i++) { R(c, 0, 130 + i * 12, W, 11, i % 2 ? '#5c8c3c' : '#4c7c34'); } R(c, 230, 116, 50, 14, '#8c7c6c'); R(c, 226, 112, 58, 5, '#5c4c3c');
-  const px = 150 + Math.sin(t * 0.8) * 8, py = lerp(30, 120, k); PF(c, [px - 24, py, px - 18, py - 12, px, py - 16, px + 18, py - 12, px + 24, py], '#f0f0f0'); for (const dx of [-22, -8, 8, 22]) L(c, px + dx, py, px, py + 20, '#c8c8c8'); person(c, PIL_T, px, py + 36, { f: -1, s: 0.5 });
+  const px = 150 + Math.sin(t * 0.8) * 8, py = lerp(50, 104, k); PF(c, [px - 24, py, px - 18, py - 12, px, py - 16, px + 18, py - 12, px + 24, py], '#f0f0f0'); for (const dx of [-22, -8, 8, 22]) L(c, px + dx, py, px, py + 20, '#c8c8c8'); person(c, PIL_T, px, py + 36, { f: -1, s: 0.5 });
 }
 /* ---- an office: a big map sheet on the desk with NO route lines, three officers approving it in turn (o.n of them) ---- */
 function officeMap(c, t, o = {}) {
@@ -1811,9 +1811,9 @@ const NA = {
   draw(c, t, S) {
     const b = beat(S, t, ['L1', 'L2', 'L3']);
     if (b === 'L3') { tohokuMap(c, t, { route: true, labels: [['函館', 8, 4]], only: ['函館', '盛岡', '松島'] }); plate(c, 40, 44, 'ジェットルート', '#e8ecf4'); return { z: 1.03, fx: 180, fy: 100 }; }
-    if (b === 'L2') { controlBoard(c, t); plate(c, 40, 44, '航空路のレーダーは、まだない', '#f8c8c8'); if (after(S, t, 'L2', 2)) plate(c, 40, 128, '位置の知らせで、地図の上を', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 96 }; }
+    if (b === 'L2') { controlBoard(c, t); plate(c, 40, 44, '航空路のレーダーは、まだない', '#f8c8c8'); if (after(S, t, 'L2', 2)) plate(c, 40, 68, '位置の知らせで、地図の上を', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 96 }; }
     skyHigh(c, t, {}); const u = (t * 0.05) % 1; b727(c, 330 - u * 380, 70, 0.8, { trail: true }); c.save(); c.translate(lerp(-40, 360, (t * 0.03) % 1), 104); R(c, -30, -3, 30, 6, '#e8e4d8'); R(c, -20, 2, 12, 2, '#a8a8a8'); R(c, -32, -10, 6, 8, '#e8e4d8'); for (const px of [-10, -20]) R(c, px, -1, 2, 6, '#5c5c5c'); c.restore();
-    yearFlash(c, t, at(S, 'L1', 0), '1971', 216, 10, ''); if (after(S, t, 'L1', 2)) plate(c, 40, 120, 'ジェット機とプロペラ機が、同じ道を', '#f8e8b0');
+    yearFlash(c, t, at(S, 'L1', 0), '1971', 216, 10, ''); if (after(S, t, 'L1', 2)) plate(c, 56, 120, 'ジェット機もプロペラ機も', '#f8e8b0');
     return { z: 1.02, fx: 160, fy: 90 };
   }
 };
@@ -1840,7 +1840,7 @@ const NC = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L8', 'L9', 'L10', 'L11']);
-    if (b === 'L11') { tohokuMap(c, t, { route: true, belief: after(S, t, 'L11', 2), labels: [['盛岡', 8, -6]], only: ['盛岡', '岩手山', '雫石'] }); plate(c, 40, 44, '教官の思いこみ', '#f8c060'); if (after(S, t, 'L11', 2)) plate(c, 40, 128, 'J11Lは盛岡の市街の上？', '#f8c060'); return { z: 1.04, fx: 190, fy: 100 }; }
+    if (b === 'L11') { tohokuMap(c, t, { route: true, belief: after(S, t, 'L11', 2), labels: [['盛岡', 14, -6]], only: ['盛岡', '岩手山', '雫石'] }); plate(c, 40, 44, '教官の思いこみ', '#f8c060'); if (after(S, t, 'L11', 2)) plate(c, 40, 128, 'J11Lは盛岡の市街の上？', '#f8c060'); return { z: 1.04, fx: 190, fy: 100 }; }
     if (b === 'L10') { tohokuMap(c, t, { route: true, only: ['盛岡', '松島'] }); c.save(); c.globalAlpha = 0.25 + 0.1 * Math.sin(t * 3); PF(c, [158, -10, 190, -10, 198, 240, 166, 240], '#f86040'); c.restore(); plate(c, 40, 44, '飛行制限空域：訓練は禁止', '#f8c8c8'); if (after(S, t, 'L10', 1)) plate(c, 40, 128, '中心線の両側9km', '#f8e8b0'); return { z: 1.03, fx: 180, fy: 100 }; }
     if (b === 'L9') { briefing(c, t, { blank: after(S, t, 'L9', 3), arm: after(S, t, 'L9', 2) }); if (after(S, t, 'L9', 3)) plate(c, 150, 128, '経路と高さの説明は、なし', '#f8c8c8'); else plate(c, 150, 128, '教官31歳・訓練生22歳', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 104 }; }
     const k = sg(t, at(S, 'L8', 1), lastSe(S)); airBase(c, t, [lerp(60, 380, k), lerp(20, 340, k)], k * 40); plate(c, 40, 44, '航空自衛隊 松島基地', '#f8e8b0'); if (after(S, t, 'L8', 1)) plate(c, 40, 68, 'F-86F戦闘機 2機', '#c8d0e0');
@@ -1905,10 +1905,10 @@ const NG = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L24', 'L25', 'L26', 'L27']);
-    if (b === 'L27') { tohokuMap(c, t, { only: ['雫石', '盛岡'], labels: [['雫石', -36, 6]] }); c.save(); c.strokeStyle = '#f8e060'; c.setLineDash([3, 3]); c.strokeRect(166, 90, 24, 24); c.restore(); plate(c, 40, 44, '東西6km・南北6km', '#f8e8b0'); if (after(S, t, 'L27', 2)) plate(c, 40, 128, '81歳の女性がけが', '#f8e8b0'); return { z: 1.08, fx: 178, fy: 100 }; }
+    if (b === 'L27') { tohokuMap(c, t, { only: ['雫石', '盛岡'], labels: [['雫石', 8, -16]] }); c.save(); c.strokeStyle = '#f8e060'; c.setLineDash([3, 3]); c.strokeRect(166, 90, 24, 24); c.restore(); plate(c, 40, 44, '東西6km・南北6km', '#f8e8b0'); if (after(S, t, 'L27', 2)) plate(c, 40, 128, '81歳の女性がけが', '#f8e8b0'); return { z: 1.08, fx: 178, fy: 100 }; }
     if (b === 'L26') { skyHigh(c, t, { ground: true }); const a = t * 0.5; f86(c, 160 + Math.cos(a) * 80, 60 + Math.sin(a) * 10, 0.8, { tilt: Math.sin(a) * 0.2 }); waves(c, t, 160 + Math.cos(a) * 80, 56 + Math.sin(a) * 10, '#f8e060', 3); plate(c, 40, 44, '教官機は上空を回り、知らせ続けた', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 90 }; }
-    if (b === 'L25') { paddy(c, t, sg(t, at(S, 'L25', 0), lastSe(S))); plate(c, 40, 44, '自分の力で抜け出す', '#f8e8b0'); if (after(S, t, 'L25', 2)) plate(c, 40, 68, '雫石駅の近くの田んぼへ', '#c8d0a8'); return { z: 1.03, fx: 160, fy: 96 }; }
-    skyHigh(c, t, { ground: true }); f86(c, 170, 80 + Math.sin(t) * 4, 1.4, { tilt: t * 4, noWing: true }); plate(c, 40, 44, 'きりもみ', '#f8c8c8'); if (after(S, t, 'L24', 2)) plate(c, 40, 120, 'レバーに、手が届かない', '#f8e8b0');
+    if (b === 'L25') { paddy(c, t, sg(t, at(S, 'L25', 0), lastSe(S))); if (after(S, t, 'L25', 2)) plate(c, 40, 120, '雫石駅の近くの田んぼへ', '#c8d0a8'); else plate(c, 40, 120, '自分の力で抜け出す', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 96 }; }
+    skyHigh(c, t, { ground: true }); f86(c, 170, 80 + Math.sin(t) * 4, 1.4, { tilt: t * 4, noWing: true }); plate(c, 40, 44, 'きりもみ', '#f8c8c8'); if (after(S, t, 'L24', 2)) plate(c, 40, 120, '回転の力で、手が動かせない', '#f8e8b0');
     return { z: 1.03, fx: 170, fy: 86 };
   }
 };
@@ -1920,9 +1920,9 @@ const NH = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L28', 'L29', 'L30', 'L31']);
-    if (b === 'L31') { courtRoom(c, t); plate(c, 40, 44, '一審：教官 禁錮4年', '#f8c8c8'); if (after(S, t, 'L31', 1)) plate(c, 40, 68, '訓練生 禁錮2年8か月', '#f8c8c8'); if (after(S, t, 'L31', 2)) plate(c, 40, 128, '二審：訓練生は無罪', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 96 }; }
-    if (b === 'L30') { bgF(c, '#1c1c24', t); person(c, PIL_I, 130, 150, { f: -1, s: 1 }); person(c, PIL_T, 190, 152, { f: -1, s: 0.95 }); plate(c, 40, 44, '33時間後に逮捕・起訴', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 104 }; }
-    if (b === 'L29') { tohokuMap(c, t, { route: true, only: ['雫石'], plane: { x: 178, y: 86, a: SOUTH }, fighters: [[186, 96, 2.2], [168, 104, 0.4]] }); plate(c, 40, 44, '気づくのが、遅れた', '#f8e8b0'); if (after(S, t, 'L29', 3)) plate(c, 40, 128, '旅客機も、直前まで避けなかった', '#f8e8b0'); return { z: 1.08, fx: 178, fy: 92 }; }
+    if (b === 'L31') { courtRoom(c, t); plate(c, 40, 44, '一審：教官 禁錮4年', '#f8c8c8'); if (after(S, t, 'L31', 2)) plate(c, 40, 120, '二審：訓練生は無罪', '#f8e8b0'); else if (after(S, t, 'L31', 1)) plate(c, 40, 120, '訓練生 禁錮2年8か月', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 96 }; }
+    if (b === 'L30') { bgF(c, '#3c4454', t); R(c, 0, 150, W, 90, '#2c3038'); person(c, PIL_I, 130, 156, { f: -1, s: 1.3 }); person(c, PIL_T, 196, 158, { f: -1, s: 1.25 }); plate(c, 40, 44, '33時間後に逮捕・起訴', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 104 }; }
+    if (b === 'L29') { tohokuMap(c, t, { route: true, only: ['雫石'], plane: { x: 178, y: 86, a: SOUTH }, fighters: [[186, 96, 2.2], [168, 104, 0.4]] }); plate(c, 40, 44, '気づくのが、遅れた', '#f8e8b0'); if (after(S, t, 'L29', 3)) plate(c, 40, 118, '旅客機も、直前まで避けなかった', '#f8e8b0'); return { z: 1.08, fx: 178, fy: 92 }; }
     tohokuMap(c, t, { route: true, area: true, only: ['盛岡', '雫石'], fighters: [[180, 94, SOUTH]] }); plate(c, 40, 44, '第1の原因', '#f8c8c8'); if (after(S, t, 'L28', 2)) plate(c, 40, 128, '訓練空域を外れ、J11Lの中へ', '#f8e8b0');
     return { z: 1.04, fx: 180, fy: 96 };
   }
@@ -1954,7 +1954,7 @@ const NJ = {
   draw(c, t, S) {
     const b = beat(S, t, ['L38', 'L39', 'L40', 'L41', 'L42']);
     if (b === 'L42') { skyHigh(c, t, {}); b727(c, 200 + Math.sin(t * 0.5) * 6, 80, 0.9, { trail: true }); plate(c, 40, 120, '同じような事故は、起きていない', '#f8e8b0'); return { z: 1.02, fx: 160, fy: 90 }; }
-    if (b === 'L41') { radarNet(c, t, sg(t, at(S, 'L41', 0), at(S, 'L41', 3))); yearFlash(c, t, at(S, 'L41', 1), '1991', 216, 10, ''); counterBig(c, t, at(S, 'L41', 1), 40, 120, 17, '基のレーダー', '#80f8b0'); return { z: 1.02, fx: 150, fy: 100 }; }
+    if (b === 'L41') { radarNet(c, t, sg(t, at(S, 'L41', 0), at(S, 'L41', 3))); yearFlash(c, t, at(S, 'L41', 1), '1991', 216, 10, ''); counterBig(c, t, at(S, 'L41', 1), 30, 92, 17, '基のレーダー', '#80f8b0'); return { z: 1.02, fx: 150, fy: 100 }; }
     if (b === 'L40') { courtRoom(c, t); dim(c, 0.4); yearFlash(c, t, at(S, 'L40', 0), '1975', 216, 10, '航空法改正'); plate(c, 40, 44, '訓練は、原則禁止', '#f8e8b0'); if (after(S, t, 'L40', 3)) plate(c, 40, 120, '自衛隊機にも同じ決まり', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 96 }; }
     if (b === 'L39') { tohokuMap(c, t, { route: true, only: ['盛岡'] }); c.save(); c.strokeStyle = '#40e8a0'; c.lineWidth = 2; c.strokeRect(120, 60, 34, 60); c.strokeRect(210, 60, 30, 60); c.restore(); plate(c, 40, 44, '訓練空域と航空路を、分ける', '#40e8a0'); if (after(S, t, 'L39', 2)) plate(c, 40, 128, '防衛庁長官・航空幕僚長が辞任', '#f8e8b0'); return { z: 1.03, fx: 180, fy: 96 }; }
     tohokuMap(c, t, { route: true, area: true, only: ['盛岡'] }); plate(c, 40, 44, 'レーダーなし', '#f8c8c8'); if (after(S, t, 'L38', 1)) plate(c, 40, 128, '訓練空域を横切る航空路', '#f8e8b0');

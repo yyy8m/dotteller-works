@@ -65,7 +65,7 @@ function tohokuMap(c, t, o = {}) {
     PF(x, [120, 40, 150, 34, 176, 44, 214, 40, 236, 60, 246, 100, 244, 140, 232, 176, 220, 200, 180, 220, 160, 196, 150, 160, 140, 120, 130, 80], '#2c4c34');
     PF(x, [110, 0, 170, 0, 176, 30, 150, 38, 118, 30], '#2c4c34');
     for (let i = 0; i < 40; i++) P(x, 130 + hash(i) * 110, 50 + hash(i + 4) * 150, '#3c5c40'); return cv; }), 0, 0);
-  if (o.route) { c.save(); c.globalAlpha = 0.35; PF(c, [166, -10, 182, -10, 190, 240, 174, 240], '#c8d0e0'); c.restore(); L(c, 174, -10, 182, 240, '#e8ecf4'); TX(c, 'J11L', 128, 96, '#e8ecf4', 16, '#000000'); }
+  if (o.route) { c.save(); c.globalAlpha = 0.35; PF(c, [166, -10, 182, -10, 190, 240, 174, 240], '#c8d0e0'); c.restore(); L(c, 174, -10, 182, 240, '#e8ecf4'); TX(c, 'J11L', 64, 96, '#e8ecf4', 16, '#000000'); }
   if (o.belief) { c.save(); c.setLineDash([4, 4]); c.strokeStyle = '#f8c060'; c.lineWidth = 2; c.beginPath(); c.moveTo(200, 50); c.lineTo(206, 150); c.stroke(); c.restore(); }
   if (o.area) { c.save(); c.strokeStyle = '#f86040'; c.lineWidth = 2; c.globalAlpha = 0.8 + 0.2 * Math.sin(t * 4); c.strokeRect(150, 70, 44, 40); c.restore(); }
   for (const [nm, [px, py]] of Object.entries(MAPP)) { if (py < 0 || (o.only && !o.only.includes(nm))) continue; E(c, px, py, 2.5, 2.5, nm === '岩手山' ? '#c8c0b0' : '#f8f0d8'); }
@@ -108,7 +108,7 @@ function cockpit(c, t, o = {}) {
   PF(c, [0, 0, 320, 0, 320, 30, 250, 40, 160, 34, 70, 40, 0, 30], '#2c2c30'); PF(c, [0, 120, 70, 96, 250, 96, 320, 120, 320, 240, 0, 240], '#3c3c40');
   R(c, 60, 34, 6, 70, '#2c2c30'); R(c, 254, 34, 6, 70, '#2c2c30'); R(c, 157, 34, 6, 64, '#2c2c30');
   for (let i = 0; i < 10; i++) { E(c, 90 + i * 16, 110, 5, 5, '#141414'); E(c, 90 + i * 16, 110, 3, 3, '#e8e8d8'); }
-  R(c, 100, 130, 40, 6, '#1c1c1c'); R(c, 116, 124, 8, 30, '#1c1c1c'); R(c, 180, 130, 40, 6, '#1c1c1c'); R(c, 196, 124, 8, 30, '#1c1c1c');
+  for (const yx of [120, 200]) { c.save(); c.strokeStyle = '#1c1c1c'; c.lineWidth = 5; c.beginPath(); c.arc(yx, 136, 14, Math.PI * 0.9, Math.PI * 2.1); c.stroke(); c.restore(); R(c, yx - 3, 136, 6, 30, '#1c1c1c'); }
   if (o.key) { const on = o.key; R(c, 104, 128, 6, 4, on ? '#f84040' : '#5c1c1c'); if (on) glow(c, 107, 130, 16, 10, '#f86060', 0.5); }
 }
 /* ---- radio waves spreading from (x, y) ---- */
@@ -117,7 +117,7 @@ function waves(c, t, x, y, col = '#f8e060', n = 4) { for (let i = 0; i < n; i++)
 function paddy(c, t, k) {
   VG(c, 0, 0, W, 130, ['#4c84c8', '#a8c8e0']); PF(c, [0, 120, 80, 104, 160, 112, 240, 100, 320, 110, 320, 130, 0, 130], '#3c5c44');
   for (let i = 0; i < 6; i++) { R(c, 0, 130 + i * 12, W, 11, i % 2 ? '#5c8c3c' : '#4c7c34'); } R(c, 230, 116, 50, 14, '#8c7c6c'); R(c, 226, 112, 58, 5, '#5c4c3c');
-  const px = 150 + Math.sin(t * 0.8) * 8, py = lerp(30, 120, k); PF(c, [px - 24, py, px - 18, py - 12, px, py - 16, px + 18, py - 12, px + 24, py], '#f0f0f0'); for (const dx of [-22, -8, 8, 22]) L(c, px + dx, py, px, py + 20, '#c8c8c8'); person(c, PIL_T, px, py + 36, { f: -1, s: 0.5 });
+  const px = 150 + Math.sin(t * 0.8) * 8, py = lerp(50, 104, k); PF(c, [px - 24, py, px - 18, py - 12, px, py - 16, px + 18, py - 12, px + 24, py], '#f0f0f0'); for (const dx of [-22, -8, 8, 22]) L(c, px + dx, py, px, py + 20, '#c8c8c8'); person(c, PIL_T, px, py + 36, { f: -1, s: 0.5 });
 }
 /* ---- an office: a big map sheet on the desk with NO route lines, three officers approving it in turn (o.n of them) ---- */
 function officeMap(c, t, o = {}) {
