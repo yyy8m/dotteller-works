@@ -217,6 +217,15 @@ def pages(tok):
         print('page:', res['title'], res['url'])
 
 
+def qc_gate(work):
+    """連絡92: refuse to upload a main video unless qc.js passed the same index.html (build/qc_ok.json with a matching sha1)"""
+    import hashlib
+    ok = os.path.join(work, 'build', 'qc_ok.json'); html = os.path.join(work, 'index.html')
+    if not os.path.exists(ok): sys.exit('QC の合格記録がありません（node engine/tools/qc.js %s を先に）' % html)
+    h = hashlib.sha1(open(html, 'rb').read()).hexdigest()
+    if json.load(open(ok, encoding='utf-8')).get('sha1') != h: sys.exit('index.html が QC のあとで変わっています（qc.js をもう一度）')
+
+
 def youtube(work, tok):
     pub = json.load(open(os.path.join(work, 'publish.json'), encoding='utf-8'))['youtube']
     state = load_state(work)
@@ -224,6 +233,7 @@ def youtube(work, tok):
         key = 'youtube_' + v['kind']
         if state.get(key):
             print('skip (already uploaded):', v['kind'], state[key]); continue
+        if v['kind'] == 'main': qc_gate(work)
         path = os.path.join(work, v['video'])
         L0 = links(state); need_chapters(v['description'], L0)
         meta = {'snippet': {'title': v['title'], 'description': fill(v['description'], L0), 'tags': v['tags'], 'categoryId': '1', 'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'},
@@ -427,6 +437,7 @@ def replace_video(work, kind):
     it = cur['items'][0]; sn, st = it['snippet'], it['status']
     if st.get('privacyStatus') == 'public': sys.exit('すでに公開済みです: ' + old_url)
     path = os.path.join(work, [v for v in pub['youtube'] if v['kind'] == kind][0]['video'])
+    if kind == 'main': qc_gate(work)
     meta = {'snippet': {k: sn[k] for k in ('title', 'description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn},
             'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'embeddable': st.get('embeddable', True)}}
     if os.environ.get('REPLACE_NO_SCHEDULE'): print('予約なしで上げます（Muse が再QC後に予約する：連絡121）', file=sys.stderr)
