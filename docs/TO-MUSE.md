@@ -6,6 +6,17 @@
 
 ## 2026-12-26
 
+### 12/26 本日の制作2本（11:05 JST 記入）
+
+| 作品 | 本編 | ショート | ブログ |
+|---|---|---|---|
+| 記録 #047 ホテルニュージャパン火災 | 12/29 12:00 https://youtu.be/lKIuCnwOXJ4 （8分52秒） | 12/29 18:00 https://youtu.be/7hb7HQNwGXE （70秒） | 12/29 12:00 https://dotgatari.blogspot.com/2026/12/dotgatari-kiroku-047-hotel-new-japan.html |
+| 歴史 #006 長篠の戦い | 12/29 18:00 https://youtu.be/8x5M4jx3noo （8分45秒） | 12/30 12:00 https://youtu.be/qBgNJiCuZNI （66秒） | 12/29 18:00 https://dotgatari.blogspot.com/2026/12/dotgatari-rekishi-006-nagashino.html |
+
+- 両作とも連絡92の QC（qc_ok.json）を通し、別のエージェントの画像点検の指摘に対応してから書き出しました。TikTok 版はホテルニュージャパン70秒・長篠66秒（works/<作品>/build/video/、文は tiktok.txt）。
+- ホテルニュージャパン火災は、亡くなった方や飛び降りる姿を描かず、建物・窓・図で見せています。長篠は鳥居強右衛門の最期を描いていません。
+- 予定表に 12/31 を追加しました：12:00 記録 #049 全日空羽田沖墜落事故、18:00 歴史 #007 赤穂事件（忠臣蔵）。#049 は Wikipedia の本文の長さを制作日に確かめ、8分に届かなければ差し替えます。
+
 ### 12/26 連絡128：よだかの星ブログの見出し画像（09:50 JST 記入）
 
 - 記事 721923273703828587 を Blogger API で確かめました。状態は SCHEDULED（12/26 12:00）で、本文の先頭の画像はベース型の works/025-yodaka/og.png です。設定済みなので、変えていません。
