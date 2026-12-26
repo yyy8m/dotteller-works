@@ -28,7 +28,7 @@ const KZ = {
       if (!after(S, t, 'O2', 6)) { fenceView(c, t, { guns: after(S, t, 'O2', 5) }); const L = [[1, '川'], [2, '土の壁'], [3, '木の柵'], [5, '鉄砲']]; let y = 44; for (const [k, s] of L) if (after(S, t, 'O2', k)) { plate(c, 40, y, s, '#f8e8b0'); y += 24; } return { z: 1.03, fx: 120, fy: 110 }; }
       fenceView(c, t, { guns: true, fire: true, smoke: 1 }); plate(c, 40, 44, '昼過ぎまで', '#f8e8b0'); if (after(S, t, 'O2', 8)) plate(c, 40, 68, '名だたる重臣を、失う', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 100 };
     }
-    if (!after(S, t, 'O1', 4)) { dateCard(c, t, '5月21日', '1575年　三河・設楽原', { era: '天正3年' }); return { z: 1.03 + 0.03 * sg(t, 0, at(S, 'O1', 4)), fx: 160, fy: 88 }; }
+    if (!after(S, t, 'O1', 4)) { dateCard(c, t, '5月21日', '1575年　設楽原', { era: '天正3年' }); return { z: 1.03 + 0.03 * sg(t, 0, at(S, 'O1', 4)), fx: 160, fy: 88 }; }
     fenceView(c, t, { riders: 0.35 + 0.5 * sg(t, at(S, 'O1', 4), lastSe(S) + 0.5) }); plate(c, 40, 44, '武田勝頼の軍勢', '#f8c8a8');
     return { z: 1.04, fx: 200, fy: 120 };
   }
