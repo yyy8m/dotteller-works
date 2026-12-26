@@ -1,0 +1,2 @@
+function THUMB(c, t) { thumbBigFace(c, { face: katsuFace({ grim: true }), s: 3.5, rim: '#f86040', rimA: 0.45, title: ['武田勝頼', '長篠の戦い'], hook: '三段撃ちは、本当か', hookT: '三段撃ちは本当か', bg: ['#0c0806', '#4c1c10'] }, t); }
+function THUMB_B(c, t) { thumbBigFace(c, { face: nobuFace({}), s: 3.5, rim: '#f8c040', rimA: 0.4, title: ['織田信長', '長篠の戦い'], hook: '鉄砲3千丁の謎', hookT: '鉄砲3千丁の謎', bg: ['#0c0806', '#3c2c0c'] }, t); }
