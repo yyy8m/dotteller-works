@@ -32,7 +32,8 @@ const PLAN_SHORT = [
   { sc: KH, pre: 0.1, items: ['L23'], tr: 'dither', td: 0.3 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
-const PLAN_TIKTOK = PLAN_SHORT;
+// TikTok (60-75 s): the short without the 1:13 stop line
+const PLAN_TIKTOK = PLAN_SHORT.map(p => p.sc === KD ? Object.assign({}, p, { items: ['L9'] }) : p);
 const PLAN = TIKTOK ? PLAN_TIKTOK : SHORT ? PLAN_SHORT : PLAN_FULL;
 const EVW = ev0 => (t, ...a) => { if (t < 1e8) ev0(t, ...a); };
 KZ.sfx = (S, ev0) => { const ev = EVW(ev0); ev(0.2, 'wind', 3); if (S.t1 < 1e8) { ev(S.t1 + 0.3, 'crackle', 2); ev(at(S, 'C1', 1), 'heart'); } if (S.t2 < 1e8) { ev(S.t2 + 0.2, 'snap'); ev(S.t2 + 0.5, 'thud'); } if (S.t3 < 1e8) ev(at(S, 'C3', 1), 'sting'); };
