@@ -56,12 +56,17 @@ function thumbBigFace(c, o, t = 0) {
   const tl = o.title || [WORK.title]; let y = 12;
   const tmax = o.tmax || 160; tl.forEach(line => { const sz = thumbFit(line, tmax, 48); thumbText(c, line, 20, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 8; });
   // 連絡104/113: the red hook band sits at the bottom-left (fixed, not right under the title)
-  if (o.hook) { const sz = thumbFit(o.hook, o.hmax || Math.max(tmax, 176), 24), hw = thumbW(o.hook, sz), hy = TH - sz - 8 - 14; R(c, 14, hy, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, hy + 4, sz, o.hcol || '#ffffff', '#000000', 2); }
-  thumbSeries(c);
+  let hy = TH - 14, hw = 0;
+  if (o.hook) { const sz = thumbFit(o.hook, o.hmax || Math.max(tmax, 176), 24); hw = thumbW(o.hook, sz); hy = TH - sz - 8 - 14; R(c, 14, hy, hw + 12, sz + 8, o.hbg || '#b01010'); thumbText(c, o.hook, 20, hy + 4, sz, o.hcol || '#ffffff', '#000000', 2); }
+  thumbSeries(c, y, hy, hw);
 }
 /* 連絡104/113: the series number at the bottom-right, raised and pulled in so YouTube's duration badge (bottom-right corner) never covers it */
-function thumbSeries(c) {
-  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16), x = TW - lw - 18, y = TH - 50;
+/* 連絡129/131: the number must not sit on the face (it used to touch the chin at the bottom-right). It now goes on the darkened
+   left side: just above the red hook band when the title leaves room, otherwise on the hook band's row, right after it. */
+function thumbSeries(c, titleEnd, hy, hw) {
+  const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16);
+  let x = 19, y = (hy == null ? TH - 14 : hy) - 22;
+  if (titleEnd != null && y < titleEnd) { x = 14 + (hw || 0) + 12 + 10; y = (hy == null ? TH - 36 : hy + 6); }
   R(c, x - 5, y - 2, lw + 10, 20, 'rgba(0,0,0,0.7)'); TX(c, lbl, x, y, BR.cream, 16, null);
 }
 

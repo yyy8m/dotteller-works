@@ -237,7 +237,7 @@ def youtube(work, tok):
         path = os.path.join(work, v['video'])
         L0 = links(state); need_chapters(v['description'], L0)
         meta = {'snippet': {'title': v['title'], 'description': fill(v['description'], L0), 'tags': v['tags'], 'categoryId': '1', 'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'},
-                'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'embeddable': True}}
+                'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True, 'embeddable': True}}  # 連絡129/131: AI使用「はい」・子ども向け「いいえ」
         when = publish_at(work, v['kind'])
         if when:  # scheduled: upload as private, YouTube makes it public at publishAt
             import datetime
@@ -249,6 +249,24 @@ def youtube(work, tok):
         state[key] = 'https://youtu.be/' + res['id']
         save_state(work, state)
         print('youtube', v['kind'], state[key], 'privacy:', res.get('status', {}).get('privacyStatus'), res.get('status', {}).get('publishAt') or '')
+
+
+def aiflag(work, tok=None):
+    """連絡129/131: set AI使用（containsSyntheticMedia）= はい and 子ども向け = いいえ on this work's videos, keeping privacy and publishAt."""
+    tok = tok or token('youtube'); state = load_state(work)
+    for key in ('youtube_main', 'youtube_short'):
+        vid = yt_id(state.get(key) or '')
+        if not vid: continue
+        r, _ = call('GET', f'https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}', tok)
+        if not r.get('items'): print('aiflag: not found', key, vid); continue
+        st = r['items'][0]['status']
+        keep = {k: st[k] for k in ('privacyStatus', 'publishAt', 'embeddable', 'license', 'publicStatsViewable') if k in st}
+        if st.get('containsSyntheticMedia') is True and st.get('madeForKids') is False and st.get('selfDeclaredMadeForKids') is False:
+            print('aiflag: already set', key, vid); continue
+        keep.update(selfDeclaredMadeForKids=False, containsSyntheticMedia=True)
+        res, _ = call('PUT', 'https://www.googleapis.com/youtube/v3/videos?part=status', tok, {'id': vid, 'status': keep})
+        s2 = res.get('status', {})
+        print('aiflag:', key, vid, 'AI:', s2.get('containsSyntheticMedia'), 'kids:', s2.get('selfDeclaredMadeForKids'), s2.get('privacyStatus'), s2.get('publishAt') or '')
 
 
 def tiktok_txt(work, pub, L):
@@ -491,7 +509,8 @@ if __name__ == '__main__':
      'link': lambda: link(os.path.abspath(work)), 'retire': lambda: retire(os.path.abspath(work)),
      'thumb': lambda: thumb(os.path.abspath(work), token('youtube')),
      'thumb_b': lambda: thumb(os.path.abspath(work), token('youtube'), 'thumb_b.png'),
-     'all': lambda: (youtube(os.path.abspath(work), token('youtube')), thumb(os.path.abspath(work), token('youtube')), playlist(os.path.abspath(work)),
+     'aiflag': lambda: aiflag(os.path.abspath(work)),
+     'all': lambda: (youtube(os.path.abspath(work), token('youtube')), aiflag(os.path.abspath(work)), thumb(os.path.abspath(work), token('youtube')), playlist(os.path.abspath(work)),
                      blog(os.path.abspath(work), token('blogger')), link(os.path.abspath(work)), audit()),
      'playlist': lambda: playlist(os.path.abspath(work)), 'reschedule': lambda: reschedule(os.path.abspath(work)),
      'audit': lambda: audit(), 'blogsync': lambda: blogsync(), 'replace_short': lambda: replace_short(os.path.abspath(work)), 'replace_main': lambda: replace_video(os.path.abspath(work), 'main')}[what]()
