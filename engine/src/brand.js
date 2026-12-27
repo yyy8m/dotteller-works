@@ -101,14 +101,24 @@ function drawTitle(t, fade) {
    tall: a big hook line on top, the scene cropped around the camera focus filling the width, large subtitles below. */
 const FRAME = {};
 function wrapJa(str, n) { // wrap into lines of at most n characters, keeping punctuation off line starts
+  // 2026-12-12: never inside a number or between a number and its unit (天正10年6／月2 was split)
+  // 2026-12-27 連絡129: break after 、。 when there is one in the line, otherwise after a particle/okurigana that is followed by a new word
+  //   (kanji, katakana, 「…), never inside a hiragana run (まで／に). n is a hard limit (the tall 32px line is exactly 10 wide); a 1–2 character
+//   tail is avoided by breaking a little earlier
   const out = []; let cur = '';
-  // 2026-12-12: break after 、。 near the end of a line when there is one, and never inside a number or between a number and its unit (天正10年6／月2 was split)
-  const num = ch => /[0-9０-９]/.test(ch), unit = ch => /[年月日時分秒人万千百十歳km%]/.test(ch);
+  const num = ch => /[0-9０-９]/.test(ch || ''), unit = ch => /[年月日時分秒人万千百十歳km%]/.test(ch || '');
+  const hira = ch => /[ぁ-ゖー]/.test(ch || ''), word = ch => /[一-龥々ァ-ヶ「『0-9０-９A-Za-z]/.test(ch || '');
   for (let i = 0; i < str.length; i++) {
-    cur += str[i]; if (cur.length < n || (i + 1 < str.length && KINSOKU.includes(str[i + 1]))) continue;
-    let cut = cur.length; const p = Math.max(cur.lastIndexOf('、'), cur.lastIndexOf('。'));
-    if (i + 1 < str.length && p >= n - 6 && p < cur.length - 1) cut = p + 1;
-    else while (cut > n - 4 && cut < cur.length + 1 && i + 1 < str.length && (num(cur[cut - 1]) && (num(str[i + 1 - (cur.length - cut)]) || unit(str[i + 1 - (cur.length - cut)])))) cut--;
+    cur += str[i]; const rest = str.slice(i + 1);
+    if (!rest) break;
+    if (cur.length < n || KINSOKU.includes(rest[0])) continue;
+    const top = rest.length <= 2 ? cur.length - (3 - rest.length) : cur.length;    // leave at least 3 characters for the last line
+    const at = k => k < cur.length ? cur[k] : rest[k - cur.length];
+    let cut = -1; const p = Math.max(cur.lastIndexOf('、'), cur.lastIndexOf('。'));
+    if (p >= Math.ceil(n * 0.3) && p < top - 1) cut = p + 1;
+    if (cut < 0) for (let k = top; k >= Math.ceil(n * 0.5); k--) if (hira(cur[k - 1]) && word(at(k))) { cut = k; break; }
+    if (cut < 0) for (let k = top; k >= Math.ceil(n * 0.5); k--) if (!hira(cur[k - 1]) && hira(at(k)) === false && !(num(cur[k - 1]) && (num(at(k)) || unit(at(k))))) { cut = k; break; }
+    if (cut < 0) { cut = top; while (cut > n - 4 && num(cur[cut - 1]) && (num(at(cut)) || unit(at(cut)))) cut--; }
     out.push(cur.slice(0, cut)); cur = cur.slice(cut);
   }
   if (cur) out.push(cur); return out;
