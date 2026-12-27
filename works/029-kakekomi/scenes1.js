@@ -61,7 +61,7 @@ function anohitoFace(o = {}) {
 const SPEAKERS_EXTRA = { otoko: { name: '男', bg: ['#140c08', '#4c3020'] }, anohito: { name: 'あの人', bg: ['#1c1810', '#6c5c3c'] } };
 const PORTRAITS = { otoko: p => withMouth('pmot', otokoFace({ blink: p.blink }), p, 24, 30), anohito: p => withMouth('pman', anohitoFace({ blink: p.blink }), p, 24, 30) };
 // a close-up of a face, big, in the middle of the scene (for the man's outbursts)
-function bigFace(c, t, face, x = 160, y = 96, s = 2.4) { const br = Math.round(Math.sin(t * 2) * 0.6); blit(c, face, x, y + br, 24, 24, { s }); }
+function bigFace(c, t, face, x = 160, y = 96, s = 2.4) { const br = Math.round(Math.sin(t * 2) * 0.6); blit(c, face, x, y + 14 + br, 24, 24, { s }); }
 
 /* ---- places ---- */
 function nightSky(c, t, o = {}) { VG(c, 0, 0, W, 150, o.col || ['#02030c', '#0c1028', '#1c1c34']); for (let i = 0; i < 40; i++) { const tw = 0.5 + 0.5 * Math.sin(t * 2 + i); if (tw > 0.3) P(c, hash(i) * W, hash(i + 9) * 110, i % 5 ? '#8c8ca8' : '#e8e8f8'); } if (o.moon) { E(c, o.moon[0], o.moon[1], 12, 12, '#f0ecd8'); glow(c, o.moon[0], o.moon[1], 40, 40, '#f0ecd8', 0.12); } }

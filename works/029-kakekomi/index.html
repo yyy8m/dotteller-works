@@ -1668,7 +1668,7 @@ function anohitoFace(o = {}) {
 const SPEAKERS_EXTRA = { otoko: { name: '男', bg: ['#140c08', '#4c3020'] }, anohito: { name: 'あの人', bg: ['#1c1810', '#6c5c3c'] } };
 const PORTRAITS = { otoko: p => withMouth('pmot', otokoFace({ blink: p.blink }), p, 24, 30), anohito: p => withMouth('pman', anohitoFace({ blink: p.blink }), p, 24, 30) };
 // a close-up of a face, big, in the middle of the scene (for the man's outbursts)
-function bigFace(c, t, face, x = 160, y = 96, s = 2.4) { const br = Math.round(Math.sin(t * 2) * 0.6); blit(c, face, x, y + br, 24, 24, { s }); }
+function bigFace(c, t, face, x = 160, y = 96, s = 2.4) { const br = Math.round(Math.sin(t * 2) * 0.6); blit(c, face, x, y + 14 + br, 24, 24, { s }); }
 
 /* ---- places ---- */
 function nightSky(c, t, o = {}) { VG(c, 0, 0, W, 150, o.col || ['#02030c', '#0c1028', '#1c1c34']); for (let i = 0; i < 40; i++) { const tw = 0.5 + 0.5 * Math.sin(t * 2 + i); if (tw > 0.3) P(c, hash(i) * W, hash(i + 9) * 110, i % 5 ? '#8c8ca8' : '#e8e8f8'); } if (o.moon) { E(c, o.moon[0], o.moon[1], 12, 12, '#f0ecd8'); glow(c, o.moon[0], o.moon[1], 40, 40, '#f0ecd8', 0.12); } }
@@ -1734,7 +1734,7 @@ const JZ = {
     if (t > S.t3) { bgF(c, '#06040a', t); bigFace(c, t, otokoFace({ grim: true }), 160, 100, 2.6); plate(c, 40, 44, 'なぜ、師を売るのか', '#f8c8a0'); return { z: 1.03 + 0.04 * sg(t, S.t3, S.dur), fx: 160, fy: 100 }; }
     if (t > S.t2) { hall(c, t, { arm: 'point' }); plate(c, 40, 44, '居所を、知っている', '#f8e8b0'); if (after(S, t, 'C2', 2)) plate(c, 40, 68, 'あの人は、男の師', '#f8c8a0'); return { z: 1.04, fx: 160, fy: 150 }; }
     if (t > S.t1) { hall(c, t, { arm: 'up' }); plate(c, 40, 44, '「あの人は、酷い」', '#f8c8c8'); return { z: 1.04 + 0.03 * sg(t, S.t1, S.t2), fx: 140, fy: 150 }; }
-    office(c, t, {}); const k = sg(t, at(S, 'C0', 1), lastSe(S)); robe(c, OTOKO, lerp(-10, 160, k), 140, { f: step(t), s: 1.3 }); if (after(S, t, 'C0', 0)) plate(c, 40, 44, '夜ふけの役所', '#f8e8b0');
+    office(c, t, {}); const k = sg(t, at(S, 'C0', 1), lastSe(S)); robe(c, OTOKO, lerp(24, 160, k), 140, { f: step(t), s: 1.3 }); if (after(S, t, 'C0', 0)) plate(c, 40, 44, '夜ふけの役所', '#f8e8b0');
     return { z: 1.02, fx: 160, fy: 120 };
   }
 };
@@ -1810,7 +1810,7 @@ const JF = {
     if (b === 'L20') { bgF(c, '#2c2014', t); blit(c, anohitoFace({}), 160, 100, 24, 24, { s: 2.4 }); E(c, 146, 112, 4, 2, 'rgba(232,120,120,0.5)'); E(c, 174, 112, 4, 2, 'rgba(232,120,120,0.5)'); plate(c, 40, 44, '頬は、少し赤らみ', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 100 }; }
     room(c, t, {}); sit(c, ANO, 140, 144, { f: 0, flip: true }); sit(c, DISC[1], 230, 144, { f: 0, flip: true }); sit(c, DISC[3], 260, 146, { f: 0, flip: true });
     if (b === 'L16') { robe(c, MARY, 90, 150, { f: 0, arm: 'reach' }); oilJar(c, 104, 106, {}); plate(c, 40, 44, 'ベタニヤの村', '#f8e8b0'); if (after(S, t, 'L16', 2)) plate(c, 40, 68, '高価な香油の壺', '#f8e8b0'); return { z: 1.03, fx: 140, fy: 150 }; }
-    if (b === 'L17') { kneel(c, MARY, 112, 150, { f: 0 }); oilJar(c, 130, 96, { tilt: 1.4, pour: !after(S, t, 'L17', 2) }); plate(c, 40, 44, '頭に油を注ぎ', '#f8e8b0'); if (after(S, t, 'L17', 2)) plate(c, 40, 68, '髪で、足を拭う', '#f8e8b0'); return { z: 1.05, fx: 130, fy: 160 }; }
+    if (b === 'L17') { kneel(c, MARY, 112, 150, { f: 0 }); oilJar(c, 160, 104, { tilt: -0.9, pour: !after(S, t, 'L17', 2) }); plate(c, 40, 44, '頭に油を注ぎ', '#f8e8b0'); if (after(S, t, 'L17', 2)) plate(c, 40, 68, '髪で、足を拭う', '#f8e8b0'); return { z: 1.05, fx: 130, fy: 160 }; }
     kneel(c, MARY, 112, 150, { f: 0 }); robe(c, OTOKO, 200, 150, { f: 0, arm: b === 'L18' ? 'point' : null, flip: true });
     if (b === 'L18') { plate(c, 40, 44, '「三百デナリもする」', '#f8c8a0'); return { z: 1.04, fx: 170, fy: 150 }; }
     plate(c, 40, 44, '「葬いの備え」', '#f8e8b0'); return { z: 1.04, fx: 140, fy: 150 };
@@ -1847,22 +1847,22 @@ const JH = {
 
 /* ---- JI (the turn): the feast night, the upper room; he washes their feet one by one; the man sobs and repents; his feet washed too — "heaven";
    Peter: "then my hands and head too"; he laughs, then closes his eyes: "if only all were clean" ---- */
-function supper(c, t, o = {}) { room(c, t, { upper: true }); for (let i = 0; i < 6; i++) sit(c, i === 1 ? PETER : DISC[i], 50 + i * 44 + (i > 2 ? 30 : 0), 126, { f: 0, flip: i > 2 }); }
+function supper(c, t, o = {}) { room(c, t, { upper: true }); for (let i = 0; i < 6; i++) sit(c, i === 1 ? PETER : DISC[i], 40 + i * 40 + (i > 2 ? 24 : 0), 126, { f: 0, flip: i > 2 }); }
 const JI = {
   name: '足を洗う', ch: '最後の夜', bgm: 'memory',
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L29', 'L30', 'L31', 'L32', 'L33', 'L34', 'L35', 'L36', 'L37', 'L38', 'L39']);
     if (b === 'L39') { bgF(c, '#06040a', t); bigFace(c, t, otokoFace({ grim: true }), 160, 100, 2.6); dim(c, 0.3 * pk(S, t, 'L39'), '#2c0408'); plate(c, 40, 44, '売ろう。売ろう', '#f8a080'); if (after(S, t, 'L39', 2)) plate(c, 40, 68, '私も、共に死ぬ', '#f8c8c8'); return { z: 1.04 + 0.04 * pk(S, t, 'L39'), fx: 160, fy: 100 }; }
-    if (b === 'L38') { supper(c, t); sit(c, OTOKO, 284, 154, { f: 0, flip: true }); dim(c, 0.35); plate(c, 40, 44, '自分のことだ', '#f8c8c8'); if (after(S, t, 'L38', 2)) plate(c, 40, 68, '心は、変わっていたのに', '#f8e8b0'); return { z: 1.05, fx: 250, fy: 140 }; }
+    if (b === 'L38') { supper(c, t); sit(c, OTOKO, 256, 154, { f: 0, flip: true }); dim(c, 0.35); plate(c, 40, 44, '自分のことだ', '#f8c8c8'); if (after(S, t, 'L38', 2)) plate(c, 40, 68, '心は、変わっていたのに', '#f8e8b0'); return { z: 1.05, fx: 250, fy: 140 }; }
     if (b === 'L37') { bgF(c, '#140c08', t); blit(c, anohitoFace({ sad: true }), 160, 100, 24, 24, { s: 2.4 }); plate(c, 40, 44, '「みんなが潔ければ」', '#f8e8b0'); return { z: 1.04, fx: 160, fy: 100 }; }
     if (b === 'L36') { bgF(c, '#140c08', t); blit(c, anohitoFace({ sad: after(S, t, 'L36', 2) }), 160, 100, 24, 24, { s: 2.4 }); plate(c, 40, 44, '悲しい眼つき', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 100 }; }
     if (b === 'L35') { supper(c, t); kneel(c, ANO, 110, 150, { f: 0, arm: 'reach' }); basin(c, 90, 150); robe(c, PETER, 66, 150, { f: 0, arm: after(S, t, 'L35', 2) ? 'up' : 'point', flip: true }); plate(c, 40, 44, 'ペテロは、拒む', '#f8e8b0'); if (after(S, t, 'L35', 2)) plate(c, 40, 68, '「手も頭も、洗って」', '#f8e8b0'); return { z: 1.04, fx: 100, fy: 160 }; }
     if (b === 'L34') { room(c, t, { upper: true }); glow(c, 160, 120, 140, 90, '#f8f0c8', 0.18 + 0.06 * Math.sin(t * 2)); kneel(c, ANO, 140, 150, { f: 0, arm: 'reach' }); basin(c, 162, 150); sit(c, OTOKO, 190, 144, { f: 0, flip: true }); plate(c, 40, 44, '天国を、見たのかも', '#f8e8b0'); return { z: 1.06, fx: 160, fy: 150 }; }
     if (b === 'L33') { room(c, t, { upper: true }); kneel(c, ANO, 140, 150, { f: 0, arm: 'reach' }); basin(c, 162, 150); sit(c, OTOKO, 190, 144, { f: 0, flip: true }); plate(c, 40, 44, '男の足も、ていねいに', '#f8e8b0'); return { z: 1.05, fx: 160, fy: 160 }; }
     if (b === 'L32') { bgF(c, '#0c0806', t); bigFace(c, t, otokoFace({ tear: true }), 160, 100, 2.4); plate(c, 40, 44, 'おゆるし下さい', '#f8e8b0'); if (after(S, t, 'L32', 2)) plate(c, 40, 68, 'もう今は、いやだ', '#f8c8a0'); return { z: 1.04, fx: 160, fy: 100 }; }
-    if (b === 'L31') { supper(c, t); sit(c, OTOKO, 284, 154, { f: 0, flip: true }); plate(c, 40, 44, '喉に、嗚咽が', '#f8c8a0'); return { z: 1.06, fx: 250, fy: 140 }; }
-    supper(c, t); sit(c, OTOKO, 284, 154, { f: 0, flip: true });
+    if (b === 'L31') { supper(c, t); sit(c, OTOKO, 256, 154, { f: 0, flip: true }); plate(c, 40, 44, '喉に、嗚咽が', '#f8c8a0'); return { z: 1.06, fx: 250, fy: 140 }; }
+    supper(c, t); sit(c, OTOKO, 256, 154, { f: 0, flip: true });
     if (b === 'L30') { const k = sg(t, at(S, 'L30', 1), lastSe(S)); kneel(c, ANO, lerp(70, 180, k), 152, { f: 0, arm: 'reach' }); basin(c, lerp(92, 202, k), 152); plate(c, 40, 44, '上着を脱ぎ、盥に水', '#f8e8b0'); if (after(S, t, 'L30', 2)) plate(c, 40, 68, '弟子の足を、ひとりずつ', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 160 }; }
     sit(c, ANO, 160, 126, { f: 0 }); plate(c, 40, 44, 'お祭りの夜', '#f8e8b0'); if (after(S, t, 'L29', 2)) plate(c, 40, 68, '薄暗い二階座敷', '#f8e8b0');
     return { z: 1.02 + 0.03 * pk(S, t, 'L29'), fx: 160, fy: 140 };
@@ -1877,7 +1877,7 @@ const JJ = {
     const b = beat(S, t, ['L40', 'L41', 'L42']);
     if (b === 'L42') { nightSky(c, t, { moon: [260, 30] }); R(c, 0, 150, W, 90, '#141008'); robe(c, OTOKO, 40 + 260 * sg(t, at(S, 'L42', 2), lastSe(S)), 150, { f: step(t * 1.6), s: 1.2 }); plate(c, 40, 44, '「速かに為せ」', '#f8c8a0'); if (after(S, t, 'L42', 2)) plate(c, 40, 68, '男は、走った', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 150 }; }
     if (b === 'L41') { room(c, t, { upper: true }); sit(c, ANO, 140, 144, { f: 0, arm: 'reach' }); sit(c, OTOKO, 186, 144, { f: 0, flip: true }); R(c, 164, 108, 6, 4, '#c8904c'); plate(c, 40, 44, 'ひとつまみのパン', '#f8e8b0'); if (after(S, t, 'L41', 2)) plate(c, 40, 68, '男の口に、押し当てる', '#f8c8a0'); return { z: 1.07, fx: 165, fy: 150 }; }
-    supper(c, t); sit(c, OTOKO, 284, 154, { f: 0, flip: true }); sit(c, ANO, 160, 126, { f: 0 }); dim(c, 0.2); plate(c, 40, 44, '「一人が、私を売る」', '#f8c8c8');
+    supper(c, t); sit(c, OTOKO, 256, 154, { f: 0, flip: true }); sit(c, ANO, 160, 126, { f: 0 }); dim(c, 0.2); plate(c, 40, 44, '「一人が、私を売る」', '#f8c8c8');
     return { z: 1.03 + 0.04 * pk(S, t, 'L40'), fx: 160, fy: 140 };
   }
 };
@@ -1921,7 +1921,7 @@ const JM = {
 JM.ending = true;
 
 /* ---- shorts ---- */
-const SS1 = { name: '駈け込む男', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { if (after(S, t, 'S1', 2)) { hall(c, t, { arm: 'up' }); plate(c, 40, 44, '「殺してくれ」', '#f8c8c8'); return { z: 1.05, fx: 140, fy: 150 }; } office(c, t, {}); robe(c, OTOKO, lerp(-10, 160, sg(t, 0, at(S, 'S1', 2))), 150, { f: step(t), s: 1.3 }); plate(c, 40, 44, '夜の役所に、男', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 120 }; } };
+const SS1 = { name: '駈け込む男', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) { if (after(S, t, 'S1', 2)) { hall(c, t, { arm: 'up' }); plate(c, 40, 44, '「殺してくれ」', '#f8c8c8'); return { z: 1.05, fx: 140, fy: 150 }; } office(c, t, {}); robe(c, OTOKO, lerp(24, 160, sg(t, 0, at(S, 'S1', 2))), 150, { f: step(t), s: 1.3 }); plate(c, 40, 44, '夜の役所に、男', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 120 }; } };
 const SST = { name: '愛', ch: '', bgm: 'memory', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) {
   if (after(S, t, 'T3', 0)) { room(c, t, { upper: true }); kneel(c, ANO, 140, 150, { f: 0, arm: 'reach' }); basin(c, 162, 150); sit(c, OTOKO, 190, 144, { f: 0, flip: true }); plate(c, 40, 44, '足を洗われた夜', '#f8e8b0'); if (after(S, t, 'T3', 2)) plate(c, 40, 68, '心は、一度は変わった', '#f8c8a0'); return { z: 1.05, fx: 160, fy: 160 }; }
   seaside(c, t); robe(c, ANO, 180, 150, { f: 0, flip: true }); robe(c, OTOKO, 120, 150, { f: 0 }); plate(c, 40, 44, '誰よりも、愛していた', '#f8c8d8'); return { z: 1.04, fx: 150, fy: 150 }; } };
@@ -2409,11 +2409,11 @@ const PLAN_FULL = [
 const PLAN_SHORT = [
   { sc: SS1, pre: 0.1, items: ['S1'], tr: 'fromBlack', td: 0.3 },
   { sc: JZ, pre: 0.1, items: ['C1'], tr: 'dither', td: 0.3 },
-  { sc: JD, pre: 0.1, items: ['L9'], tr: 'dither', td: 0.3 },
+  { sc: JD, pre: 0.1, items: ['L9', 0.2, 'L10'], tr: 'dither', td: 0.3 },
   { sc: SST, pre: 0.1, items: ['T2'], tr: 'dither', td: 0.3 },
   { sc: JI, pre: 0.1, items: ['L32'], tr: 'dither', td: 0.3 },
   { sc: SST, pre: 0.1, items: ['T3'], tr: 'dither', td: 0.3 },
-  { sc: JI, pre: 0.1, items: ['L37'], tr: 'dither', td: 0.3 },
+  { sc: JI, pre: 0.1, items: ['L37', 0.2, 'L39'], tr: 'dither', td: 0.3 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
 const PLAN_TIKTOK = PLAN_SHORT;
