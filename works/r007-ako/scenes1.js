@@ -73,7 +73,7 @@ function castle(c, t, o = {}) {
   const y0 = o.hill ? 84 : 100; PF(c, [110, y0 + 30, 120, y0, 200, y0, 210, y0 + 30], '#8c8478'); for (let i = 0; i < 5; i++) L(c, 112 + i * 2, y0 + 30 - i * 6, 208 - i * 2, y0 + 30 - i * 6, '#6c6458');
   R(c, 126, y0 - 30, 68, 30, '#f0ece4'); PF(c, [116, y0 - 28, 160, y0 - 46, 204, y0 - 28], '#2c3c44'); R(c, 138, y0 - 62, 44, 18, '#f0ece4'); PF(c, [130, y0 - 60, 160, y0 - 76, 190, y0 - 60], '#2c3c44'); for (let i = 0; i < 4; i++) R(c, 134 + i * 16, y0 - 22, 6, 6, '#2c2c34');
   if (o.lake) { R(c, 0, 130, W, 60, '#4c7c9c'); for (let i = 0; i < 8; i++) R(c, ((i * 53 + t * 8) % 360) - 20, 138 + (i % 4) * 10, 26, 1, '#8cb4cc'); } else R(c, 0, 130, W, 60, '#4c5c3c');
-  if (o.name) tag(c, 214, 40, o.name, '#f4ecd8', '#3c2c1c');
+  if (o.name) tag(c, 236, 118, o.name, '#f4ecd8', '#3c2c1c');
 }
 function snowF(c, t, n = 50, a = 1) { c.save(); c.globalAlpha = a; for (let i = 0; i < n; i++) { const sp = 14 + (i % 4) * 7, x = ((hash(i * 7) * 360 + Math.sin(t * 0.8 + i) * 8 + t * 6) % 360) - 20, y = (hash(i * 11) * 260 + t * sp) % 250 - 10, s = i % 5 === 0 ? 2 : 1; R(c, x, y, s, s, '#f4f6fa'); } c.restore(); }
 function snowGround(c, y0, o = {}) { R(c, 0, y0, W, H - y0, o.col || '#e4e8ee'); for (let i = 0; i < 12; i++) E(c, i * 30 + (i % 3) * 6, y0 + 2, 18, 3, o.col2 || '#f4f6fa'); for (let i = 0; i < 16; i++) R(c, (i * 41) % 320, y0 + 10 + (i * 13) % 60, 6, 1, '#c8d0dc'); }

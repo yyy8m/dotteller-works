@@ -1,0 +1,2 @@
+function THUMB(c, t) { thumbBigFace(c, { face: oishiFace({ grim: true }), s: 3.5, rim: '#f86040', rimA: 0.45, title: ['赤穂事件', '大石内蔵助'], hook: '本当の「忠臣蔵」', hookT: '本当の「忠臣蔵」は', bg: ['#0c0806', '#4c1c10'] }, t); }
+function THUMB_B(c, t) { thumbBigFace(c, { face: kiraFace({}), s: 3.5, rim: '#80a0f8', rimA: 0.4, title: ['吉良上野介', '赤穂事件'], hook: '「この間の遺恨」は本当か', hookT: '名高い言葉は本当か', bg: ['#06080c', '#1c2c4c'] }, t); }
