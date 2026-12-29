@@ -88,7 +88,7 @@ function drawThumbTall(t = 0) {
   // darken the top so the words stand out
   g = c.createLinearGradient(0, 0, 0, 190); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.7, 'rgba(0,0,0,0.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, TTW, 190);
   // title, centred, each line as big as fits
-  const tl = o.title || [WORK.title]; let y = TT_SAFE + 10;
+  const tl = o.titleT || o.title || [WORK.title]; let y = TT_SAFE + 10; // o.titleT: a shorter title for the vertical thumbnail, so the number never reaches the face
   tl.forEach(line => { const sz = thumbFit(line, 150, 42); thumbText(c, line, TTW / 2 - thumbW(line, sz) / 2, y, sz, o.tcol || C.white, '#000000', 3, '#5c0c10'); y += sz + 6; });
   { const hk = o.hookT || o.hook; if (hk) { const sz = thumbFit(hk, 148, 24), hw = thumbW(hk, sz), hx = TTW / 2 - hw / 2 - 5; R(c, hx, y + 2, hw + 10, sz + 8, o.hbg || '#b01010'); thumbText(c, hk, hx + 5, y + 6, sz, o.hcol || '#ffffff', '#000000', 2); y += sz + 12; } }
   const lbl = WORK.label || SERIES[WORK.series].name + '#' + WORK.no, lw = thumbW(lbl, 16); // under the words (the Shorts UI covers the bottom corners)

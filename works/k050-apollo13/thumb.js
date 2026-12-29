@@ -1,0 +1,2 @@
+function THUMB(c, t) { thumbBigFace(c, { face: astroFace('lovell', { worry: true }), s: 3.4, rim: '#5c8cf8', rimA: 0.45, title: ['アポロ', '13号'], titleT: ['アポロ13号'], tmax: 126, hook: '酸素タンクが爆発', hookT: '3人は、帰れるのか', bg: ['#000208', '#0c1838'] }, t); }
+function THUMB_B(c, t) { thumbBigFace(c, { face: astroFace('haise', { worry: true }), s: 3.4, rim: '#f8c040', rimA: 0.4, title: ['救命ボートは', '着陸船'], titleT: ['救命ボート'], hook: '壊れた計器が、命を救った', hookT: '爆発の引き金', bg: ['#000208', '#1c1810'] }, t); }
