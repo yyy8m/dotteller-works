@@ -172,7 +172,7 @@ function nightRoom(c, t, o = {}) {
   if (o.open) { R(c, 180, 20, 110, 70, o.dawn ? '#c8c4bc' : '#0c1020'); }
   R(c, 0, 110, W, 4, '#140c06'); R(c, 0, 114, W, H - 114, '#7c6c44');
   R(c, 60, 72, 3, 44, '#3c2c1c'); E(c, 61, 70, 7, 3, '#5c4430'); glow(c, 61, 66, 50, 40, '#f8b050', 0.3 + 0.05 * Math.sin(t * 6)); E(c, 61, 66, 2, 3 + Math.sin(t * 9), '#f8e0a0');
-  if (o.goi !== false) { R(c, 100, 118, 120, 22, '#d8b84c'); R(c, 100, 118, 120, 3, '#e8d070'); for (let i = 0; i < 4; i++) L(c, 110 + i * 28, 122, 112 + i * 28, 138, '#c0a040'); E(c, 92, 120, 9, 8, '#e4c4a4'); E(c, 92.5, 126, 2.5, 2, '#d85848'); R(c, 84, 110, 14, 6, '#2c2c2c'); R(c, 76, 122, 10, 6, '#e8dcc8'); }
+  if (o.goi !== false) { const br = Math.round(Math.sin(t * 1.6) * 1.5); R(c, 100, 118 - br, 120, 22 + br, '#d8b84c'); R(c, 100, 118 - br, 120, 3, '#e8d070'); for (let i = 0; i < 4; i++) L(c, 110 + i * 28, 122, 112 + i * 28, 138, '#c0a040'); E(c, 92, 120, 9, 8, '#e4c4a4'); E(c, 92.5, 126, 2.5, 2, '#d85848'); R(c, 84, 110, 14, 6, '#2c2c2c'); R(c, 76, 122, 10, 6, '#e8dcc8'); }
 }
 // the yard of the Tsuruga house in the morning: the eaves, mats, the yam heap (o.heap 0..1), cauldrons (o.kama), maids (o.maids), steam haze (o.haze)
 function imoYard(c, t, o = {}) {
@@ -187,6 +187,7 @@ function imoYard(c, t, o = {}) {
 function breakfast(c, t, o = {}) {
   R(c, 0, 0, W, H, '#3c2c1c'); R(c, 0, 0, W, 100, '#5c4430'); for (let x = 0; x < W; x += 36) R(c, x, 0, 3, 100, '#4c3424'); R(c, 0, 100, W, H - 100, '#a88c5c');
   R(c, 220, 16, 90, 70, '#d8d0c0'); glow(c, 264, 50, 60, 40, '#f8f0d8', 0.3);
-  R(c, 60, 118, 200, 8, '#1c1410'); R(c, 66, 126, 6, 10, '#1c1410'); R(c, 248, 126, 6, 10, '#1c1410');
-  const n = o.n || 1; for (let i = 0; i < n; i++) sage(c, t, 160 + (i - (n - 1) / 2) * 44, 104, 0.9, { empty: false });
+  if (o.behind) o.behind(); // the people sit behind the low table, the table hides their laps
+  R(c, 40, 118, 240, 8, '#1c1410'); R(c, 46, 126, 6, 24, '#1c1410'); R(c, 268, 126, 6, 24, '#1c1410');
+  const n = o.n || 1; for (let i = 0; i < n; i++) sage(c, t, (o.px || 200) + i * 40, 104, 0.8, { empty: false });
 }
