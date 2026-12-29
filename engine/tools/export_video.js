@@ -27,7 +27,8 @@ const fs = require('fs'), path = require('path');
   console.log('length', len.toFixed(2), 's');
   const wavPath = out.replace(/\.mp4$/, '.wav');
   const a = await p.evaluate(([len, lead]) => window.__audio(len + lead, lead), [len, lead]);
-  fs.writeFileSync(wavPath, Buffer.from(a.wav, 'base64'));
+  if (a.wav != null) fs.writeFileSync(wavPath, Buffer.from(a.wav, 'base64'));
+  else { const parts = []; const CH = 24e6; for (let o = 0; o < a.size; o += CH) parts.push(Buffer.from(await p.evaluate(([x, y]) => window.__wavChunk(x, y), [o, Math.min(o + CH, a.size)]), 'base64')); fs.writeFileSync(wavPath, Buffer.concat(parts)); } // long works: the wav in pieces
   console.log('audio peak', a.peak.toFixed(3));
   await p.evaluate(() => { // load every font slice the page uses (Google Fonts serves CJK in unicode-range slices, loaded lazily)
     const t = [...new Set(Array.from(document.scripts).map(s => s.textContent).join('').match(/[^\x00-\x7f]/g) || [])].join('');

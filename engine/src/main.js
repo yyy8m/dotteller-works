@@ -267,6 +267,7 @@ window.__prep = async () => { window.__test = true; const ac = audioInit(); TL =
 window.__draw = T => render(T);
 window.__title = t => drawTitle(t, 0);
 window.__frame = (mode, Ts) => Ts.map(T => composeFrame(mode, T).toDataURL('image/png'));
+window.__wavChunk = (a, b) => { const u8 = window.__wavU8; let bin = ''; for (let i = a; i < Math.min(b, u8.length); i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, Math.min(i + 8192, b))); return btoa(bin); };
 window.__audio = async (len, offset) => { // offline render of the whole soundtrack -> base64 16bit stereo wav
   const SR = 48000, off = new OfflineAudioContext(2, Math.ceil(SR * len), SR);
   audioInit(off); TL = buildTimeline(await decodeVoices(off)); BGM.all = len; scheduleAll(offset);
@@ -274,8 +275,9 @@ window.__audio = async (len, offset) => { // offline render of the whole soundtr
   const wav = new DataView(new ArrayBuffer(44 + n * 4)), ws = (o, s) => { for (let i = 0; i < s.length; i++) wav.setUint8(o + i, s.charCodeAt(i)); };
   ws(0, 'RIFF'); wav.setUint32(4, 36 + n * 4, true); ws(8, 'WAVEfmt '); wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 2, true); wav.setUint32(24, SR, true); wav.setUint32(28, SR * 4, true); wav.setUint16(32, 4, true); wav.setUint16(34, 16, true); ws(36, 'data'); wav.setUint32(40, n * 4, true);
   let pk = 0; for (let i = 0; i < n; i++) { pk = Math.max(pk, Math.abs(L[i]), Math.abs(Rr[i])); wav.setInt16(44 + i * 4, clamp(L[i], -1, 1) * 32767, true); wav.setInt16(46 + i * 4, clamp(Rr[i], -1, 1) * 32767, true); }
-  let bin = ''; const u8 = new Uint8Array(wav.buffer); for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
-  return { wav: btoa(bin), peak: pk };
+  const u8 = new Uint8Array(wav.buffer); window.__wavU8 = u8;
+  if (u8.length > 96e6) return { wav: null, size: u8.length, peak: pk }; // long works (> ~8 min of 48k stereo): too big for one message; export_video.js pulls it with __wavChunk
+  return { wav: window.__wavChunk(0, u8.length), peak: pk };
 };
 requestAnimationFrame(loop);
 
