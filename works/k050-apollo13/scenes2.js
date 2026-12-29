@@ -7,7 +7,7 @@ const AZ = {
   init(S) { S.t1 = at(S, 'C1', 0) - 0.3; S.t2 = at(S, 'C2', 0) - 0.3; S.t3 = at(S, 'C3', 0) - 0.3; S.dur = lastSe(S) + 1.4; },
   draw(c, t, S) {
     if (t > S.t3) { space(c, t, { earth: [70, 170, 26], moon: [270, 60, 12] }); apollo(c, t, 170, 112, 0.8, { vent: true, bay: true }); plate(c, 40, 44, '3人は、帰れるのか', '#f8c8c8'); return { z: 1.03 + 0.03 * sg(t, S.t3, S.dur), fx: 160, fy: 120 }; }
-    if (t > S.t2) { if (after(S, t, 'C2', 2)) { o2Gauge(c, t, { v1: 0.7 - 0.4 * sg(t, at(S, 'C2', 2), S.t3), v2: 0 }); plate(c, 40, 44, '酸素の残りが、減っていく', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 100 }; } tankDiag(c, t, { burst: sg(t, S.t2, S.t2 + 1.4) }); plate(c, 40, 44, '酸素タンクが、爆発', '#f8c8a0'); return { z: 1.04, fx: 160, fy: 110 }; }
+    if (t > S.t2) { if (after(S, t, 'C2', 2)) { o2Gauge(c, t, { v1: 0.7 - 0.4 * sg(t, at(S, 'C2', 2), S.t3), v2: 0 }); plate(c, 40, 44, '酸素が、減っていく', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 100 }; } tankDiag(c, t, { burst: sg(t, S.t2, S.t2 + 1.4) }); plate(c, 40, 44, '酸素タンクが、爆発', '#f8c8a0'); return { z: 1.04, fx: 160, fy: 110 }; }
     if (t > S.t1) { lmCabin(c, t, { three: true }); plate(c, 40, 44, '「ヒューストン、', '#f8e8b0'); plate(c, 40, 68, '何か問題が発生したようだ」', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 120 }; }
     space(c, t, { earth: [60, 180, 22] }); const jolt = after(S, t, 'C0', 2); const sh = jolt ? Math.sin(t * 50) * 2 * (1 - sg(t, at(S, 'C0', 2), at(S, 'C0', 2) + 1.2)) : 0;
     apollo(c, t, 170 + sh, 110, 0.9, { burst: jolt ? sg(t, at(S, 'C0', 2), at(S, 'C0', 2) + 1.4) : 0, vent: jolt });
@@ -37,8 +37,8 @@ const AB = {
     const b = beat(S, t, ['L4', 'L5']);
     const f = b === 'L5' ? sg(t, at(S, 'L5', 1), at(S, 'L5', 2)) : null;
     crewRow(c, t, { flip: f, swap: f != null && f >= 0.5 });
-    if (b === 'L5') { plate(c, 40, 44, '免疫がなかった', '#f8e8b0'); if (f < 0.5) tag(c, 96, 66, 'マッティングリー'); else tag(c, 112, 66, 'スワイガート', '#f8e060'); return { z: 1.03, fx: 160, fy: 110 }; }
-    plate(c, 40, 44, after(S, t, 'L4', 4) ? 'はしかを、うつされた' : after(S, t, 'L4', 2) ? '発射の2日前' : 'もともとは、予備の飛行士', after(S, t, 'L4', 4) ? '#f8c8a0' : '#f8e8b0'); tag(c, 96, 66, 'マッティングリー');
+    if (b === 'L5') { if (f < 0.5) { plate(c, 40, 44, '免疫がなかった', '#f8e8b0'); tag(c, 96, 66, 'マッティングリー'); } else { plate(c, 40, 44, '代わりに、スワイガート', '#f8e060'); } return { z: 1.03, fx: 160, fy: 110 }; }
+    plate(c, 40, 44, after(S, t, 'L4', 4) ? '予備の1人が、はしかに' : after(S, t, 'L4', 2) ? '発射の2日前' : 'もともとは、予備の飛行士', after(S, t, 'L4', 4) ? '#f8c8a0' : '#f8e8b0');
     return { z: 1.03, fx: 160, fy: 110 };
   }
 };
@@ -80,7 +80,7 @@ const AE = {
     const b = beat(S, t, ['L9', 'L10', 'L11']);
     if (b === 'L11') { const t0 = at(S, 'L11', 2); tankDiag(c, t, { spin: true, bare: true, spark: after(S, t, 'L11', 1) && t < t0, burst: t > t0 ? sg(t, t0, t0 + 1.6) : 0 }); plate(c, 40, 44, '傷んだ電線から、火花', '#f8c8a0'); if (t > t0) plate(c, 40, 68, '酸素タンクは、爆発', '#f84040'); return { z: 1.03 + (t > t0 ? 0.04 * Math.sin(t * 40) * (1 - sg(t, t0, t0 + 0.8)) : 0), fx: 230, fy: 100 }; }
     if (b === 'L10') { tankDiag(c, t, { spin: after(S, t, 'L10', 1) }); plate(c, 40, 44, 'タンクの中を、かき混ぜる', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 110 }; }
-    o2Gauge(c, t, { odd: after(S, t, 'L9', 2) }); plate(c, 40, 44, '打ち上げから46時間40分', '#f8e8b0'); if (after(S, t, 'L9', 2)) plate(c, 40, 68, '2つめのタンクの計器が、おかしい', '#f8c8a0');
+    o2Gauge(c, t, { odd: after(S, t, 'L9', 2) }); plate(c, 40, 44, '打ち上げから46時間40分', '#f8e8b0'); if (after(S, t, 'L9', 2)) plate(c, 40, 68, '2番の計器が、おかしい', '#f8c8a0');
     return { z: 1.03, fx: 160, fy: 110 };
   }
 };
@@ -92,7 +92,7 @@ const AF = {
   draw(c, t, S) {
     const b = beat(S, t, ['L12', 'L13']);
     if (b === 'L13') { space(c, t, { earth: [60, 190, 24] }); apollo(c, t, 190, 110, 0.9, { vent: true, bay: true }); const mx = lerp(320, 220, sg(t, at(S, 'L13', 0), at(S, 'L13', 1))); if (!after(S, t, 'L13', 2)) { R(c, mx, 80, 3, 3, '#c8c8c0'); L(c, mx + 3, 81, mx + 24, 78, '#8c8c8c', 1); } plate(c, 40, 44, '小さな天体が、ぶつかった？', '#f8e8b0'); if (after(S, t, 'L13', 2)) plate(c, 40, 68, '原因がわかったのは、2か月後', '#c8d8f8'); return { z: 1.03, fx: 180, fy: 110 }; }
-    o2Gauge(c, t, { v1: 0.8 - 0.6 * sg(t, at(S, 'L12', 0), lastSe(S)), v2: 0 }); plate(c, 40, 44, 'もう1つのタンクも、傷つく', '#f8c8a0'); if (after(S, t, 'L12', 3)) plate(c, 40, 68, '数時間後には、空に', '#f8c8c8');
+    o2Gauge(c, t, { v1: 0.8 - 0.6 * sg(t, at(S, 'L12', 0), lastSe(S)), v2: 0 }); plate(c, 40, 44, '1番のタンクも、傷つく', '#f8c8a0'); if (after(S, t, 'L12', 3)) plate(c, 40, 68, '数時間後には、空に', '#f8c8c8');
     return { z: 1.03, fx: 160, fy: 110 };
   }
 };
@@ -176,7 +176,7 @@ const AL = {
   draw(c, t, S) {
     const b = beat(S, t, ['L29', 'L30', 'L31']);
     if (b === 'L31') { missionCtl(c, t, { stand: false }); R(c, 200, 92, 100, 40, '#2c3038'); R(c, 206, 96, 88, 22, '#0c1c14'); for (let i = 0; i < 3; i++) R(c, 210, 100 + i * 6, 40 + (i % 2) * 30, 1, '#5cf88c'); person(c, Object.assign({}, AST.swigert, { id: 'am', hair: '#8c6c3c' }), 250, 176, { f: -1, s: 1, flip: true });
-      plate(c, 40, 44, '地上のマッティングリー', '#f8e8b0'); if (after(S, t, 'L31', 2)) plate(c, 40, 68, 'シミュレーターで、方法を探す', '#c8d8f8'); return { z: 1.03, fx: 220, fy: 150 }; }
+      plate(c, 40, 44, '乗るはずだった男', '#f8e8b0'); if (after(S, t, 'L31', 2)) plate(c, 40, 68, 'シミュレーターで探す', '#c8d8f8'); return { z: 1.03, fx: 220, fy: 150 }; }
     if (b === 'L30') { lmCabin(c, t, { dark: true, cold: true, drops: after(S, t, 'L30', 3) }); plate(c, 40, 44, 'ひどく冷え込む', '#c8d8f8'); if (after(S, t, 'L30', 1)) plate(c, 40, 68, 'ホットドッグが凍るほど', '#c8d8f8'); if (after(S, t, 'L30', 3)) plate(c, 40, 92, '計器盤に、無数の水滴', '#c8e0f8'); return { z: 1.03, fx: 160, fy: 120 }; }
     lmCabin(c, t, { dark: after(S, t, 'L29', 4) }); plate(c, 40, 44, '着陸船の電池は、水を生まない', '#f8e8b0'); if (after(S, t, 'L29', 4)) plate(c, 40, 68, '電気は、最低限に', '#c8d8f8'); if (after(S, t, 'L29', 6)) plate(c, 40, 92, '水も、控える', '#c8d8f8');
     return { z: 1.03, fx: 160, fy: 120 };
@@ -234,7 +234,7 @@ const AP = {
   init(S) { S.dur = lastSe(S) + 1.8; },
   draw(c, t, S) {
     const b = beat(S, t, ['L44', 'L45', 'L46', 'L47']);
-    if (b === 'L47') { o2Gauge(c, t, { odd: true }); glow(c, 282, 90, 30, 56, '#f8e060', 0.25); plate(c, 40, 44, '壊れた計器が、', '#f8e8b0'); if (after(S, t, 'L47', 1)) plate(c, 40, 68, '3人の命を救った', '#f8e060'); return { z: 1.03 + 0.04 * sg(t, at(S, 'L47', 0), S.dur), fx: 250, fy: 90 }; }
+    if (b === 'L47') { o2Gauge(c, t, { odd: true }); glow(c, 294, 90, 30, 56, '#f8e060', 0.25); plate(c, 40, 44, '壊れた計器が、', '#f8e8b0'); if (after(S, t, 'L47', 1)) plate(c, 40, 68, '3人の命を救った', '#f8e060'); return { z: 1.03 + 0.04 * sg(t, at(S, 'L47', 0), S.dur), fx: 250, fy: 90 }; }
     if (b === 'L46') { space(c, t, { moon: [272, 40, 18] }); apollo(c, t, 150, 86, 1, { noLM: true, burst: after(S, t, 'L46', 2) ? sg(t, at(S, 'L46', 2), at(S, 'L46', 2) + 1.6) : 0 }); plate(c, 40, 116, '着陸船を切り離したあとなら', '#f8e8b0'); if (after(S, t, 'L46', 4)) plate(c, 40, 44, '助かる見込みは、まずない', '#f8c8c8'); return { z: 1.03, fx: 160, fy: 110 }; }
     if (b === 'L45') { o2Gauge(c, t, { odd: true }); plate(c, 40, 44, '計器が故障したため', '#f8e8b0'); if (after(S, t, 'L45', 1)) plate(c, 40, 68, '早めにスイッチを入れた', '#f8e060'); return { z: 1.03, fx: 250, fy: 90 }; }
     space(c, t, { moon: [230, 120, 50] }); plate(c, 40, 44, 'かき混ぜる操作は、本来', '#f8e8b0'); if (after(S, t, 'L44', 2)) plate(c, 40, 68, '月に着陸したあとの予定', '#f8e060');
@@ -262,6 +262,6 @@ const SS1 = { name: '爆発', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) 
 const SST = { name: '救命ボート', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.3; }, draw(c, t, S) {
   if (after(S, t, 'T3', 0)) { o2Gauge(c, t, { odd: true }); plate(c, 40, 44, '爆発の引き金は、', '#f8e8b0'); if (after(S, t, 'T3', 1)) plate(c, 40, 68, '壊れた計器だった', '#f84040'); return { z: 1.03, fx: 250, fy: 90 }; }
   space(c, t, { earth: [60, 190, 24] }); apollo(c, t, 150, 110, 1.1, { bay: true, dark: true }); glow(c, 203, 110, 30, 24, '#f8d880', 0.35); plate(c, 40, 44, '小さな着陸船が、', '#f8e8b0'); if (after(S, t, 'T2', 1)) plate(c, 40, 68, '3人の救命ボートに', '#f8d880'); return { z: 1.03, fx: 200, fy: 110 }; } };
-const SS2 = { name: 'ヒューストン', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.6; }, draw(c, t, S) { space(c, t, { earth: [60, 180, 22] }); const t0 = at(S, 'S2', 1); apollo(c, t, 170, 110, 0.9, { burst: t > t0 ? sg(t, t0, t0 + 1.4) : 0 }); yearFlash(c, t, 0.2, '1970', 216, 10, '4月13日'); if (after(S, t, 'S2', 2)) { plate(c, 40, 92, '「ヒューストン、', '#f8e8b0'); plate(c, 40, 116, '何か問題が発生したようだ」', '#f8e8b0'); } return { z: 1.03 + 0.03 * sg(t, 0, S.dur), fx: 170, fy: 110 }; } };
+const SS2 = { name: 'ヒューストン', ch: '', bgm: 'dread', init(S) { S.dur = lastSe(S) + 0.6; }, draw(c, t, S) { space(c, t, { earth: [60, 180, 22] }); const t0 = at(S, 'S2', 1); apollo(c, t, 200, 62, 0.9, { burst: t > t0 ? sg(t, t0, t0 + 1.4) : 0 }); yearFlash(c, t, 0.2, '1970', 216, 10, '4月13日'); if (after(S, t, 'S2', 2)) { plate(c, 40, 92, '「ヒューストン、', '#f8e8b0'); plate(c, 40, 116, '何か問題が発生したようだ」', '#f8e8b0'); } return { z: 1.03 + 0.03 * sg(t, 0, S.dur), fx: 170, fy: 110 }; } };
 AQ.ending = true;
 [AZ, AA, AB, AC, AD, AE, AF, AG, AH, AI, AJ, AK, AL, AM, AN, AO, AP, AQ, SS1, SST, SS2].forEach(sc => sc.wideDY = 30);

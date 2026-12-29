@@ -115,7 +115,7 @@ function engines5(c, t, o = {}) {
 /* ---- the oxygen quantity gauge: a vertical meter 0..100 %; o.v value (0..1), o.odd: the needle jumps wildly past 100 ---- */
 function o2Gauge(c, t, o = {}) {
   bgF(c, '#1c1e24', t); R(c, 0, 0, W, 16, '#141418');
-  for (let i = 0; i < 2; i++) { const x = 214 + i * 52; R(c, x - 4, 38, 40, 108, '#3c3c44'); R(c, x, 42, 32, 100, '#0c0c0c');
+  for (let i = 0; i < 2; i++) { const x = 232 + i * 46; R(c, x - 4, 38, 40, 108, '#3c3c44'); R(c, x, 42, 32, 100, '#0c0c0c');
     for (let j = 0; j <= 8; j++) R(c, x + 2, 60 + j * 10, j % 4 ? 6 : 12, 1, '#c8c8c0'); TX(c, String(i + 1), x + 12, 43, '#f8e060', 16, null);
     let v = i === 0 ? (o.v1 == null ? 0.85 : o.v1) : (o.v2 == null ? 0.85 : o.v2); if (o.odd && i === 1) v = 0.9 + Math.sin(t * 9) * 0.18 + Math.sin(t * 23) * 0.06; v = Math.max(0, Math.min(1.08, v));
     const ny = 139 - v * 80; R(c, x + 12, ny, 18, 3, v < 0.25 ? '#f84040' : '#f8e8b0'); }
@@ -123,14 +123,14 @@ function o2Gauge(c, t, o = {}) {
 
 /* ---- the oxygen tank in section: a sphere with the fan (stirrer), the heater and its wires; o.heat (0..1 red glow), o.bare (wires bare), o.spark, o.burst ---- */
 function tankDiag(c, t, o = {}) {
-  bgF(c, '#10141c', t); const cx = 244, cy = 104, r = 40;
+  bgF(c, '#10141c', t); const cx = 262, cy = 108, r = 40;
   E(c, cx, cy, r + 4, r + 4, '#8c9094'); E(c, cx, cy, r, r, '#1c3c6c'); for (let i = 0; i < 18; i++) P(c, cx + (hash(i) - 0.5) * r * 1.4, cy + (hash(i + 2) - 0.5) * r * 1.4, '#3c6ca8');
   if (o.heat) { c.save(); c.globalAlpha = o.heat * 0.85; E(c, cx, cy, r, r, '#c83c14'); c.restore(); glow(c, cx, cy, r * 1.3, r * 1.3, '#f86020', 0.3 * o.heat); }
-  R(c, cx - 2, cy - r - 14, 4, r + 14, '#a8acb0'); // the probe tube
+  R(c, cx - 2, cy - r - 8, 4, r + 8, '#a8acb0'); // the probe tube
   for (const fy of [cy - 22, cy + 14]) { c.save(); c.translate(cx, fy); c.rotate(o.spin ? t * 12 : 0); R(c, -10, -1, 20, 3, '#c8ccd0'); R(c, -1, -10, 3, 20, '#c8ccd0'); c.restore(); }
   R(c, cx - 3, cy - 4, 6, 8, '#d8a040'); // heater
-  const wc = o.bare ? '#d88c3c' : '#e8e8e0'; c.save(); c.strokeStyle = wc; c.lineWidth = 2; c.beginPath(); c.moveTo(cx + 2, cy - r - 10); c.lineTo(cx + 10, cy - 30); c.lineTo(cx + 8, cy - 22); c.moveTo(cx - 2, cy - r - 10); c.lineTo(cx - 12, cy - 10); c.lineTo(cx - 3, cy); c.stroke(); c.restore();
-  if (!o.bare) { c.save(); c.globalAlpha = 0.6; c.strokeStyle = '#f8f8f8'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + 2, cy - r - 10); c.lineTo(cx + 10, cy - 30); c.stroke(); c.restore(); }
+  const wc = o.bare ? '#d88c3c' : '#e8e8e0'; c.save(); c.strokeStyle = wc; c.lineWidth = 2; c.beginPath(); c.moveTo(cx + 2, cy - r - 6); c.lineTo(cx + 10, cy - 30); c.lineTo(cx + 8, cy - 22); c.moveTo(cx - 2, cy - r - 6); c.lineTo(cx - 12, cy - 10); c.lineTo(cx - 3, cy); c.stroke(); c.restore();
+  if (!o.bare) { c.save(); c.globalAlpha = 0.6; c.strokeStyle = '#f8f8f8'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + 2, cy - r - 6); c.lineTo(cx + 10, cy - 30); c.stroke(); c.restore(); }
   if (o.spark) { const on = Math.sin(t * 30) > 0; if (on) { glow(c, cx + 9, cy - 28, 16, 16, '#f8f8c8', 0.8); for (let i = 0; i < 6; i++) L(c, cx + 9, cy - 28, cx + 9 + Math.cos(i) * 10, cy - 28 + Math.sin(i * 2) * 10, '#f8f8c8', 1); } }
   if (o.burst) { const k = o.burst; glow(c, cx, cy, r * 2 * k, r * 2 * k, '#f8e8c8', 0.8 * (1 - k * 0.4)); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, d = r + k * 60; R(c, cx + Math.cos(a) * d, cy + Math.sin(a) * d, 4, 3, '#8c9094'); } }
 }
