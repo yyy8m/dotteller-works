@@ -115,7 +115,7 @@ const AF = {
     if (b === 'L17') { R(c, 0, 0, W, H, '#1c1410'); glow(c, 200, 100, 100, 70, '#f8d890', 0.25); wan(c, 220, 106, 3.2, { full: true, steam: true, t }); yam(c, 70, 128, 70, 6, -0.1); plate(c, 40, 44, '山の芋を、甘葛で煮た粥', '#f8e8b0'); if (aft(S, t, 'L17', 3)) plate(c, 40, 68, '天皇の食卓にも', '#f8d080'); return { z: 1.04, fx: 210, fy: 100 }; }
     if (b === 'L18') { feastHall(c, t); goi(c, t, 130, 158, { pose: 'sit' }); wan(c, 160, 124, 1.0, { full: false, steam: true, t }); plate(c, 40, 44, '年に一度の、宴のとき', '#f8e8b0'); if (aft(S, t, 'L18', 2)) plate(c, 40, 68, 'のどをうるおすほど', '#c8d8e8'); return { z: 1.05, fx: 150, fy: 120 }; }
     samuraiHall(c, t, { sams: 0 }); goi(c, t, 120, 158, { pose: 'sit', s: 1.1 });
-    const k = b === 'L19' ? 1 : sg(t, at(S, 'L16', 3), at(S, 'L16', 5)); if (k > 0) { c.save(); c.globalAlpha = k; thought(c, t, 214, 70, 1.1); c.restore(); }
+    const k = b === 'L19' ? 1 : sg(t, at(S, 'L16', 3), at(S, 'L16', 5)); if (k > 0) { c.save(); c.globalAlpha = k; thought(c, t, 236, 108, 1.1); c.restore(); }
     plate(c, 40, 44, b === 'L19' ? '飽きるほど、飲んでみたい' : '何の望みも、なかったのか', b === 'L19' ? '#f8d080' : '#f8e8b0'); if (b === 'L19' && aft(S, t, 'L19', 3)) plate(c, 40, 68, '誰にも、話したことはない', '#c8d8e8');
     return { z: 1.04 + 0.03 * pk(S, t, b), fx: 170, fy: 100 };
   }
@@ -129,11 +129,11 @@ const AG = withCuts({
     const b = beat(S, t, ['L20', 'L21', 'L22', 'L23', 'L24', 'L25', 'L26']);
     feastHall(c, t);
     if (b === 'L23') { toshi(c, t, 200, 158, { pose: 'sit', flip: true, s: 1.3 }); { const lift = Math.max(0, Math.sin(t * 2)) * 10; R(c, 162, 128 - lift, 8, 4, '#c8b8a0'); E(c, 166, 126 - lift, 4, 2, '#8c2c1c'); } plate(c, 40, 44, '藤原利仁', '#a8c0f8'); if (aft(S, t, 'L23', 2)) plate(c, 40, 68, 'たくましい大男の武人', '#f8e8b0'); return { z: 1.05, fx: 200, fy: 110 }; }
-    for (let i = 0; i < 3; i++) { tray(c, 200 + i * 40, 138); sit(c, SAMS[i], 200 + i * 40, 158, { flip: true, expr: b === 'L25' ? 'grin' : 'normal', blink: blinkOf(t + i, 5), s: 0.9 }); }
+    for (let i = 0; i < 3; i++) { tray(c, 176 + i * 38, 138); sit(c, SAMS[i], 176 + i * 38, 158, { flip: true, expr: b === 'L25' ? 'grin' : 'normal', blink: blinkOf(t + i, 5), s: 0.9 }); }
     goi(c, t, 100, 158, { pose: 'sit' }); tray(c, 124, 140); wan(c, 124, 132, 0.8, { full: b === 'L21', t });
-    if (b === 'L25') { toshi(c, t, 290, 158, { pose: 'sit', flip: true, expr: 'grin' }); for (let i = 0; i < 4; i++) { const ph = (t * 2 + i * 0.4) % 1; c.save(); c.globalAlpha = 1 - ph; TX(c, 'ハ', 190 + i * 30, 100 - ph * 20, '#f8e8b0', 16, null); c.restore(); } plate(c, 40, 44, 'いっせいに、吹き出す', '#f8e8b0'); return { z: 1.04, fx: 170, fy: 120 }; }
+    if (b === 'L25') { toshi(c, t, 290, 150, { pose: 'sit', flip: true, expr: 'grin' }); for (let i = 0; i < 4; i++) { const ph = (t * 2 + i * 0.4) % 1; c.save(); c.globalAlpha = 1 - ph; TX(c, 'ハ', 190 + i * 30, 100 - ph * 20, '#f8e8b0', 16, null); c.restore(); } plate(c, 40, 44, 'いっせいに、吹き出す', '#f8e8b0'); return { z: 1.04, fx: 170, fy: 120 }; }
     if (b === 'L26') { const k = pk(S, t, 'L26'); c.save(); c.globalAlpha = 0.5 * k; R(c, 0, 0, W, H, '#1c1410'); c.restore(); glow(c, 100, 130, 50, 50, '#f8d890', 0.3 * k); plate(c, 40, 44, '芋粥の二文字で、頭がいっぱい', '#f8d080'); return { z: 1.05 + 0.06 * k, fx: 110, fy: 120 }; }
-    if (b === 'L24') { toshi(c, t, 290, 158, { pose: 'sit', flip: true }); plate(c, 40, 44, 'みんなの目が、集まる', '#f8e8b0'); return { z: 1.05, fx: 150, fy: 120 }; }
+    if (b === 'L24') { toshi(c, t, 290, 150, { pose: 'sit', flip: true }); plate(c, 40, 44, 'みんなの目が、集まる', '#f8e8b0'); return { z: 1.05, fx: 150, fy: 120 }; }
     if (b === 'L20') yearFlash(c, t, at(S, 'L20', 0), '正月', 216, 10, '二日');
     plate(c, 40, 44, b === 'L22' ? '空のお椀を、しげしげと' : b === 'L21' ? '今年は、とくに少ない' : '臨時の客の宴', '#f8e8b0');
     return { z: 1.04, fx: 130, fy: 120 };
@@ -164,14 +164,14 @@ const AI = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L33', 'L34', 'L35']);
     winterField(c, t, { dusk: b !== 'L33' });
-    if (b === 'L33') { const k = sg(t, at(S, 'L33', 2), at(S, 'L33', 4)); const caught = aft(S, t, 'L33', 4);
+    if (b === 'L33') { const k = sg(t, at(S, 'L33', 4), at(S, 'L33', 6)); const caught = aft(S, t, 'L33', 6);
       if (!caught) { fox(c, t, lerp(250, 280, k), 150, 1.4, { run: k > 0 }); rider(c, t, TOSHI, lerp(120, 250, k), 160, { col: '#d8c898', walk: true, saddle: true, s: 1.1 }); }
       else { toshi(c, t, 200, 158, { arm: 'up' }); fox(c, t, 214, 92, 1.3, { hang: true }); }
-      rider(c, t, GOI, 70, 160, { col: '#a8a8b0', dapple: true, saddle: true }); plate(c, 40, 44, caught ? '後ろ足を、つかむ' : '一匹の狐', '#f8e8b0'); return { z: 1.04, fx: 190, fy: 110 }; }
+      rider(c, t, GOI, 70, 160, { col: '#a8a8b0', dapple: true, saddle: true }); plate(c, 40, 44, caught ? '後ろ足を、つかむ' : '冬の野、一匹の狐', '#f8e8b0'); return { z: 1.04, fx: 190, fy: 110 }; }
     if (b === 'L34') { const k = sg(t, at(S, 'L34', 0), lastSe(S)); fox(c, t, lerp(150, 330, k), 150 - Math.sin(Math.min(1, k * 3) * Math.PI) * 30, 1.2, { run: true }); toshi(c, t, 110, 158, { arm: 'point', flip: false }); plate(c, 40, 44, '夕日の中を、どこまでも', '#f8d8a0'); return { z: 1.04, fx: 180, fy: 110 }; }
     toshi(c, t, 200, 158, {}); goi(c, t, 130, 158, { arm: null }); plate(c, 40, 44, '狐さえ使う、野育ちの武人', '#f8e8b0'); return { z: 1.05, fx: 170, fy: 110 };
   }
-}, [['TO7', (c, t, S) => { winterField(c, t, {}); toshi(c, t, 236, 162, { arm: 'up', s: 1.5 }); fox(c, t, 262, 84, 1.8, { hang: true }); plate(c, 40, 44, '今夜のうちに、敦賀へ', '#f8e8b0'); if (aft(S, t, 'TO7', 6)) plate(c, 40, 68, '高島まで、迎えを', '#f8d080'); return { z: 1.05, fx: 170, fy: 100 }; }]]);
+}, [['TO7', (c, t, S) => { winterField(c, t, {}); toshi(c, t, 222, 162, { arm: 'up', s: 1.5 }); fox(c, t, 248, 84, 1.8, { hang: true }); plate(c, 40, 44, '今夜のうちに、敦賀へ', '#f8e8b0'); if (aft(S, t, 'TO7', 6)) plate(c, 40, 68, '高島まで、迎えを', '#f8d080'); return { z: 1.05, fx: 170, fy: 100 }; }]]);
 
 /* ---- AJ: Takashima by Lake Biwa: twenty or thirty men with two saddled horses; the possessed lady; "even beasts serve Toshihito" ---- */
 const AJ = withCuts({
@@ -181,9 +181,9 @@ const AJ = withCuts({
     const b = beat(S, t, ['L36', 'L37']);
     takashima(c, t);
     if (b === 'L37') { toshi(c, t, 200, 158, { expr: 'grin' }); goi(c, t, 120, 158, { expr: 'shock' }); plate(c, 40, 44, 'わざと、あきれてみせる', '#f8e8b0'); return { z: 1.05, fx: 150, fy: 110 }; }
-    const k = sg(t, at(S, 'L36', 2), lastSe(S));
-    for (let i = 0; i < 6; i++) robe(c, MEN[i % 3], lerp(340, 190, k) + i * 22, 158, { f: walk(t + i), flip: true, s: 0.8 });
-    horse(c, t, lerp(360, 220, k), 160, 0.9, { col: '#d8c898', saddle: true, walk: k < 1 }); horse(c, t, lerp(390, 250, k), 160, 0.9, { col: '#a8a8b0', dapple: true, saddle: true, walk: k < 1 });
+    const k = sg(t, at(S, 'L36', 0), at(S, 'L36', 0) + 6);
+    for (let i = 0; i < 6; i++) robe(c, MEN[i % 3], lerp(300, 190, k) + i * 22, 158, { f: walk(t + i), flip: true, s: 0.8 });
+    horse(c, t, lerp(300, 150, k), 150, 0.9, { flip: true, col: '#d8c898', saddle: true, walk: k < 1 }); horse(c, t, lerp(330, 186, k), 150, 0.9, { flip: true, col: '#a8a8b0', dapple: true, saddle: true, walk: k < 1 });
     toshi(c, t, 80, 158, {}); goi(c, t, 40, 158, {});
     plate(c, 40, 44, aft(S, t, 'L36', 2) ? '鞍を置いた馬が、二頭' : '琵琶湖のほとり、高島', '#f8e8b0'); if (aft(S, t, 'L36', 4)) plate(c, 40, 68, '二、三十人の男たち', '#c8d8e8');
     return { z: 1.04, fx: 180, fy: 110 };
@@ -197,13 +197,13 @@ const AK = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L38', 'L39', 'L40', 'L41', 'L42']);
     nightRoom(c, t, {});
-    if (b === 'L39') { c.save(); c.globalAlpha = 0.6; thought(c, t, 250, 100, 0.9); c.restore(); plate(c, 40, 44, '朝が、待ち遠しい', '#f8e8b0'); if (aft(S, t, 'L39', 3)) plate(c, 40, 68, 'でも、早く来てはならない', '#c8c8e0'); return { z: 1.05, fx: 160, fy: 110 }; }
+    if (b === 'L39') { c.save(); c.globalAlpha = 0.6; thought(c, t, 262, 114, 0.9); c.restore(); plate(c, 40, 44, '朝が、待ち遠しい', '#f8e8b0'); if (aft(S, t, 'L39', 3)) plate(c, 40, 68, 'でも、早く来てはならない', '#c8c8e0'); return { z: 1.05, fx: 160, fy: 110 }; }
     if (b === 'L40') { for (let k = 0; k < 3; k++) { const ph = (t * 1.2 + k * 0.33) % 1; c.save(); c.globalAlpha = 0.6 * (1 - ph); c.strokeStyle = '#f8e8b0'; c.beginPath(); c.arc(236, 56, 6 + ph * 22, -0.6, 0.6); c.stroke(); c.restore(); } plate(c, 40, 44, '外の庭から、大きな声', '#f8e8b0'); return { z: 1.05, fx: 200, fy: 90 }; }
     if (b === 'L41') { c.save(); c.globalAlpha = 0.7; yam(c, 190, 60, 80, 7, 0.05); c.restore(); plate(c, 40, 44, 'こんなにたやすく、かなっては', '#f8e8b0'); if (aft(S, t, 'L41', 2)) plate(c, 40, 68, 'むだな骨折りのよう', '#c8c8e0'); return { z: 1.05, fx: 180, fy: 100 }; }
     if (b === 'L42') { const k = sg(t, at(S, 'L42', 4), lastSe(S)); dim(c, 0.6 * k); plate(c, 40, 44, '何か、邪魔が入ってほしい', '#c8c8e0'); if (k > 0.2) plate(c, 40, 68, 'ぐっすり、眠ってしまう', '#a8b0c8'); return { z: 1.05, fx: 150, fy: 120 }; }
     plate(c, 40, 44, '寝つけない', '#c8c8e0'); if (aft(S, t, 'L38', 2)) plate(c, 40, 68, '汗が出そうなほど、暖かい', '#f8d8a0'); return { z: 1.04, fx: 150, fy: 120 };
   }
-}, [['RO3', (c, t, S) => { R(c, 0, 0, W, H, '#04060c'); VG(c, 0, 0, W, 100, ['#04060c', '#0c1428', '#141c34']); R(c, 0, 120, W, H - 120, '#141814'); robe(c, ROTO, 170 + Math.sin(t * 1.3) * 6, 158, { arm: Math.floor(t * 1.5) % 2 ? 'up' : 'point', s: 1.4 }); glow(c, 130, 110, 30, 30, '#f8a040', 0.4); R(c, 128, 100, 4, 30, '#5c4430'); E(c, 130, 98, 4, 6, '#f8c060');
+}, [['RO3', (c, t, S) => { R(c, 0, 0, W, H, '#04060c'); VG(c, 0, 0, W, 100, ['#04060c', '#0c1428', '#141c34']); R(c, 0, 120, W, H - 120, '#141814'); robe(c, ROTO, 244 + Math.sin(t * 1.3) * 6, 158, { arm: Math.floor(t * 1.5) % 2 ? 'up' : 'point', s: 1.4 }); glow(c, 200, 110, 30, 30, '#f8a040', 0.4); R(c, 198, 100, 4, 30, '#5c4430'); E(c, 200, 98, 4, 6, '#f8c060');
   plate(c, 40, 44, '明朝、卯の時までに', '#f8e8b0'); if (aft(S, t, 'RO3', 3)) plate(c, 40, 68, '切り口三寸、長さ五尺', '#f8d080'); return { z: 1.05, fx: 160, fy: 110 }; }]]);
 
 /* ---- AL: morning — the yam heap to the eaves; the cauldrons, the young women, the grey haze; his appetite half gone (the pause before the truth) ---- */
@@ -242,7 +242,7 @@ const AN = withCuts({
     const b = beat(S, t, ['L52', 'L53']);
     imoYard(c, t, { heap: 0.6 });
     if (b === 'L53') { const k = sg(t, at(S, 'L53', 0), at(S, 'L53', 1)); fox(c, t, lerp(240, 180, k), lerp(28, 150, Math.min(1, k * 1.4)), 1.3, { run: k < 1, flip: true }); if (k >= 1) wan(c, 160, 148, 1.4, { full: true, steam: true, t }); plate(c, 40, 44, '芋粥の、ごちそうに', '#f8e8b0'); return { z: 1.05, fx: 180, fy: 110 }; }
-    glow(c, 240, 24, 50, 30, '#f8e8b0', 0.4); fox(c, t, 240, 30, 1.3, { sit: true, flip: true }); toshi(c, t, 110, 160, { arm: 'point' }); goi(c, t, 60, 160, {});
+    glow(c, 256, 56, 40, 30, '#f8e8b0', 0.45); fox(c, t, 256, 64, 1.6, { sit: true, flip: true }); toshi(c, t, 110, 160, { arm: 'point' }); goi(c, t, 60, 160, {});
     plate(c, 40, 68, '軒に、一匹の獣', '#f8e8b0'); if (aft(S, t, 'L52', 3)) plate(c, 40, 92, 'あの日の、坂本の狐', '#f8d080');
     return { z: 1.04, fx: 180, fy: 90 };
   }

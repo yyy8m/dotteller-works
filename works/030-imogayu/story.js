@@ -1,7 +1,7 @@
 /* ================= 文庫 #030 芋粥: story plan ================= */
 const EXPR = {};
 const SPEAKERS_EXTRA = { goi: { name: '五位', bg: ['#141418', '#3c4048'] }, toshihito: { name: '藤原利仁', bg: ['#0c1020', '#1c3460'] }, kodomo: { name: '子ども', bg: ['#1c1408', '#6c5430'] }, roto: { name: '年老いた家来', bg: ['#1c100c', '#5c3424'] }, arihito: { name: '有仁', bg: ['#140c18', '#4c3454'] } };
-const HOOK = ['芋粥', '飽きるほど、食べたかった'];
+const HOOK = ['芋粥', '飽きるほど、飲みたかった'];
 const PLAN_FULL = [
   { sc: AZ, pre: 0.8, items: ['C0', 0.8, 'C1', 1.0, 'C2', 1.0, 'C3'], tr: 'fromBlack', td: 0.6 },
   { sc: S0, pre: 0.8, items: ['L0'], tr: 'white', td: 1.0 },
@@ -43,7 +43,7 @@ AE.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L12', 0), 'thud'); ev(at(S, 'KO
 AF.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L16', 3), 'sparkle'); ev(at(S, 'L17', 0), 'shine'); };
 AG.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'TO1', 0), 'excl'); ev(at(S, 'L25', 0), 'snap'); };
 AH.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L27', 0), 'step', 4); ev(at(S, 'TO5', 1), 'stamp'); ev(at(S, 'L30', 0), 'step', 4); };
-AI.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L33', 2), 'whoosh'); ev(at(S, 'L33', 4), 'excl'); ev(at(S, 'L34', 0), 'whoosh'); };
+AI.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L33', 4), 'whoosh'); ev(at(S, 'L33', 6), 'excl'); ev(at(S, 'L34', 0), 'whoosh'); };
 AJ.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L36', 2), 'step', 4); ev(at(S, 'RO1', 5), 'sting'); };
 AK.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L39', 0), 'heart'); ev(at(S, 'L40', 0), 'toll'); };
 AL.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L43', 1), 'creak'); ev(at(S, 'L44', 0), 'sting'); ev(at(S, 'L45', 0), 'crackle'); ev(at(S, 'L47', 0), 'heart'); };
