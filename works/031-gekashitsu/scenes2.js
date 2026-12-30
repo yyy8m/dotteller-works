@@ -216,6 +216,7 @@ const AN = withCuts({
   draw(c, t, S) {
     const nk = sg(t, at(S, 'L62', 0), at(S, 'L62', 1) + 0.5), back = aft(S, t, 'L64', 0) ? 1 - sg(t, at(S, 'L64', 0), at(S, 'L64', 1)) : 1;
     theatre(c, t, { aya: lerp(206, 196, nk * back), ayaArm: aft(S, t, 'L64', 0) ? 'reach' : 'clasp', hakase: 112, hakaseArm: aft(S, t, 'L61', 2) ? 'point' : null, nurses: 'round', nk: nk * back, cs: { open: true, collar: aft(S, t, 'L66', 0) } });
+    if (aft(S, t, 'L67', 0)) { const r = FJO(c, t); plate(c, 40, 44, '切ってもいい', '#f8e8f0'); return r; }
     if (aft(S, t, 'L66', 0) && !aft(S, t, 'L67', 0)) { plate(c, 40, 44, '着物のえりを、くつろげる', '#f8f0d8'); return { z: 1.1, fx: 160, fy: 104 }; }
     if (aft(S, t, 'L62', 0) && !aft(S, t, 'L63', 0)) { plate(c, 40, 44, '五人の看護婦が囲む', '#f8f0d8'); return { z: 1.06 + 0.01 * Math.sin(t * 14), fx: 170, fy: 108 }; }
     return { z: 1.05, fx: 170, fy: 110 };
@@ -275,7 +276,7 @@ const AR = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L90', 'L91', 'L93', 'L94']);
     if (b === 'L90') { // white-out: only petals fall
-      VG(c, 0, 0, W, H, ['#f8f8fc', '#ffffff', '#ecebf2']); for (let i = 0; i < 14; i++) { const u = (t * 0.25 + hash(i)) % 1; E(c, hash(i + 3) * W + Math.sin(t + i) * 8, -10 + u * 180, 2.5, 1.8, '#d83c54'); }
+      VG(c, 0, 0, W, H, ['#f8f8fc', '#ffffff', '#ecebf2']); for (let i = 0; i < 11; i++) { const u = (t * 0.2 + hash(i)) % 1, px = 40 + hash(i + 3) * 260 + Math.sin(t + i) * 10, py = -10 + u * 190, a0 = t * 1.5 + i; for (let k = 0; k < 5; k++) { const a = a0 + k * 1.2566; E(c, px + Math.cos(a) * 2.6, py + Math.sin(a) * 2.6, 2.2, 2.2, '#f2a6b8'); } E(c, px, py, 1.2, 1.2, '#f8e070'); }
       plate(c, 40, 44, '自らの手で', '#5c4c5c', '#f8f8fc'); return { z: 1.04, fx: 160, fy: 100 };
     }
     if (b === 'L94') { R(c, 0, 0, W, H, '#f8f6f0'); glow(c, 160, 110, 150, 90, '#ffffff', 0.8); c.save(); c.globalAlpha = 0.85; c.translate(170, 112); c.scale(1.3, 1.3); c.translate(-170, -112); opTable(c, 170, 112); countess(c, t, 176, 112, { collar: true }); c.restore(); c.save(); c.globalAlpha = 0.85; taka(c, t, 112, 158, { expr: 'sad' }); c.restore(); plate(c, 40, 44, '天もなく、地もなく', '#5c5c6c', '#f8f8fc'); if (aft(S, t, 'L94', 3)) plate(c, 40, 68, '人もいないかのよう', '#5c5c6c', '#f8f8fc'); return { z: 1.06 + 0.04 * pk(S, t, 'L94'), fx: 150, fy: 106 }; }

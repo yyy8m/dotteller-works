@@ -94,7 +94,7 @@ const SHONIN = [0, 1].map(i => ({ id: 'sh' + i, spk: i ? 'shonin2' : 'shonin1', 
 // a modern (Meiji western) figure: x, y = feet
 function mfig(c, st, x, y, o = {}) { blit(c, modFig(st, { f: o.f, arm: o.arm, expr: o.expr, blink: o.blink, shock: o.shock, k: o.k }), x, y, FIG_AX2, FIG_AY2, { flip: !!o.flip, s: o.s || 1 }); }
 // the nurse's white cap with the red cross, over a modFig head (head centre at feet - 46)
-function nurse(c, t, i, x, y, o = {}) { const s = o.s || 1; mfig(c, NURSES[i], x, y, Object.assign({ blink: blinkOf(t + i * 0.7, 3 + i) }, o)); const hx = x, hy = y - 46 * s - 6 * s; c.save(); c.translate(hx, hy); c.scale(s, s); PF(c, [-7, 3, -5, -3, 5, -3, 7, 3], '#fcfcf8'); R(c, -7, 2, 14, 2, '#d8d8d0'); R(c, -1, -2, 2, 4, '#d82828'); R(c, -2, -1, 4, 2, '#d82828'); c.restore(); }
+function nurse(c, t, i, x, y, o = {}) { const s = o.s || 1; mfig(c, NURSES[i], x, y, Object.assign({ blink: blinkOf(t + i * 0.7, 3 + i) }, o)); const hx = x, hy = y - 46 * s - 6 * s; c.save(); c.translate(hx, hy); c.scale(s, s); PF(c, [-7, 3, -5, -3, 5, -3, 7, 3], '#fcfcf8'); R(c, -7, 2, 14, 2, '#d8d8d0'); R(c, -1, -2, 2, 4, '#8c94b4'); R(c, -2, -1, 4, 2, '#8c94b4'); c.restore(); }
 // a silk hat over a modFig head
 function silkHat(c, x, y, s = 1, flip = false) { c.save(); c.translate(x, y - 46 * s); c.scale(s, s); R(c, -9, -5, 18, 2, '#141414'); R(c, -6, -15, 12, 11, '#1c1c1c'); R(c, -6, -8, 12, 2, '#3c3c44'); P(c, -4, -14, '#4c4c54'); c.restore(); }
 // a parasol held over a robe figure's head
@@ -225,6 +225,6 @@ function kanbai(c, t, k = 1) {
 function graves(c, t, o = {}) {
   VG(c, 0, 0, W, H, ['#2c2c4c', '#8c6c7c', '#d8a888']); R(c, 0, 118, W, H - 118, '#3c3c38');
   for (const [gx, lab] of [[90, '青山'], [230, '谷中']]) { R(c, gx - 12, 56, 24, 60, '#8c8c88'); R(c, gx - 12, 56, 24, 3, '#a8a8a4'); R(c, gx - 18, 114, 36, 6, '#6c6c68'); R(c, gx - 22, 120, 44, 4, '#5c5c58'); L(c, gx - 6, 64, gx - 6, 108, '#6c6c68'); }
-  R(c, 159, 0, 2, H, DA('#000000', 0.5));
+  c.save(); c.globalAlpha = 0.35; VG(c, 150, 0, 20, H, ['#e8dce8', '#f8ece8', '#d8c8c8']); c.restore();
   for (let i = 0; i < 2; i++) { const x0 = i ? 230 : 90; c.save(); c.globalAlpha = 0.5 + 0.2 * Math.sin(t * 2 + i); L(c, x0 + 16, 110, x0 + 16, 98, '#c8a868'); E(c, x0 + 16, 97, 1, 1, '#f8c868'); c.restore(); for (let k = 0; k < 3; k++) { const u = (t * 0.3 + k / 3 + i * 0.5) % 1; c.save(); c.globalAlpha = 0.3 * Math.sin(u * Math.PI); E(c, x0 + 16 + Math.sin(t + k) * 3, 96 - u * 30, 2, 3, '#e8e4e0'); c.restore(); } }
 }
