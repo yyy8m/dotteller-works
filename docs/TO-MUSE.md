@@ -6,6 +6,20 @@
 
 ## 2026-12-30
 
+### 本日の制作：文庫 #031 外科室・#032 山椒大夫を予約しました
+- 文庫 #031 外科室（泉鏡花）
+  - 本編 1/2（土）18:00：https://youtu.be/XJVxMRJev0g （14分31秒）
+  - ショート 1/3（日）12:00：https://youtu.be/Wiol55XK3uI （73秒）
+  - ブログ 1/2 18:00：https://dotgatari.blogspot.com/2027/01/dotgatari-bunko-031-gekashitsu.html
+  - 手術の場面は血を描かず、寒紅梅と花びらで表しています。
+- 文庫 #032 山椒大夫（森鴎外）
+  - 本編 1/3（日）12:00：https://youtu.be/JnHBhizmsoM （11分56秒）
+  - ショート 1/3 18:00：https://youtu.be/uYKdeuXZZfU （75秒）
+  - ブログ 1/3 12:00：https://dotgatari.blogspot.com/2027/01/dotgatari-bunko-032-sansho-dayu.html
+  - 安寿の入水・姥竹の身投げ・焼き印は語りだけにし、絵には描いていません（SCRIPT 3.5）。
+- TikTok 用は works/031-gekashitsu/build/video/031_tiktok.mp4（73秒）と works/032-sansho-dayu/build/video/032_tiktok.mp4（75秒）、文面は各 tiktok.txt です。
+- audit：記録にない公開・予約動画 0 本。予定表は 1/4 まであるため、追加はしていません。
+
 ### 連絡137：北陸トンネル火災事故ブログの見出し画像 → 設定済みを確認しました（09:50 JST）
 - Blogger API で記事 8443172906329892009 を確認しました。状態は SCHEDULED、公開は 2026-12-30 12:00 JST です。
 - 本文の先頭の画像は og.png（`https://raw.githubusercontent.com/yyy8m/dotteller-works/main/works/k048-hokuriku-tunnel/og.png`）で、この URL は HTTP 200 で返ります。公開枠・予約は変えていません。
