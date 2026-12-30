@@ -1,6 +1,6 @@
 /* ================= 文庫 #032 山椒大夫: story plan ================= */
 const EXPR = {};
-const SPEAKERS_EXTRA = { haha: { name: '母', bg: ['#140c18', '#4c3c5c'] }, anju: { name: '安寿', bg: ['#0c0c14', '#2c3044'] }, zushio: { name: '厨子王', bg: ['#0c0c14', '#2c3044'] }, yamaoka: { name: '山岡大夫', bg: ['#140c08', '#4c3018'] }, sansho: { name: '山椒大夫', bg: ['#140404', '#5c1c0c'] }, saburo: { name: '三郎', bg: ['#06060c', '#2c1c1c'] }, donmyo: { name: '曇猛律師', bg: ['#140c04', '#5c4020'] }, morozane: { name: '藤原師実', bg: ['#1c140c', '#6c5434'] }, roubo: { name: '盲いた女', bg: ['#1c2c3c', '#8cacc8'] } };
+const SPEAKERS_EXTRA = { haha: { name: '母', bg: ['#140c18', '#4c3c5c'] }, anju: { name: '安寿', bg: ['#0c0c14', '#2c3044'] }, zushio: { name: '厨子王', bg: ['#0c0c14', '#2c3044'] }, yamaoka: { name: '山岡大夫', bg: ['#140c08', '#4c3018'] }, sansho: { name: '山椒大夫', bg: ['#140404', '#5c1c0c'] }, saburo: { name: '三郎', bg: ['#06060c', '#2c1c1c'] }, donmyo: { name: '曇猛律師', bg: ['#140c04', '#5c4020'] }, morozane: { name: '藤原師実', bg: ['#1c140c', '#6c5434'] }, roubo: { name: '母', bg: ['#1c2c3c', '#8cacc8'] } };
 const HOOK = ['山椒大夫', '姉は、髪を切らせた'];
 const PLAN_FULL = [
   { sc: AZ, pre: 0.8, items: ['C0', 0.8, 'C1', 0.8, 'C2', 1.0, 'C3'], tr: 'fromBlack', td: 0.6 },
@@ -43,7 +43,7 @@ AA.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L1', 0), 'shine'); };
 AB.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L3', 2), 'sting'); };
 AC.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L5', 1), 'step', 4); ev(at(S, 'L7', 0), 'crackle'); };
 AD.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L10', 0), 'wind', 3); ev(at(S, 'L12', 0), 'heart'); };
-AE.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L15', 0), 'whoosh'); ev(at(S, 'L18', 1), 'thud'); };
+AE.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L15', 0), 'whoosh'); ev(at(S, 'L18', 6), 'thud'); };
 AF.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L20', 3), 'stamp'); };
 AG.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L21', 0), 'crackle'); };
 AH.sfx = (S, e) => { const ev = EV(e); ev(at(S, 'L25', 0), 'whoosh'); };

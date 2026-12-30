@@ -79,7 +79,7 @@ const AC = withCuts({
     if (b === 'L9') { const morn = aft(S, t, 'L9', 2); autumnRoad(c, t, {}); thatchHouse(c, 250, 120, 1.1); yama(c, t, 150, 158, { arm: aft(S, t, 'L9', 1) && !morn ? 'reach' : null }); haha(c, t, 120, 158, { arm: aft(S, t, 'L9', 1) && !morn ? 'reach' : null }); if (aft(S, t, 'L9', 1)) { E(c, 136, 132, 4, 5, '#8c6c4c'); L(c, 134, 128, 138, 128, '#5c3c2c'); } uba(c, t, 90, 158, { arm: 'clasp' }); anju(c, t, 70, 158); zushio(c, t, 52, 158); plate(c, 40, 44, morn ? '姥竹だけは、不安' : 'お金の袋を、預かろう', '#f8e0c0'); return morn ? { z: 1.3, fx: 90, fy: 124 } : { z: 1.12, fx: 130, fy: 116 }; }
     if (b === 'L8') { coastMap(c, t, 0.25 + 0.2 * pk(S, t, 'L8')); plate(c, 40, 44, '船なら、安心', '#5c3c2c', '#f8ecd0'); if (aft(S, t, 'L8', 2)) plate(c, 40, 68, '親不知子不知の難所', '#5c3c2c', '#f8ecd0'); return { z: 1.04, fx: 200, fy: 100 }; }
     if (b === 'L7') { yamaHut(c, t, {}); yama(c, t, 210, 156, { pose: 'sit' }); haha(c, t, 110, 156, { pose: 'sit' }); anju(c, t, 84, 158, { pose: 'sit' }); zushio(c, t, 64, 158, { pose: 'sit' }); uba(c, t, 40, 156, { pose: 'kneel' }); plate(c, 40, 44, '掟にそむいてまで', '#f8e0c0'); return { z: 1.06, fx: 140, fy: 116 }; }
-    const k = sg(t, at(S, 'L5', 2), at(S, 'L5', 2) + 2); underBridge(c, t, { cloth: true }); haha(c, t, 120, 150, { pose: 'sit' }); anju(c, t, 96, 152, { pose: 'sit' }); zushio(c, t, 144, 152, { pose: 'sit' }); yama(c, t, lerp(300, 220, k), 158, { f: k < 1 ? walk(t) : -1 }); if (k > 0.5) rosary(c, lerp(300, 220, k) + 8, 128, t);
+    const k = sg(t, at(S, 'L5', 2), at(S, 'L5', 2) + 2); underBridge(c, t, { cloth: true }); haha(c, t, 120, 150, { pose: 'sit' }); anju(c, t, 96, 152, { pose: 'sit' }); zushio(c, t, 144, 152, { pose: 'sit' }); yama(c, t, lerp(300, 220, k), 158, { f: k < 1 ? walk(t) : -1 }); if (k > 0.5) rosary(c, lerp(300, 220, k) - 14, 126, t);
     plate(c, 40, 44, aft(S, t, 'L5', 2) ? '手には、数珠' : '一人の男', '#f8e0c0'); return { z: 1.08, fx: 180, fy: 118 };
   }
 }, [['L6', (c, t, S) => { const r = YMC(c, t); plate(c, 40, 44, '山岡大夫という船乗り', '#f8e0c0'); return r; }]]);
@@ -111,8 +111,8 @@ const AE = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L15', 'L18']), k = b === 'L15' ? sg(t, at(S, 'L15', 0), at(S, 'L15', 0) + 6) : 1;
     sea(c, t, {});
-    if (b === 'L18') { const k2 = sg(t, at(S, 'L18', 2), lastSe(S)); boatWith(c, t, 90 - 30 * k2, 124, 0.7, aft(S, t, 'L18', 1) ? [[haha, 0, { pose: 'kneel' }], [BOATS[1], 22]] : [[haha, 0], [uba, 12], [BOATS[1], 22]], { ph: 0 }); if (aft(S, t, 'L18', 1)) { const u = sg(t, at(S, 'L18', 1), at(S, 'L18', 1) + 3); c.save(); c.globalAlpha = 1 - u; for (let r = 0; r < 3; r++) { c.strokeStyle = '#e8f4f8'; c.lineWidth = 1; c.beginPath(); c.ellipse(130, 140, 6 + r * 6 + u * 16, 2 + r * 2 + u * 4, 0, 0, TAU); c.stroke(); } c.restore(); }
-      plate(c, 40, 44, aft(S, t, 'L18', 2) ? '母は、北の佐渡へ' : '姥竹は、海へ', '#c8d8f0'); return { z: 1.06, fx: 110, fy: 116 }; }
+    if (b === 'L18') { const k2 = sg(t, at(S, 'L18', 7), lastSe(S)); boatWith(c, t, 90 - 30 * k2, 124, 0.7, aft(S, t, 'L18', 6) ? [[haha, 0, { pose: 'kneel' }], [BOATS[1], 22]] : [[haha, 0], [uba, 12], [BOATS[1], 22]], { ph: 0 }); if (aft(S, t, 'L18', 6)) { const u = sg(t, at(S, 'L18', 6), at(S, 'L18', 6) + 3); c.save(); c.globalAlpha = 1 - u; for (let r = 0; r < 3; r++) { c.strokeStyle = '#e8f4f8'; c.lineWidth = 1; c.beginPath(); c.ellipse(130, 140, 6 + r * 6 + u * 16, 2 + r * 2 + u * 4, 0, 0, TAU); c.stroke(); } c.restore(); }
+      plate(c, 40, 44, aft(S, t, 'L18', 7) ? '母は、北の佐渡へ' : '姥竹は、海へ', '#c8d8f0'); return { z: 1.06, fx: 110, fy: 116 }; }
     boatWith(c, t, 150 - 90 * k, 126, 0.85, [[haha, -4, { arm: 'reach' }], [uba, 10], [BOATS[1], 26]], { ph: 0 }); boatWith(c, t, 175 + 90 * k, 132, 0.85, [[anju, -6, { arm: 'reach' }], [zushio, 8, { arm: 'reach' }], [BOATS[0], 26]], { ph: 1, flip: true });
     plate(c, 40, 44, '一艘は北へ、一艘は南へ', '#c8d8f0'); return { z: 1.04, fx: 160, fy: 114 };
   }
@@ -126,7 +126,7 @@ const AF = {
     const b = beat(S, t, ['L19', 'L20']);
     if (b === 'L19') { coastMap(c, t, 0.2 + 0.8 * sg(t, at(S, 'L19', 0), at(S, 'L19', 0) + 5)); plate(c, 40, 44, '港から港へ', '#5c3c2c', '#f8ecd0'); if (aft(S, t, 'L19', 1)) plate(c, 40, 68, '丹後の由良', '#c83c2c', '#f8ecd0'); return { z: 1.04, fx: 120, fy: 110 }; }
     estate(c, t, {}); for (let i = 0; i < 4; i++) fig(SLAVES[i], 1, i)(c, t, (40 + i * 70 + t * 10) % 330, 160, { f: walk(t + i) }); kashira(c, t, 200, 158); anjuW(c, t, 150, 158); zushioW(c, t, 172, 158);
-    plate(c, 40, 44, '山椒大夫', '#f8e0c0'); if (aft(S, t, 'L20', 2)) plate(c, 40, 68, '人なら、いくらでも買う', '#f8e0c0'); if (aft(S, t, 'L20', 3)) stamp(c, t, at(S, 'L20', 3), 250, 128, '七貫文', 80);
+    plate(c, 40, 44, '山椒大夫', '#f8e0c0'); if (aft(S, t, 'L20', 2) && !aft(S, t, 'L20', 3)) plate(c, 40, 68, '人なら、いくらでも買う', '#f8e0c0'); if (aft(S, t, 'L20', 3)) stamp(c, t, at(S, 'L20', 3), 256, 92, '七貫文', 80);
     return { z: 1.06, fx: 170, fy: 112 };
   }
 };
@@ -183,8 +183,8 @@ const AJ = {
       slaveHut(c, t, {}); if (close) { R(c, 0, 0, W, H, '#140e08'); glow(c, 160, 100, 100, 80, '#f8d890', 0.35); jizo(c, t, 160, 196, 4, { scar: true }); plate(c, 40, 44, '額に、十文字の傷', '#f8b8a8'); return { z: 1.06, fx: 160, fy: 96 }; }
       jizo(c, t, 154, 150, 1.4, { shine: true }); anjuW(c, t, 124, 156, { pose: 'sit' }); zushioW(c, t, 184, 158, { pose: 'sit', flip: true }); plate(c, 40, 44, '目をさますと', '#f8e8b0'); return { z: 1.2, fx: 154, fy: 126 }; }
     const k = sg(t, at(S, 'L32', 0), lastSe(S)), flash = aft(S, t, 'L32', 2); R(c, 0, 0, W, H, '#0c0404'); glow(c, 160, 150, 160, 90, '#c83c1c', 0.5 + 0.1 * Math.sin(t * 6)); hearth(c, t, 160, 150, 120, { big: true });
-    c.save(); c.globalAlpha = 0.9; robe(c, Object.assign({}, SABURO, { id: 'sbs', robe: '#0c0808', robe2: '#0c0808', trim: '#1c1010', sash: '#0c0808', skin: '#1c1010', skin2: '#140c0c' }), 210, 138, { arm: 'up', s: 1.4 }); c.restore();
-    const tipY = 138 - 57 * 1.4 + 6; L(c, 231, tipY + 14, 241, tipY - 4, '#3c3c40', 2); glow(c, 241, tipY - 4, 10, 10, '#f86c2c', 0.8); E(c, 241, tipY - 4, 2, 2, '#ffd080');
+    c.save(); c.globalAlpha = 0.9; robe(c, Object.assign({}, SABURO, { id: 'sbs', robe: '#0c0808', robe2: '#0c0808', trim: '#1c1010', sash: '#0c0808', skin: '#1c1010', skin2: '#140c0c' }), 210, 138, { arm: 'reach', s: 1.4 }); c.restore();
+    L(c, 236, 112, 206, 140, '#3c3c40', 2); glow(c, 204, 142, 10, 10, '#f86c2c', 0.8); E(c, 204, 142, 2, 2, '#ffd080');
     if (flash) { const u = sg(t, at(S, 'L32', 2), at(S, 'L32', 2) + 0.4); c.save(); c.globalAlpha = 0.9 * (1 - u * 0.6); R(c, 0, 0, W, H, '#fff4e8'); c.restore(); }
     plate(c, 40, 44, '恐ろしい夢', '#f8b8a8'); return { z: 1.04 + 0.04 * k, fx: 180, fy: 110 };
   }
@@ -213,7 +213,7 @@ const AL = withCuts({
       if (fall > 0) { c.save(); for (let i = 0; i < 12; i++) { const x = 138 + i * 4, y = 100 + fall * (40 + hash(i) * 40); c.globalAlpha = 1 - fall * 0.5; L(c, x, y, x + Math.sin(i + fall * 4) * 6, y + 50, '#141418', 3); } c.restore(); R(c, 130, 96, 60, H, '#1c1810'); }
       const sx = lerp(260, 60, k); c.save(); c.translate(sx, 100); c.rotate(-0.4); sickle(c, 0, 0, 3, 0); c.restore(); if (k > 0 && k < 1) { c.save(); c.globalAlpha = 0.7; L(c, sx, 98, 260, 98, '#f8f8f0', 1); c.restore(); }
       plate(c, 40, 44, 'さっくりと、切れた', '#f8e8c8'); return { z: 1.04, fx: 160, fy: 104 }; }
-    slaveHut(c, t, {}); const jx = b === 'L37' ? lerp(320, 230, sg(t, at(S, 'L37', 1), at(S, 'L37', 1) + 2)) : 230; jiro(c, t, jx, 158, { flip: true }); anjuW(c, t, 170, 158, { arm: b === 'L37' && aft(S, t, 'L37', 2) ? 'clasp' : null }); zushioW(c, t, 100, 158, { pose: 'sit' });
+    slaveHut(c, t, {}); R(c, 220, 30, 44, 34, '#d8ecc0'); for (let k = 1; k < 4; k++) R(c, 220 + k * 11, 30, 1, 34, '#2c2418'); glow(c, 242, 60, 90, 70, '#f8f4d0', 0.35); const jx = b === 'L37' ? lerp(320, 230, sg(t, at(S, 'L37', 1), at(S, 'L37', 1) + 2)) : 230; jiro(c, t, jx, 158, { flip: true }); anjuW(c, t, 170, 158, { arm: b === 'L37' && aft(S, t, 'L37', 2) ? 'clasp' : null }); zushioW(c, t, 100, 158, { pose: 'sit' });
     if (b === 'L40') { kashira(c, t, 270, 158, { flip: true }); sickle(c, 256, 128, 1.2); plate(c, 40, 44, aft(S, t, 'L40', 1) ? '男の仕事なら、髪を切れ' : '願いは、聞き入れられた', '#f8e0c0'); return { z: 1.12, fx: 200, fy: 118 }; }
     if (b === 'L39') { plate(c, 40, 44, '目が、かがやいていた', '#f8d8c8'); return { z: 1.3, fx: 170, fy: 120 }; }
     plate(c, 40, 44, '春が来た', '#e8f0d0'); return { z: 1.1, fx: 190, fy: 118 };
@@ -270,7 +270,7 @@ const AP = withCuts({
   draw(c, t, S) {
     const b = beat(S, t, ['L61', 'L62', 'L64']);
     if (b === 'L61') { swamp(c, t, { dawn: true }); violet(c, 160, 150, 2.4); plate(c, 40, 44, '数日後の、知らせ', '#d8d8e8'); if (aft(S, t, 'L61', 1)) plate(c, 40, 68, '安寿は、あの沼に', '#d8d8e8'); return { z: 1.06 + 0.06 * pk(S, t, 'L61'), fx: 160, fy: 130 }; }
-    autumnRoad(c, t, {}); const wx = (t * 8) % 40; donmyo(c, t, 150 + wx, 158, { f: walk(t), arm: 'staff' }); zushioM(c, t, 120 + wx, 158, { f: walk(t + 0.5) });
+    summit(c, t, {}); const wx = (t * 8) % 40; donmyo(c, t, 150 + wx, 158, { f: walk(t), arm: 'staff' }); zushioM(c, t, 120 + wx, 158, { f: walk(t + 0.5) });
     plate(c, 40, 44, b === 'L64' ? '亡くなった姉と、同じ' : '都の近くまで', '#f8e8c8'); return b === 'L64' ? { z: 1.4, fx: 130 + wx, fy: 124 } : { z: 1.08, fx: 150, fy: 116 };
   }
 }, [['L63', (c, t, S) => { const r = DMC(c, t); plate(c, 40, 44, '父母の消息は、きっと知れる', '#f8e0b0'); return r; }], ['L64', (c, t, S) => { if (aft(S, t, 'L64', 1)) return null; const r = ZSM(c, t); return r; }]]);
@@ -301,7 +301,7 @@ const AR = withCuts({
     roubo(c, t, 160, 150, { pose: 'sit' }); L(c, 168, 128, 168 + Math.cos(-0.6 + pole) * 46, 128 + Math.sin(-0.6 + pole) * 46, '#8c7c5c', 2);
     const birds = b === 'L70' || b === 'L71' || b === 'L72'; if (birds) for (let i = 0; i < 6; i++) { const fly = Math.sin(t * 1.2 + i) > 0.6; sparrow(c, t, 90 + i * 28 + (fly ? Math.sin(t * 3 + i) * 10 : 0), fly ? 112 - i * 3 : 140 + (i % 3) * 8, { fly, flip: i % 2 }); }
     if (b === 'L73' || b === 'L74') { masa(c, t, 196, 158, { pose: 'bow', flip: true }); jizo(c, t, 186, 148, 0.7, { shine: true }); }
-    else masa(c, t, 296, 158, { flip: true });
+    else masa(c, t, 268, 158, { flip: true });
     if (b === 'L72') { plate(c, 40, 44, '安寿恋しや、ほうやれほ', '#f8e8c8'); if (aft(S, t, 'L72', 1)) plate(c, 40, 68, '厨子王恋しや、ほうやれほ', '#f8e8c8'); return { z: 1.16, fx: 170, fy: 122 }; }
     if (b === 'L73') { plate(c, 40, 44, '垣の中へ、駆けこむ', '#f8e8c8'); return { z: 1.16, fx: 176, fy: 124 }; }
     plate(c, 40, 44, b === 'L70' ? '佐渡の、畑の道' : '目は、見えていなかった', '#f8e8c8'); return b === 'L70' ? { z: 1.04, fx: 200, fy: 112 } : { z: 1.2, fx: 160, fy: 124 };

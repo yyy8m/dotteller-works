@@ -96,7 +96,6 @@ function anjuFace(o = {}) {
     x.drawImage(heianFace('ajH' + key, Object.assign({ sk: '#f4dcc4', sk2: '#d4bca4', cloth: o.work || o.cut ? '#8c7c64' : '#c8645c', collar: [o.work || o.cut ? '#c8bca4' : '#f0e0d0'], hair: o.cut ? undefined : 'long', brow: o.set ? 'worry' : undefined, cheek: o.glow ? '#f09890' : '#ecb0a0', lip: '#c07060' }, o)), 0, 0);
     if (!o.cut) R(x, 19, 7, 10, 6, '#141418');
     if (o.cut) { PF(x, [9, 31, 9, 14, 14, 6, 34, 6, 39, 14, 39, 31, 35, 31, 35, 17, 31, 12, 24, 13, 17, 12, 13, 17, 13, 31], '#141418'); L(x, 16, 9, 30, 9, '#2c2c34'); }
-    if (o.set) { L(x, 22, 14, 23, 16, DA('#5c4038', 0.6)); L(x, 26, 14, 25, 16, DA('#5c4038', 0.6)); }
   });
 }
 const zushioFace = (o = {}) => heianFace('zsF' + (o.monk ? 'm' : '') + (o.work ? 'w' : '') + (o.cry ? 'c' : ''), Object.assign({ sk: '#f0d0b0', sk2: '#d0b090', cloth: o.monk ? '#2c2c30' : o.work ? '#7c6c54' : '#4c6c8c', collar: [o.monk ? '#8c6c3c' : '#e0e4e8'], hair: o.monk ? 'shaved' : 'bun', brow: o.cry ? 'worry' : undefined, cheek: '#e8a890' }, o));
@@ -126,7 +125,7 @@ function jizo(c, t, x, y, s = 1, o = {}) {
   if (o.scar) { c.strokeStyle = '#6c2414'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(-1.5, -25.5); c.lineTo(-1.5, -22.5); c.moveTo(-3, -24); c.lineTo(0, -24); c.moveTo(1.5, -25.5); c.lineTo(1.5, -22.5); c.moveTo(0, -24); c.lineTo(3, -24); c.stroke(); }
   c.restore();
 }
-function rosary(c, x, y, t) { for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI + Math.sin(t * 2) * 0.1; E(c, x + Math.cos(a) * 4, y + Math.sin(a) * 6, 1.2, 1.2, '#5c3c2c'); } }
+function rosary(c, x, y, t) { for (let k = 0; k < 12; k++) { const a = k / 12 * TAU + Math.sin(t * 2) * 0.1; E(c, x + Math.cos(a) * 4, y + 6 + Math.sin(a) * 6, 1.4, 1.4, k % 4 ? '#e8dcc0' : '#8c5c3c'); } }
 function boat(c, t, x, y, s = 1, o = {}) { c.save(); c.translate(x, y + Math.sin(t * 1.6 + (o.ph || 0)) * 1.5); c.scale(s, s); if (o.flip) c.scale(-1, 1); PF(c, [-38, -8, 38, -8, 30, 2, -32, 2], '#5c4430'); L(c, -38, -8, 38, -8, '#8c6c4c', 2); R(c, -30, -1, 60, 2, '#3c2c1c'); if (o.oar !== false) { const a = Math.sin(t * 2 + (o.ph || 0)) * 0.3; L(c, 30, -10, 30 + Math.cos(1.2 + a) * 22, -10 + Math.sin(1.2 + a) * 22, '#7c5c3c', 2); } c.restore(); }
 function waves(c, t, y0, col = '#a8c8e0', n = 14) { c.save(); c.globalAlpha = 0.6; for (let i = 0; i < n; i++) { const x = (hash(i) * 360 + t * (8 + hash(i + 7) * 10)) % 360 - 20, y = y0 + hash(i + 3) * (H - y0); L(c, x, y, x + 10 + hash(i) * 8, y, col); } c.restore(); }
 function torch(c, t, x, y, s = 1) { L(c, x, y, x, y - 18 * s, '#5c3c24', 2); const f = Math.sin(t * 13 + x) * 1.5; glow(c, x, y - 20 * s, 18 * s, 16 * s, '#f8a040', 0.45); PF(c, [x - 3 * s, y - 18 * s, x + f, y - 28 * s, x + 3 * s, y - 18 * s], '#f8c040'); PF(c, [x - 1.5 * s, y - 18 * s, x + f * 0.5, y - 23 * s, x + 1.5 * s, y - 18 * s], '#fff0b0'); }
