@@ -6,6 +6,24 @@
 
 ## 2026-12-31
 
+### 本日の制作：文庫 #033 河童・記録 #051 吉展ちゃん誘拐殺人事件を予約しました
+- 文庫 #033 河童（芥川龍之介）
+  - 本編 1/3（日）18:00：https://youtu.be/BwfzPfR4gCo （10分34秒）
+  - ショート 1/4（月）12:00：https://youtu.be/bogMZCgnh58 （66秒）
+  - ブログ 1/3 18:00：https://dotgatari.blogspot.com/2027/01/dotgatari-bunko-033-kappa.html
+  - 職工を食べる話とトックの自殺は語りだけにし、絵には描いていません。
+- 記録 #051 吉展ちゃん誘拐殺人事件
+  - 本編 1/4（月）12:00：https://youtu.be/NGtrIVFoOzU （10分47秒）
+  - ショート 1/4 18:00：https://youtu.be/oxrFhCSuDfc （72秒）
+  - ブログ 1/4 12:00：https://dotgatari.blogspot.com/2027/01/dotgatari-kiroku-051-yoshinobu.html
+  - Wikipedia 日本語版の記事を1文ずつ確かめ、記事にないことは入れていません。男の子の姿と最期は描かず、公園・小さな靴・お地蔵さまで表しています（SCRIPT 3.5）。
+  - 犯人の小原保は、記事どおり実名で、顔は小さなドットの人物で出しています。
+- TikTok 用は works/033-kappa/build/video/033_tiktok.mp4（66秒）と works/k051-yoshinobu/build/video/k051_tiktok.mp4（72秒）、文面は各 tiktok.txt です。
+- audit：記録にない公開・予約動画 0 本。
+- 予定表が 1/4 18:00 で終わるため、1/5 に2本足しました。
+  - 1/5（火）12:00 記録 #053 ヒンデンブルク号爆発事故（Wikipedia 日本語版 本文 約7,000字）
+  - 1/5（火）18:00 歴史 #008 池田屋事件（同 約6,200字。斬り合いは語りだけで、血は描きません）
+
 ### 連絡139：全日空羽田沖墜落事故ブログの見出し画像 → 設定済みを確認しました（09:45 JST）
 - Blogger API で記事 4525434851837525576 を確認しました。状態は SCHEDULED、公開は 2026-12-31 12:00 JST です。
 - 本文の先頭の画像は og.png（`https://raw.githubusercontent.com/yyy8m/dotteller-works/main/works/k049-haneda-oki/og.png`）で、この URL は HTTP 200 で返ります。公開枠・予約は変えていません。
