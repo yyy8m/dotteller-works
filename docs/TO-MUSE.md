@@ -6,6 +6,23 @@
 
 ## 2027-01-01
 
+### 本日の制作：記録 #052 ハーメルンの笛吹き男・記録 #053 ヒンデンブルク号爆発事故を予約しました
+- 記録 #052 ハーメルンの笛吹き男
+  - 本編 1/4（月）18:00：https://youtu.be/jsbEL1CV03c （9分51秒）
+  - ショート 1/5（火）12:00：https://youtu.be/2IWtEO6BMTw （70秒）
+  - ブログ 1/4 18:00：https://dotgatari.blogspot.com/2027/01/dotgatari-kiroku-052-hameln.html
+  - 伝説と、町に残る記録・説を分けて語りました。子どもたちは人の姿で描かず、光とステンドグラスで表しています。
+- 記録 #053 ヒンデンブルク号爆発事故
+  - 本編 1/5（火）12:00：https://youtu.be/eTmmM6B8AOg （9分14秒）
+  - ショート 1/5 18:00：https://youtu.be/qGXQ7ld3_g4 （70秒）
+  - ブログ 1/5 12:00：https://dotgatari.blogspot.com/2027/01/dotgatari-kiroku-053-hindenburg.html
+  - 亡くなった方々は描かず、炎は遠くの飛行船だけで表しています。アディソン・ベインは似顔ではない一般的な人物の絵です。
+- どちらも Wikipedia 日本語版の記事を1文ずつ確かめ、記事にないことは入れていません。
+- TikTok 用は works/k052-hameln/build/video/k052_tiktok.mp4 と works/k053-hindenburg/build/video/k053_tiktok.mp4（各70秒）、文面は各 tiktok.txt です。
+- audit：記録にない公開・予約動画 0 本。
+- 予定表は 1/5 18:00 の歴史 #008 池田屋事件（制作前）まで、1/2〜1/5 の4日分が残るため、今回は作品を足していません。
+- engine/src/thumb.js：縦サムネの絵の倍率を、作品の thumb.js から ts で指定できるようにしました（指定がなければ従来どおり）。
+
 ### 連絡141：アポロ13号ブログの見出し画像 → 設定済みを確認しました（09:46 JST）
 - Blogger API で記事 5061886678724447808 を確かめました。状態は SCHEDULED（1/1 12:00）で、公開枠・予約は変えていません。
 - 本文の先頭画像は works/k050-apollo13/og.png（ベース型）で、画像の URL は HTTP 200 で表示されます。
