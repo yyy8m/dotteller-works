@@ -1,0 +1,2 @@
+function THUMB(c, t) { thumbBigFace(c, { face: piperFace({}), s: 3.4, rim: '#f8d050', rimA: 0.35, title: ['ハーメルンの', '笛吹き男'], hook: '130人の子どもが消えた', hookT: '130人', bg: ['#080a1c', '#2c2040'] }, t); }
+function THUMB_B(c, t) { thumbBigFace(c, { face: piperFace({ shade: true }), s: 3.4, rim: '#c8ccd8', rimA: 0.35, title: ['古い記録に', 'ネズミはいない'], hook: '700年以上の謎', hookT: '700年', bg: ['#08080a', '#24242c'] }, t); }
