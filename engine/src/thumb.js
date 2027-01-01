@@ -80,7 +80,7 @@ function drawThumbTall(t = 0) {
   let g = c.createLinearGradient(0, 0, 0, TTH); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]); c.fillStyle = g; c.fillRect(0, 0, TTW, TTH);
   // the face, big, in the lower half
     // TV / some apps crop a vertical thumbnail to about 2:3: keep everything inside the band TT_SAFE..TTH-TT_SAFE
-  const f = o.face, s = 3.0, fw = f.width * s, fh = f.height * s, fx = TTW / 2, fy = TTH - TT_SAFE - fh / 2 - 2;
+  const f = o.face, s = o.ts || 3.0, fw = f.width * s, fh = f.height * s, fx = TTW / 2, fy = TTH - TT_SAFE - fh / 2 - 2;
   g = c.createRadialGradient(fx, fy - fh * 0.1, fw * 0.12, fx, fy - fh * 0.1, fw * 0.62); g.addColorStop(0, o.rim || '#e02020'); g.addColorStop(1, 'rgba(0,0,0,0)');
   c.save(); c.globalAlpha = o.rimA || 0.55; c.fillStyle = g; c.fillRect(0, 0, TTW, TTH); c.restore();
   blit(c, f, fx, fy, f.width / 2, f.height / 2, { s });
