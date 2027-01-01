@@ -48,7 +48,7 @@ const HC = {
   init(S) { S.dur = lastSe(S) + 1.2; },
   draw(c, t, S) {
     const b = beat(S, t, ['L7', 'L8', 'L9']);
-    if (b === 'L9') { town(c, t, { night: true }); actor(c, PIPER, 160, 158, t, 'idle', {}); DATE(c, t, at(S, 'L9', 0), '1284', '6月26日'); if (after(S, t, 'L9', 1)) plate(c, 40, 92, '深夜の広場', '#f8e8b0'); if (after(S, t, 'L9', 2)) plate(c, 40, 116, 'ふたたび、現れた', '#f8c8c8'); return { z: 1.05 + 0.03 * sg(t, at(S, 'L9', 0), lastSe(S)), fx: 160, fy: 120 }; }
+    if (b === 'L9') { town(c, t, { night: true }); actor(c, PIPER, 250, 158, t, 'idle', {}); DATE(c, t, at(S, 'L9', 0), '1284', '6月26日'); if (after(S, t, 'L9', 1)) plate(c, 40, 92, '深夜の広場', '#f8e8b0'); if (after(S, t, 'L9', 2)) plate(c, 40, 116, 'ふたたび、現れた', '#f8c8c8'); return { z: 1.05 + 0.03 * sg(t, at(S, 'L9', 0), lastSe(S)), fx: 160, fy: 120 }; }
     if (b === 'L8') { hills(c, t, { dusk: true, cave: false }); actor(c, PIPER, lerp(160, 330, sg(t, at(S, 'L8', 0), at(S, 'L8', 0) + 4)), 158, t, 'walk', { expr: 'angry' }); plate(c, 40, 44, 'いったん、姿を消す', '#f8e8b0'); return { z: 1.03, fx: 200, fy: 120 }; }
     town(c, t, { well: true }); still(c, MAYOR, 120, 158, { arm: 'wave' }); actor(c, PIPER, 200, 158, t, 'talk', { expr: 'angry', flip: true }); coins(c, 120, 192, 100, t); plate(c, 40, 44, '約束を、破った', '#f8c8c8'); if (after(S, t, 'L7', 2)) plate(c, 40, 68, '報酬は、払わない', '#f8e8b0');
     return { z: 1.04, fx: 160, fy: 120 };
@@ -64,7 +64,7 @@ const HD = {
     if (b === 'L13') { hills(c, t, { night: true, sealed: true }); lights(c, t, 1, 120, 150, 0, {}); if (after(S, t, 'L13', 2)) lights(c, t, 1, 96, 154, 0, {}); plate(c, 40, 44, '残されたのは', '#f8e8b0'); if (after(S, t, 'L13', 3)) plate(c, 40, 68, 'ひとり、あるいは、ふたり', '#f8c8a0'); return { z: 1.04, fx: 150, fy: 130 }; }
     if (b === 'L12') { const k = sg(t, at(S, 'L12', 0), at(S, 'L12', 1)); hills(c, t, { night: true, sealed: k > 0.5 }); if (k < 0.5) lights(c, t, 6, 180, 150, 5, { a: 1 - k * 2 }); plate(c, 40, 44, '岩で、ふさがれ', '#f8e8b0'); if (after(S, t, 'L12', 2)) plate(c, 40, 68, '二度と、戻らなかった', '#f8c8c8'); return { z: 1.05, fx: 210, fy: 130 }; }
     if (b === 'L11') { hills(c, t, { night: true }); const k = sg(t, at(S, 'L11', 0), lastSe(S)); const px = lerp(60, 196, k); actor(c, PIPER, px, 158 - k * 14, t, 'walk', { arm: 'flute' }); notes(c, t, px + 12, 110, 4, {}); lights(c, t, 14, px - 14, 152 - k * 10, -9, {}); counterBig(c, t, at(S, 'L11', 0), 40, 44, 130, '人', '#f8e060', 1.0); return { z: 1.03, fx: 150, fy: 130 }; }
-    town(c, t, { night: true, lit: true }); actor(c, PIPER, 160, 158, t, 'idle', { arm: 'flute' }); notes(c, t, 172, 112, 6, {}); lights(c, t, Math.min(12, Math.floor(sg(t, at(S, 'L10', 1), at(S, 'L10', 3)) * 12)), 40, 156, 20, {}); plate(c, 40, 44, '家々から、広場へ', '#f8e8b0');
+    town(c, t, { night: true, lit: true }); actor(c, PIPER, 160, 158, t, 'idle', { arm: 'flute' }); notes(c, t, 172, 112, 6, {}); lights(c, t, Math.min(12, Math.floor(sg(t, at(S, 'L10', 1), at(S, 'L10', 3)) * 12)), 40, 148, 20, {}); plate(c, 40, 44, '家々から、広場へ', '#f8e8b0');
     return { z: 1.04, fx: 160, fy: 120 };
   }
 };
@@ -115,7 +115,7 @@ const HH = {
   draw(c, t, S) {
     const b = beat(S, t, ['L22', 'L23', 'L24', 'L25']);
     if (b === 'L25') { lane(c, t, {}); const k = sg(t, at(S, 'L25', 0), lastSe(S)); const x0 = lerp(20, 250, k); const inLane = x0 > 90 && x0 < 210; [MUSIC[0], MUSIC[1], BRIDE, GROOM].forEach((st, i) => actor(c, st, x0 - i * 24, 160, t, 'walk', i < 2 ? { arm: 'flute' } : {})); if (!inLane) notes(c, t, x0, 110, 4, {}); plate(c, 40, 44, inLane ? '音楽を、止める' : '結婚式の行列も', inLane ? '#f8c8a0' : '#f8e8b0'); return { z: 1.03, fx: 160, fy: 120 }; }
-    if (b === 'L24') { lane(c, t, {}); DATE(c, t, at(S, 'L24', 2), '1427', ''); plate(c, 40, 92, '歌や音楽が、禁じられた', '#f8e8b0'); if (after(S, t, 'L24', 1)) plate(c, 40, 116, 'ブンゲローゼ通り', '#f8c8a0'); return { z: 1.03 + 0.04 * sg(t, at(S, 'L24', 0), at(S, 'L25', 0)), fx: 160, fy: 110 }; }
+    if (b === 'L24') { lane(c, t, {}); DATE(c, t, at(S, 'L24', 0), '1427', ''); plate(c, 40, 92, '歌や音楽が、禁じられた', '#f8e8b0'); if (after(S, t, 'L24', 1)) plate(c, 40, 116, 'ブンゲローゼ通り', '#f8c8a0'); return { z: 1.03 + 0.04 * sg(t, at(S, 'L24', 0), at(S, 'L25', 0)), fx: 160, fy: 110 }; }
     if (b === 'L23') { scriptorium(c, t, {}); const k = sg(t, at(S, 'L23', 0), at(S, 'L23', 1)); c.save(); c.globalAlpha = 1 - k; book(c, 120, 120, 1.1, { cover: '#3c2c5c' }); c.restore(); if (after(S, t, 'L23', 2)) book(c, 200, 120, 1.1, {}); DATE(c, t, at(S, 'L23', 2), '1430', '〜1450年ごろ'); plate(c, 40, 116, after(S, t, 'L23', 2) ? 'リューネブルクの写本' : '合唱書は、行方不明', '#f8e8b0'); return { z: 1.03, fx: 160, fy: 110 }; }
     scriptorium(c, t, {}); actor(c, MONK, 100, 158, t, 'talk', { arm: 'book' }); if (after(S, t, 'L22', 2)) still(c, GRANNY, 200, 158, { arm: 'hold' }, { flip: true }); DATE(c, t, at(S, 'L22', 0), '1384', 'ごろ'); plate(c, 40, 92, 'デカン・リューデ', '#f8e8b0'); if (after(S, t, 'L22', 3)) plate(c, 40, 116, '詩を書いたのは、祖母', '#f8c8a0');
     return { z: 1.03, fx: 150, fy: 120 };
@@ -154,7 +154,7 @@ const HK = {
   draw(c, t, S) {
     const b = beat(S, t, ['L32', 'L33', 'L34', 'L35']);
     if (b === 'L35') { town(c, t, {}); actor(c, LOKA, 160, 158, t, 'talk', { arm: 'up' }); plate(c, 40, 44, '弁舌が、たくみ', '#f8e8b0'); if (after(S, t, 'L35', 1)) plate(c, 40, 68, 'あざやかな衣装の者も', '#f8c8a0'); return { z: 1.16, fx: 160, fy: 120 }; }
-    if (b === 'L34') { town(c, t, {}); actor(c, LOKA, 130, 158, t, 'talk', { arm: 'point' }); folk(c, t, 160, 3, 190, 36, { flip: true }); plate(c, 40, 44, '植民請負人', '#f8e8b0'); if (after(S, t, 'L34', 1)) plate(c, 40, 68, 'ロカトール', '#f8e060'); if (after(S, t, 'L34', 3)) plate(c, 40, 92, '高い収入を、約束', '#f8c8a0'); return { z: 1.04, fx: 160, fy: 120 }; }
+    if (b === 'L34') { town(c, t, {}); actor(c, LOKA, 130, 158, t, 'talk', { arm: 'point' }); folk(c, t, 160, 3, 190, 36, { flip: true }); plate(c, 40, 44, '植民請負人', '#f8e8b0'); if (after(S, t, 'L34', 1)) plate(c, 40, 68, after(S, t, 'L34', 3) ? '高い収入を、約束' : 'ロカトール', after(S, t, 'L34', 3) ? '#f8c8a0' : '#f8e060'); return { z: 1.04, fx: 160, fy: 120 }; }
     if (b === 'L33') { mapEast(c, t, { k: sg(t, at(S, 'L33', 0), at(S, 'L33', 3)), labels: false }); plate(c, 40, 44, '東ヨーロッパの植民地へ', '#f8e8b0'); if (after(S, t, 'L33', 3)) plate(c, 40, 68, '自分の意思で', '#f8c8a0'); return { z: 1.03, fx: 160, fy: 100 }; }
     bgF(c, '#0c0c14', t); church(c, t, { gx: 160 }); dim(c, 0.55); plate(c, 40, 44, 'もっとも広く、支持される説', '#f8e8b0');
     return { z: 1.03 + 0.03 * sg(t, at(S, 'L32', 0), lastSe(S)), fx: 160, fy: 110 };
