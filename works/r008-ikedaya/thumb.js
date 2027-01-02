@@ -1,0 +1,2 @@
+function THUMB(c, t) { thumbBigFace(c, { face: kondoFace({}), s: 3.5, ts: 2.2, rim: '#5ca8c8', rimA: 0.45, title: ['池田屋事件', '新選組'], hook: '御所焼き討ち計画は本当か', hookT: '焼き討ち計画は本当か', bg: ['#06080c', '#1c3c4c'] }, t); }
+function THUMB_B(c, t) { thumbBigFace(c, { face: katsuraFace({}), s: 3.5, ts: 2.2, rim: '#c8a070', rimA: 0.4, title: ['桂小五郎は', 'なぜ無事だった'], hook: '志士の記録にない計画', hookT: '記録にない計画', bg: ['#0c0806', '#3c2c1c'] }, t); }

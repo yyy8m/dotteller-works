@@ -1,0 +1,2 @@
+function THUMB(c, t) { thumbBigFace(c, { face: kulikFace({}), s: 3.5, ts: 2.2, rim: '#f8a040', rimA: 0.45, title: ['ツングースカ', '大爆発'], hook: '穴もかけらもない爆発', hookT: '穴もかけらもない', bg: ['#06080c', '#3c2410'] }, t); }
+function THUMB_B(c, t) { thumbBigFace(c, { face: kulikFace({}), s: 3.5, ts: 2.2, rim: '#c8d8f0', rimA: 0.4, title: ['105年後に', 'わかった正体'], hook: 'シベリアの空で何が', hookT: '空で何が', bg: ['#04060c', '#1c2c4c'] }, t); }
