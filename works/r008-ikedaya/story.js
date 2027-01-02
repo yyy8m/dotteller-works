@@ -31,7 +31,7 @@ const PLAN_SHORT = [
   { sc: IF, pre: 0.1, items: ['L19'], tr: 'dither', td: 0.25 },
   { sc: SST, pre: 0.1, items: ['T3'], tr: 'dither', td: 0.25 },
   { sc: IK, pre: 0.1, items: ['L34'], tr: 'dither', td: 0.25 },
-  { sc: IL, pre: 0.1, items: ['L37'], tr: 'dither', td: 0.25 },
+  { sc: IL, pre: 0.1, items: ['L36'], tr: 'dither', td: 0.25 },
   { sc: SS2, pre: 0.1, items: ['S2'], tr: 'dither', td: 0.2 },
 ];
 const PLAN_TIKTOK = PLAN_SHORT;
